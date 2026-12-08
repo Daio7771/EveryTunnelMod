@@ -23,6 +23,8 @@ is the core of the mod.
   tests), then give the user clear test steps; the user tests in game.
 - **Commit and push only when the user says so** ("commit y push"). One commit per finished
   step, in English, prefixed `Phase N: ...`. The remote is SSH, so pushing works from here.
+  "commit y push" means the whole way: commit, push, open the pull request and merge it, in this repo and in
+  EveryTunnel-Stuff alike.
 - Send previews, audio drafts and builds to the user with SendUserFile.
 - **Keep token use low** (Pro plan, weekly quota): no unnecessary exploration, short replies, few progress messages.
   - **One session per phase at most.** End it with a short hand-off in memory; above ~150k tokens of context, hand off or compact.
