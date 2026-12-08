@@ -167,7 +167,7 @@ Reglas para el contenido:
   los revise.
 - **Uso razonable de tokens:** sin exploración innecesaria, sin subagentes salvo que se
   pidan.
-- `PROJECT_STATE.md` en la raíz del repositorio (no está en git) es el relevo entre
+- `PROJECT_STATE.md`, en la raíz del repositorio privado EveryTunnel-Stuff (no en este), es el relevo entre
   sesiones: progreso, preguntas abiertas, decisiones. Actualízalo cuando se pida.
 - Cuando un cambio deje mal una página de la documentación, arréglala (en los dos idiomas)
   en el mismo paso.

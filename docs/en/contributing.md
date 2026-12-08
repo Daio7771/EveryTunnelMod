@@ -156,6 +156,6 @@ Rules for the content:
   a session.
 - **Send artifacts** (audio drafts, builds, previews) to the user for checking.
 - **Keep token use reasonable:** no unnecessary exploration, no subagents unless asked.
-- `PROJECT_STATE.md` at the repository root (not in git) is the hand-over between
+- `PROJECT_STATE.md`, at the root of the private repository EveryTunnel-Stuff (not in this one), is the hand-over between
   sessions: progress, open questions, decisions. Update it when asked.
 - When a change makes a doc page wrong, fix the page (both languages) in the same step.
