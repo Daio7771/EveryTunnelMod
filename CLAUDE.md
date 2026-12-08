@@ -7,8 +7,8 @@ is the core of the mod.
 
 ## Read first
 
-1. `PROJECT_STATE.md` (repository root, not in git): where the project stands, what is next,
-   open questions. If it is missing, ask the user.
+1. `PROJECT_STATE.md` at the root of the private repository `24rayanel-svg/EveryTunnel-Stuff` (not in this repo): where
+   the project stands, what is next, open questions. If it is missing, ask the user.
 2. `docs/en/contributing.md`: conventions and the notes for AI assistants.
 3. `docs/en/common/architecture.md`, then the page of the area you work on (`docs/en/README.md` lists
    them all). The KDoc header at the top of each source file is the most precise description
@@ -32,7 +32,7 @@ is the core of the mod.
     `et-docs-writer` on Sonnet; `et-hard-problems` on Opus for what Sonnet cannot settle), with a precise brief (files, exact
     changes, what done is); never a vague one, never for a one-line change.
   - **Docs per phase:** fix only what the phase makes wrong, briefly; the level's full EN/ES page is rewritten when the level closes.
-- Update `PROJECT_STATE.md` when the user asks (usually before changing sessions).
+- Update `PROJECT_STATE.md` (in EveryTunnel-Stuff, committed there) when the user asks (usually before changing sessions).
 
 ## Rules of the codebase
 
