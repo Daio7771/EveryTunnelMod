@@ -59,6 +59,7 @@ class Part:
         self.soundfont = Path(soundfont)
         self.bank = bank
         self.program = program
+        self.programs = {}      # channel -> program, for the channels that do not play `program`
         self.events = []        # (tick, order, bytes)
         self.channels = {0}
         self.end = 0.0
@@ -103,7 +104,7 @@ class Part:
         track += b"\x00\xff\x51\x03" + (1_000_000).to_bytes(3, "big")           # one quarter a second
         for c in sorted(self.channels):
             track += b"\x00" + bytes([0xB0 | c, 0, self.bank & 0x7F])         # bank select
-            track += b"\x00" + bytes([0xC0 | c, self.program])
+            track += b"\x00" + bytes([0xC0 | c, self.programs.get(c, self.program)])
         last = 0
         events = sorted(self.events)
         events.append((int(round((self.end + tail_s) * 1000.0)), 1, bytes([0xB0 | 15, 7, 100])))

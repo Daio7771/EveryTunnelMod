@@ -2,7 +2,8 @@
 Exports the sounds into the mod.
 
 Usage (from the repository root):
-    python3 tools/sounds/common/export.py
+    python3 tools/sounds/common/export.py                          # everything
+    python3 tools/sounds/common/export.py music.credits.chapter_2  # only these generated sounds (exact ids), the rest untouched
 
 Writes Ogg Vorbis files to src/main/resources/assets/every_tunnel/sounds/ (same folder
 layout as the sound ids: item.flashlight.on -> item/flashlight/on_1.ogg) and the
@@ -54,7 +55,10 @@ def audio_hash(x):
     return hashlib.sha256(np.round(x * 32767).astype(np.int16).tobytes() + str(QUALITY).encode()).hexdigest()[:16]
 
 
-def main():
+def main(only=()):
+    unknown = set(only) - {sound.id for sound in SOUNDS}
+    if unknown:
+        sys.exit(f"not a generated sound: {', '.join(sorted(unknown))}")
     manifest = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {}
     new_manifest = {}
     events = {}
@@ -86,9 +90,18 @@ def main():
         events.setdefault(sound_id, {"sounds": []})["sounds"].append(entry)
 
     for sound in SOUNDS:
+        if only and sound.id not in only:
+            continue
         for v in range(sound.variants):
             x, _ = render_variant(sound, v)
             export(sound.id, file_name(sound.id, v)[:-len(".wav")], x, sound.stream, sound.game_volume, sound.attenuation)
+
+    if only:
+        declared = json.loads((ASSETS / "sounds.json").read_text(encoding="utf-8"))
+        (ASSETS / "sounds.json").write_text(json.dumps(dict(sorted({**declared, **events}.items())), indent=2) + "\n", encoding="utf-8")
+        MANIFEST.write_text(json.dumps(dict(sorted({**manifest, **new_manifest}.items())), indent=2) + "\n", encoding="utf-8")
+        print(f"{', '.join(events)}: {written} written, {skipped} unchanged")
+        return
 
     cut_titles = {}
     (OUT / "cuts").mkdir(parents=True, exist_ok=True)
@@ -131,4 +144,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])
