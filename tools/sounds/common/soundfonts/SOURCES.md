@@ -15,7 +15,17 @@ all **CC0 1.0** (public domain: no credit needed, listed here anyway). Nothing h
 |---|---|---|---|---|
 | `solo_violin/` | VSCO 2: CE, Solo Violin, Arco Vib | 30 WAV files of a solo violin bowing one long note with vibrato (G3 to C7, a file every third semitone, two dynamics, `p` and `f`, about 14 s each). Played by `sampler.py`'s `SamplePlayer` | [github.com/sgossner/VSCO-2-CE](https://github.com/sgossner/VSCO-2-CE/tree/master/Strings/Solo%20Violin/Arco%20Vib) | CC0 1.0; its README asks for credit to Versilian Studios / Sam Gossner, so here it is, and not to sell the samples themselves (only music rendered from them ships) |
 
-`music.menu.chapter_2` is played by these two instruments.
+## The orchestra (WAV with SFZ maps, turned into SoundFonts)
+
+**VSCO 2: Community Edition** by Versilian Studios and Sam Gossner, CC0 1.0, from
+[github.com/sgossner/VSCO-2-CE](https://github.com/sgossner/VSCO-2-CE) (its `SFZ` branch, at commit `6dd651d`):
+`fetch.py` downloads the 1174 files that `vsco_orchestra.sha256` lists (1.4 GB) to `files/vsco/`, and `sfz2sf2.py`
+turns each instrument's SFZ map into `vsco_<name>.sf2` (1.2 GB in all) so FluidSynth can play it. The instruments are in
+`fetch.py`'s `ORCHESTRA`: string sections (held, tremolo, spiccato, pizzicato), solo violin, horns, trumpets, trombones, tuba,
+flute, piccolo, oboe, clarinet, harp, timpani, drums and cymbals, tubular bells, glockenspiel, church organ and upright piano.
+`giant_drum.sfz` is ours: a map for a drum the set has recordings of but no map for.
+
+`music.menu.chapter_2` is played by the old piano and `solo_violin/`; `music.credits.chapter_2` by the orchestra and the old piano.
 
 Only the sounds rendered from them (the `.ogg` files, e.g. `music.menu.chapter_2`) are part of
 the mod; the samples and SoundFonts are not shipped.

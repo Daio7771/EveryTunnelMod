@@ -13,6 +13,7 @@ toolpaths.use('sounds')
 from catalog import *  # noqa: F401,F403  (the base catalog's Sound and its synthesis helpers)
 from catalog import _noise, stinger_heard  # noqa: E402
 import physical as ph  # noqa: E402
+import credits_theme_ch2  # noqa: E402
 import menu_piano as mp  # noqa: E402  (the felt piano of the main menu, for the lament)
 
 
@@ -1111,4 +1112,6 @@ CHAPTER2_SOUNDS = [
           "mono", False, 1, ch2l2_lift_gate, -2.0, attenuation=48),
     Sound("event.ch2l2.lift_motor", "Chapter 2 Level 2", "The service lift starting: a relay clunk, an electric motor winding up into a low whine, the cable creaking under tension (4 s)",
           "mono", False, 1, ch2l2_lift_motor, -3.0, attenuation=48),
+    Sound("music.credits.chapter_2", "Chapter 2 credits", "The end of the timeline: both chapters' menu themes and the Guard's lament for full orchestra, organ, piano and solo violin, resolved at last (once, 6:06; CC0 samples)",
+          "stereo", False, 1, lambda rng, variant: credits_theme_ch2.render(rng), -1.0, stream=True),
 ]

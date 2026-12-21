@@ -20,9 +20,9 @@ Previews and scratch output are in `output/` or `out/` inside each script's own 
 - **Sounds** also need **numpy**, **scipy** and the system's **libsndfile** (1.1 or newer,
   for MP3). On Arch: `sudo pacman -S python-numpy python-scipy libsndfile`. The `soundfile`
   package is used if installed; otherwise libsndfile is called directly.
-- **The sampled music** (`music.menu.chapter_2`) also needs the **FluidSynth** program
-  (`sudo pacman -S fluidsynth`) and its samples: run `python3 -I tools/sounds/common/soundfonts/fetch.py`
-  once (about 80 MB, CC0, not in git). Without them `export.py` stops with a message that says so.
+- **The sampled music** (`music.menu.chapter_2`, `music.credits.chapter_2`) also needs the **FluidSynth** program
+  (`sudo pacman -S fluidsynth`; on Windows, the zip of its GitHub releases, with its `bin` on the PATH) and its samples: run `python3 -I tools/sounds/common/soundfonts/fetch.py`
+  once (a 1.5 GB download and about 1.2 GB of SoundFonts made from it, CC0, not in git). Without them `export.py` stops with a message that says so.
 - **The logo** needs only Pillow and numpy: it draws its chalk letters itself, no font. The PNGs
   are committed.
 
@@ -211,13 +211,16 @@ dsp.py: the DSP toolkit · audio_io.py: reading/writing audio
 - `menu_theme_ch2.py`: Chapter 2's menu theme (a waltz for an old piano and a solo violin that
   leaves for the middle, on a worn disc), the notes written in code, called by `catalog.py`. It borrows `menu_piano.py`'s
   helpers and adds the old-recording finish (wow and flutter, band limit, hiss, crackle).
+- `credits_theme_ch2.py`: Chapter 2's final credits' theme, for orchestra ([Audio](audio.md#chapter-2s-final-credits)): the notes in
+  a small text notation, chords voiced by code, the stage, the hall and the mix. Renders in about 20 s.
 - `sampler.py`: plays a score through CC0 samples. A `Part` is one SoundFont instrument played by
   FluidSynth (its notes, controllers and pitch bends in seconds; `render()` writes a MIDI file of
   one tick a millisecond and runs `fluidsynth` dry, with its reverb and chorus off). A
   `SamplePlayer` does the same for a folder of WAV recordings with no SoundFont (the solo
   violin). Both return stereo audio for the piece to mix.
 - `soundfonts/`: `fetch.py` downloads the CC0 instruments with their SHA-256 (FreePats'
-  Old Piano FB SoundFont, and VSCO 2 CE's solo violin WAVs, listed in `solo_violin.sha256`); `SOURCES.md`
+  Old Piano FB SoundFont, VSCO 2 CE's solo violin WAVs, listed in `solo_violin.sha256`, and its orchestra, in `vsco_orchestra.sha256`);
+  `sfz2sf2.py` turns the orchestra's SFZ maps into SoundFonts, tuned and evened out; `SOURCES.md`
   lists them. The `.sf2` files, `solo_violin/` and `files/` are git-ignored.
 - `dsp.py`: 44.1 kHz, seeded noise (with resonant `peaks` if wanted), envelopes, filters,
   `struck()` (modes ringing from rest, driven by a force pulse whose length dulls the high
@@ -227,7 +230,7 @@ dsp.py: the DSP toolkit · audio_io.py: reading/writing audio
   mono, fades, normalisation.
 - `export.py`: the Ogg encoder stamps a random stream number into each file, so
   `export_manifest.json` keeps a hash of each file's audio and unchanged files are not
-  rewritten. Git diffs stay clean.
+  rewritten. Git diffs stay clean. With sound ids as arguments it exports only those.
 
 Licences: only CC0 recordings go into `cc0/` (with their source in `cc0/SOURCES.md`).
 Anything needing credit goes into `licensed/`, with its credit in `CREDITS.md`.

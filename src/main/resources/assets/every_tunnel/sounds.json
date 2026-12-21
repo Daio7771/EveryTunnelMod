@@ -1527,6 +1527,14 @@
       }
     ]
   },
+  "music.credits.chapter_2": {
+    "sounds": [
+      {
+        "name": "every_tunnel:music/credits/chapter_2_1",
+        "stream": true
+      }
+    ]
+  },
   "music.elevator": {
     "sounds": [
       {
