@@ -24,7 +24,7 @@ facility. Your shift starts in the service elevator. Play with headphones: **sou
 - **Puzzles and secrets.** Records, film reels, darts, breaker levers, safes cracked by ear, and
   company papers that say more than they should.
 - **Survival on a budget.** Stamina, thirst and a flashlight battery.
-- **21 achievements**, an in-game guide (main menu, GUIDE), and the whole game in English and
+- **24 achievements**, an in-game guide (main menu, GUIDE), and the whole game in English and
   Spanish (Spain).
 - **Looks right with or without shaders.** Tuned for Complementary Reimagined; Bliss and Photon
   work too.

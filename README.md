@@ -52,7 +52,7 @@ Chapter 2 unlocks when you finish Chapter 1.
 - **Survival on a budget.** Stamina, thirst and a flashlight battery, with a few batteries
   and water bottles left lying around by previous guards.
 - **Two complete chapters.** Chapter 1 has its own main menu, an elevator intro, five levels,
-  11 achievements, an ending and credits. Chapter 2 adds a prologue, four levels, 10 more
+  14 achievements, an ending and credits. Chapter 2 adds a prologue, four levels, 10 more
   achievements, the game's ending and its own credits, and SELECT CHAPTER in the menu switches
   between them. The game saves as you go, and CONTINUE takes you back.
 - **An in-game guide** (main menu, GUIDE), and the whole game in English and Spanish (Spain).
