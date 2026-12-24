@@ -39,7 +39,7 @@ import kotlin.math.sqrt
 class ObservantGuardEntity(type: EntityType<out PathAwareEntity>, world: World) : PathAwareEntity(type, world), GeoEntity {
 
     /** What it looks like doing: the animation each plays (`animation.observant_guard.*`). */
-    enum class Anim { IDLE, WALK, CHASE, ATTACK, STUNNED, DEATH, PUNCH, POINT, CHEST }
+    enum class Anim { IDLE, WALK, CHASE, ATTACK, STUNNED, DEATH, PUNCH, POINT, CHEST, STILL }
 
     private val animations: AnimatableInstanceCache = GeckoLibUtil.createInstanceCache(this)
 
@@ -48,6 +48,12 @@ class ObservantGuardEntity(type: EntityType<out PathAwareEntity>, world: World) 
     private var lastZ = 0.0
     private var pathSpeed = 0.0
     private var pathTarget: Position? = null
+
+    /**
+     * A stand-in that is not the fight's Guard: Chapter 2 Level 3's window puts one in the cell behind the glass, broken and perfectly still.
+     * Nothing of Level 2 ([Ch2L2Guard.drive]) decides anything for it. Server only.
+     */
+    var display = false
 
     var anim: Anim
         get() = Anim.entries.getOrElse(dataTracker.get(ANIM)) { Anim.IDLE }
@@ -71,6 +77,7 @@ class ObservantGuardEntity(type: EntityType<out PathAwareEntity>, world: World) 
     override fun mobTick() {
         super.mobTick()
         val world = world as? ServerWorld ?: return
+        if (display) return
         Ch2L2Guard.drive(this, world, world.server.ticks.toLong())
         footsteps()
     }
@@ -149,6 +156,7 @@ class ObservantGuardEntity(type: EntityType<out PathAwareEntity>, world: World) 
                         Anim.PUNCH -> PUNCH
                         Anim.POINT -> POINT
                         Anim.CHEST -> CHEST
+                        Anim.STILL -> STILL
                     },
                 )
             },
@@ -190,6 +198,7 @@ class ObservantGuardEntity(type: EntityType<out PathAwareEntity>, world: World) 
         val POINT: RawAnimation = RawAnimation.begin().thenPlayAndHold("animation.observant_guard.point")
         val CHEST: RawAnimation = RawAnimation.begin().thenPlay("animation.observant_guard.chest")
         val DEATH: RawAnimation = RawAnimation.begin().thenPlayAndHold("animation.observant_guard.death")
+        val STILL: RawAnimation = RawAnimation.begin().thenLoop("animation.observant_guard.still")
 
         fun createAttributes(): DefaultAttributeContainer.Builder = MobEntity.createMobAttributes()
             .add(EntityAttributes.GENERIC_MAX_HEALTH, 100.0)

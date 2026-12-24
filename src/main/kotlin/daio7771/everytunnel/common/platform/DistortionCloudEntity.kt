@@ -53,6 +53,13 @@ class DistortionCloudEntity(type: EntityType<*>, world: World) : DistortionEntit
             clock = CloudClock.of(if (value) config.gameGraceSeconds else config.graceSeconds, config.leaveSeconds)
         }
 
+    /**
+     * Server side only: it does not go of itself until someone has looked its way at least once (a cloud put in before the player has come near, like
+     * the one of a maze, would otherwise be gone before it is ever seen). Set by whoever puts it in.
+     */
+    var holdUntilSeen = false
+    private var wasSeen = false
+
     var jumps: Int
         get() = dataTracker.get(JUMPS)
         set(value) = dataTracker.set(JUMPS, value)
@@ -72,12 +79,13 @@ class DistortionCloudEntity(type: EntityType<*>, world: World) : DistortionEntit
         val players = watchers(world, WATCH_RANGE)
         players.minByOrNull { squaredDistanceTo(it) }?.let(::face)
         val lookers = players.filter { looksAt(world, it) }.mapTo(HashSet()) { it.uuid }
+        if (lookers.isNotEmpty()) wasSeen = true
         val tick = clock.tick(lookers)
         stare = tick.stare.toFloat()
         for (player in players) {
             if (player.uuid in tick.kill || touches(player)) kill(player)
         }
-        if (tick.leave && !inGame) leave()
+        if (tick.leave && !inGame && (wasSeen || !holdUntilSeen)) leave()
     }
 
     /** It is in front of [player], with nothing solid between their eyes and some part of it. */

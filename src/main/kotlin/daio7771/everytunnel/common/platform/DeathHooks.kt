@@ -108,6 +108,9 @@ object DeathHooks {
 
     // Server thread only.
     private val dying = HashMap<UUID, Dying>()
+
+    /** What a level says killed a player it is about to kill ([die]), in place of the damage's own cause. */
+    private val told = HashMap<UUID, String>()
     private val lastLevel = HashMap<UUID, String>()
 
     fun register() {
@@ -146,12 +149,25 @@ object DeathHooks {
     /** True from the fatal hit until the screen starts fading back in; a dying player makes no noise. */
     fun isDying(player: ServerPlayerEntity): Boolean = player.uuid in dying
 
+    /**
+     * Kills [player] with a cause of the level's own, [causeId]: the death screen shows `death.every_tunnel.<causeId>` and its `.tip`.
+     * An id starting with [TRAP_PREFIX] is a trap, told as "You died" and what happened rather than "Killed by".
+     */
+    fun die(player: ServerPlayerEntity, causeId: String) {
+        told[player.uuid] = causeId
+        player.kill()
+        told.remove(player.uuid)
+    }
+
+    const val TRAP_PREFIX = "trap_"
+
     private fun startDying(player: ServerPlayerEntity, levelId: String?, chapter: ChapterRestarts.Restart?, source: DamageSource) {
         for (listener in listeners) listener.died(player)
         player.health = 1f
         player.isSprinting = false
         val cause = if (chapter != null) causeOf(chapter.quiet, source) else causeOf(levelId!!, source)
-        val shown = cause != null && ServerPlayNetworking.canSend(player, CAUSE_PACKET_ID)
+        val causeId = told.remove(player.uuid) ?: cause?.id
+        val shown = causeId != null && ServerPlayNetworking.canSend(player, CAUSE_PACKET_ID)
         val backToKey = chapter == null && BACK_TO_KEY_TAG in LevelManager.tagsOf(PlayerLocationTracker.locationOf(player.uuid).zones)
         dying[player.uuid] = Dying(levelId, chapter, waits = shown, backToKey = backToKey)
         player.getAttributeInstance(EntityAttributes.GENERIC_MOVEMENT_SPEED)?.let { speed ->
@@ -163,7 +179,7 @@ object DeathHooks {
         }
         player.playSound(ModSounds.DEATH, SoundCategory.PLAYERS, 1f, 1f)
         sendFade(player, 1f, FADE_OUT_TICKS / 20f)
-        if (shown) ServerPlayNetworking.send(player, CAUSE_PACKET_ID, PacketByteBufs.create().writeString(cause!!.id))
+        if (shown) ServerPlayNetworking.send(player, CAUSE_PACKET_ID, PacketByteBufs.create().writeString(causeId!!))
         val where = levelId ?: "a later chapter's level"
         EveryTunnel.LOGGER.info("{} died in {}: restarting the level", player.name.string, where)
         PlaytestLog.died(player, where, source)
@@ -270,14 +286,21 @@ object DeathHooks {
     private fun startOf(levelId: String) =
         LevelManager.get(levelId)?.spawnPoints?.firstOrNull { RespawnHooks.TAG in it.tags }
 
-    fun sendFade(player: ServerPlayerEntity, darkness: Float, seconds: Float) {
+    /** Black by default; [rgb] (0xRRGGBB) fades to another colour, e.g. [WHITE] (Chapter 2's white area). */
+    fun sendFade(player: ServerPlayerEntity, darkness: Float, seconds: Float, rgb: Int = BLACK) {
         if (!ServerPlayNetworking.canSend(player, FADE_PACKET_ID)) return
         val buf = PacketByteBufs.create()
         buf.writeFloat(darkness)
         buf.writeFloat(seconds)
+        buf.writeInt(rgb)
         ServerPlayNetworking.send(player, FADE_PACKET_ID, buf)
     }
 
-    /** (darkness, seconds) */
-    fun readFade(buf: PacketByteBuf): Pair<Float, Float> = buf.readFloat() to buf.readFloat()
+    const val BLACK = 0x000000
+    const val WHITE = 0xFFFFFF
+
+    /** What a fade packet says: how covered the screen ends up ([darkness], 0 to 1), the [seconds] it takes and its colour ([rgb], 0xRRGGBB). */
+    data class Fade(val darkness: Float, val seconds: Float, val rgb: Int)
+
+    fun readFade(buf: PacketByteBuf): Fade = Fade(buf.readFloat(), buf.readFloat(), if (buf.isReadable) buf.readInt() else BLACK)
 }

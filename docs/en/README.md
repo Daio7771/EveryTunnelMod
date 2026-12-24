@@ -2,7 +2,7 @@
 
 Every Tunnel is a singleplayer psychological horror mod for Minecraft 1.20.1 (Fabric,
 Kotlin). The player is the new night-shift security guard of the Noname Complex, an
-abandoned underground facility. The current release (2.0.0-demo) is Chapter 1, complete, with five levels, and a demo of Chapter 2 (its prologue, a factory and the catacombs below). Chapter 1's levels: Level 1 (B1)
+abandoned underground facility. The current release (2.1-beta) is Chapter 1, with five levels, and Chapter 2 (its prologue, a factory, the catacombs below, the Archives and the Final Level with the game's ending), both complete. Chapter 1's levels: Level 1 (B1)
 has no enemies and teaches the player to listen; Level 2 (B2) adds the Pale man, who is blind and
 hunts by sound; Level 3 (B3) has the Observer, who only sees; Level 4 (B4), the VIP lounge, is all
 puzzles and no risk; Level 5 (B5), the laboratory, has the Hunters and the Distortions, and ends with
@@ -33,6 +33,8 @@ Read them in this order the first time:
 | [Cinematic system](common/cinematic-system.md) | The director's scene (guided camera, voice, subtitles, skipping), the fall, the final credits and Chapter 2's prologue |
 | [Chapter 2, Level 1](chapter2/level-1.md) | The factory level, built in phases on a private branch: its state machine, its JSON data files (and how to tune them with `/et reload`) and its debug commands |
 | [Chapter 2, Level 2](chapter2/level-2.md) | The catacombs under the factory, built in phases on a private branch: the way in down Level 1's manhole, its states, checkpoints and Chapter 2's saved game, the map made from `layout.json` by its generator and checks, its data files and its debug commands |
+| [Chapter 2, Level 3](chapter2/level-3.md) | The Archives, built in phases on a branch: the wake after Level 2's lift, its counters and saved game, the objects and pillars, the Archivists' maze, the Ventilation's EXIT and the white area (the window and the Tesseract's garages), the chase and the lift's ending, the map from `layout.json`, its data files and debug commands |
+| [Chapter 2, Level 4](chapter2/level-4.md) | The Final Level: the Loading Dock, the director's two fights, Rowan's house, Pale Man 14, the game's ending, its light, sounds, map and debug commands |
 | [Python tools](common/tools.md) | The generators for map, sounds, blocks, entity art and GUI |
 | [Building and release](common/building-and-release.md) | Gradle tasks, dev worlds, the release jar |
 | [Debugging](common/debugging.md) | Debug commands and the `[playtest]` log |

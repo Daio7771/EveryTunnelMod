@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "every_tunnel:block/ceiling_pipe",
+    "top": "every_tunnel:block/ceiling_pipe",
+    "side": "every_tunnel:block/ceiling_pipe"
+  }
+}

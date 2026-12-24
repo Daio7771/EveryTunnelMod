@@ -35,18 +35,16 @@ data class StaminaConfig(
     /** Maximum stamina points. */
     val max: Double = 100.0,
     /** Stamina lost per second while sprinting. */
-    val sprintDrainPerSecond: Double = 12.0,
-    /** Stamina lost per jump. */
-    val jumpCost: Double = 8.0,
+    val sprintDrainPerSecond: Double = 7.0,
     /** Stamina regained per second while not sprinting. */
-    val regenPerSecond: Double = 15.0,
+    val regenPerSecond: Double = 20.0,
     /** Seconds after the last stamina use before regeneration starts. */
     val regenDelaySeconds: Double = 1.5,
     /**
      * When stamina runs out the player is exhausted and cannot sprint until stamina
      * has regenerated to this percentage of [max].
      */
-    val exhaustedRecoverPercent: Double = 30.0,
+    val exhaustedRecoverPercent: Double = 20.0,
 )
 
 data class FoodConfig(
@@ -55,7 +53,7 @@ data class FoodConfig(
     /** Seconds the use key is held to eat. */
     val eatSeconds: Double = 1.5,
     /** Seconds of unlimited energy a food gives: sprinting and jumping cost no stamina. 0 gives none. */
-    val energySeconds: Double = 10.0,
+    val energySeconds: Double = 25.0,
 )
 
 /** Level 5's wrench, a heavy weapon (`common.platform.WrenchItem`). */

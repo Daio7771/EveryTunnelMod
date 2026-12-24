@@ -8,7 +8,7 @@ who "fell ill", three acts of tasks, a meeting and sneaking, ending in the super
 `origin`) until Levels 1 and 2 of the chapter are published. **Where it stands: phase 11, the QA pass, done: the level is
 finished.** It is reached from the main menu (Chapter 2, NEW GAME: the prologue, then the factory) and played from the clock to its end,
 the basement swept, locked in, and down the emergency manhole, every room furnished and peopled. Down the manhole, without a break, is
-[Level 2](level-2.md), the catacombs; both are published together as a demo.
+[Level 2](level-2.md), the catacombs.
 
 **How it is reached.** The main menu's Chapter 2, NEW GAME: the prologue (skippable), then the factory. The screen is black from
 the world's loading until the prologue begins, and the black of its end stays until the player stands in the factory. The level is not saved: it opens the same world as Chapter 1's saved game, so

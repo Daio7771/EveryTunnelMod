@@ -1,0 +1,163 @@
+{
+  "variants": {
+    "eyes=0,facing=north": [
+      {
+        "model": "every_tunnel:block/house_portrait_0_0"
+      },
+      {
+        "model": "every_tunnel:block/house_portrait_1_0"
+      },
+      {
+        "model": "every_tunnel:block/house_portrait_2_0"
+      }
+    ],
+    "eyes=1,facing=north": [
+      {
+        "model": "every_tunnel:block/house_portrait_0_1"
+      },
+      {
+        "model": "every_tunnel:block/house_portrait_1_1"
+      },
+      {
+        "model": "every_tunnel:block/house_portrait_2_1"
+      }
+    ],
+    "eyes=2,facing=north": [
+      {
+        "model": "every_tunnel:block/house_portrait_0_2"
+      },
+      {
+        "model": "every_tunnel:block/house_portrait_1_2"
+      },
+      {
+        "model": "every_tunnel:block/house_portrait_2_2"
+      }
+    ],
+    "eyes=0,facing=east": [
+      {
+        "model": "every_tunnel:block/house_portrait_0_0",
+        "y": 90
+      },
+      {
+        "model": "every_tunnel:block/house_portrait_1_0",
+        "y": 90
+      },
+      {
+        "model": "every_tunnel:block/house_portrait_2_0",
+        "y": 90
+      }
+    ],
+    "eyes=1,facing=east": [
+      {
+        "model": "every_tunnel:block/house_portrait_0_1",
+        "y": 90
+      },
+      {
+        "model": "every_tunnel:block/house_portrait_1_1",
+        "y": 90
+      },
+      {
+        "model": "every_tunnel:block/house_portrait_2_1",
+        "y": 90
+      }
+    ],
+    "eyes=2,facing=east": [
+      {
+        "model": "every_tunnel:block/house_portrait_0_2",
+        "y": 90
+      },
+      {
+        "model": "every_tunnel:block/house_portrait_1_2",
+        "y": 90
+      },
+      {
+        "model": "every_tunnel:block/house_portrait_2_2",
+        "y": 90
+      }
+    ],
+    "eyes=0,facing=south": [
+      {
+        "model": "every_tunnel:block/house_portrait_0_0",
+        "y": 180
+      },
+      {
+        "model": "every_tunnel:block/house_portrait_1_0",
+        "y": 180
+      },
+      {
+        "model": "every_tunnel:block/house_portrait_2_0",
+        "y": 180
+      }
+    ],
+    "eyes=1,facing=south": [
+      {
+        "model": "every_tunnel:block/house_portrait_0_1",
+        "y": 180
+      },
+      {
+        "model": "every_tunnel:block/house_portrait_1_1",
+        "y": 180
+      },
+      {
+        "model": "every_tunnel:block/house_portrait_2_1",
+        "y": 180
+      }
+    ],
+    "eyes=2,facing=south": [
+      {
+        "model": "every_tunnel:block/house_portrait_0_2",
+        "y": 180
+      },
+      {
+        "model": "every_tunnel:block/house_portrait_1_2",
+        "y": 180
+      },
+      {
+        "model": "every_tunnel:block/house_portrait_2_2",
+        "y": 180
+      }
+    ],
+    "eyes=0,facing=west": [
+      {
+        "model": "every_tunnel:block/house_portrait_0_0",
+        "y": 270
+      },
+      {
+        "model": "every_tunnel:block/house_portrait_1_0",
+        "y": 270
+      },
+      {
+        "model": "every_tunnel:block/house_portrait_2_0",
+        "y": 270
+      }
+    ],
+    "eyes=1,facing=west": [
+      {
+        "model": "every_tunnel:block/house_portrait_0_1",
+        "y": 270
+      },
+      {
+        "model": "every_tunnel:block/house_portrait_1_1",
+        "y": 270
+      },
+      {
+        "model": "every_tunnel:block/house_portrait_2_1",
+        "y": 270
+      }
+    ],
+    "eyes=2,facing=west": [
+      {
+        "model": "every_tunnel:block/house_portrait_0_2",
+        "y": 270
+      },
+      {
+        "model": "every_tunnel:block/house_portrait_1_2",
+        "y": 270
+      },
+      {
+        "model": "every_tunnel:block/house_portrait_2_2",
+        "y": 270
+      }
+    ]
+  }
+}

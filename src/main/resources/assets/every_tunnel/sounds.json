@@ -39,6 +39,62 @@
       }
     ]
   },
+  "ambient.ch2l3.cab_hum": {
+    "sounds": [
+      {
+        "name": "every_tunnel:ambient/ch2l3/cab_hum_1",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "ambient.ch2l4.chamber_hum": {
+    "sounds": [
+      {
+        "name": "every_tunnel:ambient/ch2l4/chamber_hum_1",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.ch2l4.dock": {
+    "sounds": [
+      {
+        "name": "every_tunnel:ambient/ch2l4/dock_1",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.ch2l4.house": {
+    "sounds": [
+      {
+        "name": "every_tunnel:ambient/ch2l4/house_1",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.ch2l4.offices": {
+    "sounds": [
+      {
+        "name": "every_tunnel:ambient/ch2l4/offices_1",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.ch2l4.studio": {
+    "sounds": [
+      {
+        "name": "every_tunnel:ambient/ch2l4/studio_1",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.ch2l4.survivors": {
+    "sounds": [
+      {
+        "name": "every_tunnel:ambient/ch2l4/survivors_1",
+        "stream": true
+      }
+    ]
+  },
   "ambient.cloud_game.static": {
     "sounds": [
       {
@@ -1298,6 +1354,487 @@
       }
     ]
   },
+  "event.ch2l3.chase_breath": {
+    "sounds": [
+      "every_tunnel:event/ch2l3/chase_breath_1",
+      "every_tunnel:event/ch2l3/chase_breath_2",
+      "every_tunnel:event/ch2l3/chase_breath_3"
+    ]
+  },
+  "event.ch2l3.chase_caught": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l3/chase_caught_1",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "event.ch2l3.chase_heartbeat": {
+    "sounds": [
+      "every_tunnel:event/ch2l3/chase_heartbeat_1",
+      "every_tunnel:event/ch2l3/chase_heartbeat_2",
+      "every_tunnel:event/ch2l3/chase_heartbeat_3",
+      "every_tunnel:event/ch2l3/chase_heartbeat_4"
+    ]
+  },
+  "event.ch2l3.chase_rumble": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l3/chase_rumble_1",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "every_tunnel:event/ch2l3/chase_rumble_2",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "every_tunnel:event/ch2l3/chase_rumble_3",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "event.ch2l3.crt_on": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l3/crt_on_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "every_tunnel:event/ch2l3/crt_on_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "every_tunnel:event/ch2l3/crt_on_3",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "event.ch2l3.door_open": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l3/door_open_1",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "event.ch2l3.fall": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l3/fall_1",
+        "stream": true
+      }
+    ]
+  },
+  "event.ch2l3.floor_collapse": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l3/floor_collapse_1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "event.ch2l3.floor_crack": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l3/floor_crack_1",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "event.ch2l3.library_white": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l3/library_white_1",
+        "stream": true,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "event.ch2l3.lift_door": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l3/lift_door_1",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "event.ch2l3.loot_land": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l3/loot_land_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "every_tunnel:event/ch2l3/loot_land_2",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "every_tunnel:event/ch2l3/loot_land_3",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "event.ch2l3.loot_throw": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l3/loot_throw_1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "every_tunnel:event/ch2l3/loot_throw_2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "every_tunnel:event/ch2l3/loot_throw_3",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "event.ch2l3.object_pickup": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l3/object_pickup_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "every_tunnel:event/ch2l3/object_pickup_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "event.ch2l3.pillar_place": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l3/pillar_place_1",
+        "attenuation_distance": 20
+      },
+      {
+        "name": "every_tunnel:event/ch2l3/pillar_place_2",
+        "attenuation_distance": 20
+      },
+      {
+        "name": "every_tunnel:event/ch2l3/pillar_place_3",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "event.ch2l3.pillar_reject": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l3/pillar_reject_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "every_tunnel:event/ch2l3/pillar_reject_2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "every_tunnel:event/ch2l3/pillar_reject_3",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "event.ch2l3.white_door": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l3/white_door_1",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "event.ch2l4.boss_crash": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l4/boss_crash_1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "event.ch2l4.boss_gem": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l4/boss_gem_1",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "event.ch2l4.boss_roar": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l4/boss_roar_1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "event.ch2l4.boss_stomp": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l4/boss_stomp_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "every_tunnel:event/ch2l4/boss_stomp_2",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "every_tunnel:event/ch2l4/boss_stomp_3",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "event.ch2l4.call": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l4/call",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "event.ch2l4.chain_rattle": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l4/chain_rattle_1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "event.ch2l4.container_hit": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l4/container_hit_1",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "event.ch2l4.director_enter": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l4/director_enter",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "event.ch2l4.director_fall": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l4/director_fall",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "event.ch2l4.director_struck_1": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l4/director_struck_1",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "event.ch2l4.director_struck_2": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l4/director_struck_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "event.ch2l4.door_burst": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l4/door_burst_1",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "event.ch2l4.door_knock": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l4/door_knock_1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "event.ch2l4.exit_birds": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l4/exit_birds_1",
+        "stream": true
+      }
+    ]
+  },
+  "event.ch2l4.exit_car_door": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l4/exit_car_door_1",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "event.ch2l4.exit_car_leave": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l4/exit_car_leave_1",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "event.ch2l4.exit_car_start": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l4/exit_car_start_1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "event.ch2l4.exit_shutter": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l4/exit_shutter_1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "event.ch2l4.far_metal": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l4/far_metal_1",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "every_tunnel:event/ch2l4/far_metal_2",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "every_tunnel:event/ch2l4/far_metal_3",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "event.ch2l4.house_creak": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l4/house_creak_1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "every_tunnel:event/ch2l4/house_creak_2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "every_tunnel:event/ch2l4/house_creak_3",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "event.ch2l4.news_page": {
+    "sounds": [
+      "every_tunnel:event/ch2l4/news_page_1"
+    ]
+  },
+  "event.ch2l4.news_room": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l4/news_room_1",
+        "stream": true
+      }
+    ]
+  },
+  "event.ch2l4.origins_bed": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l4/origins_bed_1",
+        "stream": true
+      }
+    ]
+  },
+  "event.ch2l4.radio_static": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l4/radio_static_1",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "event.ch2l4.radio_tune": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l4/radio_tune_1",
+        "attenuation_distance": 14
+      }
+    ]
+  },
+  "event.ch2l4.rematch_blind": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l4/rematch_blind",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "event.ch2l4.rematch_last": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l4/rematch_last",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "event.ch2l4.rematch_return": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l4/rematch_return",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "event.ch2l4.saw_idle": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l4/saw_idle_1",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "event.ch2l4.saw_rev": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l4/saw_rev_1",
+        "attenuation_distance": 56
+      }
+    ]
+  },
+  "event.ch2l4.saw_start": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l4/saw_start_1",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "event.ch2l4.screamer": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l4/screamer_1",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "event.ch2l4.shotgun": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l4/shotgun_1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "event.ch2l4.spray": {
+    "sounds": [
+      {
+        "name": "every_tunnel:event/ch2l4/spray_1",
+        "attenuation_distance": 20
+      }
+    ]
+  },
   "event.collapse": {
     "sounds": [
       "every_tunnel:event/collapse_1"
@@ -1511,6 +2048,46 @@
       }
     ]
   },
+  "music.ch2l4.boss": {
+    "sounds": [
+      {
+        "name": "every_tunnel:music/ch2l4/boss_1",
+        "stream": true
+      }
+    ]
+  },
+  "music.ch2l4.boss_rage": {
+    "sounds": [
+      {
+        "name": "every_tunnel:music/ch2l4/boss_rage_1",
+        "stream": true
+      }
+    ]
+  },
+  "music.ch2l4.credits": {
+    "sounds": [
+      {
+        "name": "every_tunnel:music/ch2l4/credits_1",
+        "stream": true
+      }
+    ]
+  },
+  "music.ch2l4.portraits": {
+    "sounds": [
+      {
+        "name": "every_tunnel:music/ch2l4/portraits_1",
+        "stream": true
+      }
+    ]
+  },
+  "music.ch2l4.run": {
+    "sounds": [
+      {
+        "name": "every_tunnel:music/ch2l4/run_1",
+        "stream": true
+      }
+    ]
+  },
   "music.chase": {
     "sounds": [
       {
@@ -1523,14 +2100,6 @@
     "sounds": [
       {
         "name": "every_tunnel:music/credits_1",
-        "stream": true
-      }
-    ]
-  },
-  "music.credits.chapter_2": {
-    "sounds": [
-      {
-        "name": "every_tunnel:music/credits/chapter_2_1",
         "stream": true
       }
     ]
@@ -1684,6 +2253,142 @@
   "voice.basement_recording": {
     "sounds": [
       "every_tunnel:voice/ch2l1/basement_recording"
+    ]
+  },
+  "voice.ch2l4.meeting_1": {
+    "sounds": [
+      {
+        "name": "every_tunnel:voice/ch2l4/meeting_1",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voice.ch2l4.meeting_3": {
+    "sounds": [
+      {
+        "name": "every_tunnel:voice/ch2l4/meeting_3",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voice.ch2l4.meeting_4": {
+    "sounds": [
+      {
+        "name": "every_tunnel:voice/ch2l4/meeting_4",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voice.ch2l4.news_1": {
+    "sounds": [
+      {
+        "name": "every_tunnel:voice/ch2l4/news_1",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voice.ch2l4.news_2": {
+    "sounds": [
+      {
+        "name": "every_tunnel:voice/ch2l4/news_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voice.ch2l4.news_3": {
+    "sounds": [
+      {
+        "name": "every_tunnel:voice/ch2l4/news_3",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voice.ch2l4.origins_1": {
+    "sounds": [
+      {
+        "name": "every_tunnel:voice/ch2l4/origins_1",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voice.ch2l4.origins_2": {
+    "sounds": [
+      {
+        "name": "every_tunnel:voice/ch2l4/origins_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voice.ch2l4.rowan_1": {
+    "sounds": [
+      {
+        "name": "every_tunnel:voice/ch2l4/rowan_1",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voice.ch2l4.rowan_2": {
+    "sounds": [
+      {
+        "name": "every_tunnel:voice/ch2l4/rowan_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voice.ch2l4.rowan_3": {
+    "sounds": [
+      {
+        "name": "every_tunnel:voice/ch2l4/rowan_3",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voice.ch2l4.rowan_4": {
+    "sounds": [
+      {
+        "name": "every_tunnel:voice/ch2l4/rowan_4",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voice.ch2l4.rowan_5": {
+    "sounds": [
+      {
+        "name": "every_tunnel:voice/ch2l4/rowan_5",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voice.ch2l4.rowan_6": {
+    "sounds": [
+      {
+        "name": "every_tunnel:voice/ch2l4/rowan_6",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voice.ch2l4.rowan_7": {
+    "sounds": [
+      {
+        "name": "every_tunnel:voice/ch2l4/rowan_7",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voice.ch2l4.rowan_8": {
+    "sounds": [
+      {
+        "name": "every_tunnel:voice/ch2l4/rowan_8",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voice.ch2l4.rowan_9": {
+    "sounds": [
+      {
+        "name": "every_tunnel:voice/ch2l4/rowan_9",
+        "attenuation_distance": 32
+      }
     ]
   },
   "voice.director.boss_01": {
@@ -1904,6 +2609,26 @@
   "voice.meeting_15": {
     "sounds": [
       "every_tunnel:voice/ch2l1/meeting_15"
+    ]
+  },
+  "voice.past_01": {
+    "sounds": [
+      "every_tunnel:voice/past/past_01"
+    ]
+  },
+  "voice.past_02": {
+    "sounds": [
+      "every_tunnel:voice/past/past_02"
+    ]
+  },
+  "voice.past_03": {
+    "sounds": [
+      "every_tunnel:voice/past/past_03"
+    ]
+  },
+  "voice.past_04": {
+    "sounds": [
+      "every_tunnel:voice/past/past_04"
     ]
   },
   "voice.prologue_01": {

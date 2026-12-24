@@ -2,7 +2,7 @@
 
 Every Tunnel es un mod de terror psicológico para un jugador en Minecraft 1.20.1 (Fabric,
 Kotlin). El jugador es el nuevo vigilante del turno de noche del Noname Complex, unas
-instalaciones subterráneas abandonadas. La versión actual (2.0.0-demo) es el Capítulo 1, completo, con cinco niveles, y una demo del Capítulo 2 (su prólogo, una fábrica y las catacumbas de debajo). Niveles del Capítulo 1: el Nivel 1 (B1)
+instalaciones subterráneas abandonadas. La versión actual (2.1-beta) es el Capítulo 1, con cinco niveles, y el Capítulo 2 (su prólogo, una fábrica, las catacumbas de debajo, los Archivos y el Nivel Final con el final del juego), ambos completos. Niveles del Capítulo 1: el Nivel 1 (B1)
 no tiene enemigos y enseña al jugador a escuchar; el Nivel 2 (B2) añade al Pale man, que es ciego y
 caza por el sonido; el Nivel 3 (B3) tiene al Observer, que solo ve; el Nivel 4 (B4), la zona VIP, es
 todo puzles y sin riesgo; el Nivel 5 (B5), el laboratorio, tiene a los Hunters y las Distortions, y
@@ -35,6 +35,8 @@ La primera vez, léelas en este orden:
 | [Sistema de cinemáticas](common/cinematic-system.md) | La escena del director (cámara guiada, voz, subtítulos, saltar), la caída, los créditos finales y el prólogo del Chapter 2 |
 | [Chapter 2, Nivel 1](chapter2/level-1.md) | El nivel de la fábrica, construido por fases en una rama privada: su máquina de estados, sus archivos de datos JSON (y cómo ajustarlos con `/et reload`) y sus comandos de depuración |
 | [Capítulo 2, Nivel 2](chapter2/level-2.md) | Las catacumbas bajo la fábrica, construidas por fases en una rama privada: la entrada por la alcantarilla del Nivel 1, sus estados, checkpoints y la partida guardada del Capítulo 2, el mapa que sale de `layout.json` con su generador y sus comprobaciones, sus archivos de datos y sus comandos de depuración |
+| [Capítulo 2, Nivel 3](chapter2/level-3.md) | Los Archivos, construidos por fases en una rama: el despertar tras el ascensor del Nivel 2, sus contadores y partida guardada, los objetos y los pilares, el laberinto de los Archivistas, el EXIT de la Ventilación y el área blanca (la ventana y los garajes del Tesseract), la persecución y el final del ascensor, el mapa que sale de `layout.json`, sus archivos de datos y sus comandos de depuración |
+| [Capítulo 2, Nivel 4](chapter2/level-4.md) | El Nivel Final: el Muelle de Carga, las dos peleas con el director, la casa de Rowan, Pale Man 14, el final del juego, su luz, sonidos, mapa y comandos de depuración |
 | [Herramientas Python](common/tools.md) | Los generadores del mapa, sonidos, bloques, arte de entidades y GUI |
 | [Compilación y release](common/building-and-release.md) | Tareas de Gradle, mundos de desarrollo, el jar de release |
 | [Depuración](common/debugging.md) | Comandos de depuración y el registro `[playtest]` |

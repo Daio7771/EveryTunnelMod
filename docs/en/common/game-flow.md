@@ -2,7 +2,7 @@
 
 *[Versión en español](../../es/common/game-flow.md) · [All pages](../README.md)*
 
-The demo plays from the main menu to the end credits. This page follows one playthrough
+Chapter 1 plays from the main menu to its credits. This page follows one playthrough
 and names the code behind each step.
 
 ```mermaid
@@ -42,6 +42,8 @@ flowchart TD
   `resources.zip` are replaced.
 - `client.ShaderSettings` writes the recommended settings into any Complementary pack in
   `shaderpacks/`, once per pack and settings version (see [Graphics](graphics.md)).
+- `client.VanillaTutorial` turns Minecraft's own tutorial ("punch a tree" and the rest) off if the options still have a step of it
+  left, and saves them. The option is the game's own, so the tutorial stays off in vanilla worlds too.
 - The Mojang splash screen plays as usual.
 
 ## 2. Main menu
@@ -49,6 +51,11 @@ flowchart TD
 `client.screen.MainMenuScreen` replaces vanilla's title screen wherever the game would open
 it (`MinecraftClientMixin`): at start-up, after leaving a world, after the credits, and when a
 screen closes with no world open (Escape in the options).
+
+**The first time of each launch a warning goes before it** (`client.screen.StartupNoticeScreen`, timeline in
+`core.menu.StartupNotice`): flashing lights, loud noises and jumpscares, and that the game is still in development. Plain
+text on black with no sound; its clock starts when the loading overlay has gone, any key or click closes it from the third
+second, and the menu (and its music) follow.
 
 - **The menu is a chapter's** (Chapter 1's to begin with): its scene and its music, and its way into the game. **SELECT CHAPTER** swaps the options for the chapters in the same menu, **CHAPTER 1**, **CHAPTER 2** and **BACK** (Escape does the same): moving over one previews its scene and music through a short fade (`MenuScene.show`, `MenuMusic.setChapter`), and choosing one makes the whole menu that chapter's, as it stays for as long as the game runs. **CHAPTER 2** carries a padlock until the achievement "Nothing in There" is earned. The way into the game is one option, by state. In Chapter 1's menu it is **CONTINUE** with a saved game (`platform.ContinueGame`) and **NEW GAME**, which opens Noname Complex, without one; to start over, Ctrl+Shift+D erases the saved game after asking (`EraseSaveScreen`) and NEW GAME is back. In Chapter 2's it is **NEW GAME** (a spoiler alert, `SpoilerAlertScreen`, that can be played through, while it is locked), which opens the world only to play Chapter 2 from its prologue ([Cinematic system](cinematic-system.md)), then its Level 1 and, down its manhole, Level 2; or, with Chapter 2's own saved game (Level 2's last checkpoint, [Chapter 2, Level 2](../chapter2/level-2.md#checkpoints-and-the-saved-game)), **CONTINUE**, which goes back there. Each chapter's saved game is apart: Ctrl+Shift+D erases the one of the menu's chapter. A saved game has: checkpoints at each level's start (with the inventory then; what is of no use from that level on is taken out first, in silence: the keycard on reaching Level 3, the master card and its four corners on reaching Level 5, `core.progress.LeftBehind`), Level 4 kept as it was left (`chapter1.level4.core.LoungeSave`), but for taking the key, and erased by the credits. If the world is missing it says "The map is missing.
   Reinstall the mod."
@@ -427,7 +434,7 @@ ring of corridors with the Workshop, the Waiting room and the Lockers, and a ste
 stairs down (one flight, its ceiling coming down with it, five blocks clear over each step). Layer 2, 10 blocks lower: the subjects' corridor with rooms S-1 to S-4, the Lab hall, a
 loop north through the Office, a loop south past Storage to the chemical room, the shortcut and the
 drain hatch behind a grate. Layer 3, 7 blocks lower again and east of it all, is the drain, dirty and
-industrial, and up its stairs the director's office (the boss's scene is still to come). Its zones are listed in
+industrial, and up its stairs the director's office (with the director's scene). Its zones are listed in
 [Levels](../chapter1/levels.md#level-5). What works so far:
 
 - **Layer 1, the tutorial.** The Lobby: a reception desk, seats, plants; seen from it, far down the corridor

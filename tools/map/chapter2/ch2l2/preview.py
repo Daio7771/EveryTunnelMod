@@ -25,7 +25,7 @@ import light as Light
 SCALE = 4
 MARGIN = 24
 LEGEND = 22
-STYLE_COLOURS = {"masonry": (150, 142, 128), "drain": (128, 112, 92), "machine": (96, 118, 140)}
+STYLE_COLOURS = {"masonry": (150, 142, 128), "drain": (128, 112, 92), "machine": (96, 118, 140), "service_lift": (84, 90, 76)}
 WATER = (40, 90, 170)
 WALL = (40, 40, 44)
 VOID = (14, 14, 16)

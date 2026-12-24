@@ -15,6 +15,7 @@
 |---|---|
 | `./gradlew build` | Compiles, runs the unit tests, builds the jar in `build/libs/` |
 | `./gradlew test` | Only the unit tests |
+| `./gradlew build -PtestBuild` | A test jar (what CI builds): the debug commands (`/everytunnel ...`, `/et ...`) are on in it (`DevWorlds.commands`); with cheats off, Open to LAN with cheats on to use them. It also has the Chapter 2 test menu (F8: buttons to go to a level, skip ahead, give survival items; `chapter2.client.Ch2HackMenuScreen`). A release is built without it |
 | `./gradlew runClient` | The game, at the main menu |
 | `./gradlew runClientMapWorld` | Straight into `noname_complex` (quick play). Fails early if the world or its datapack is missing |
 | `./gradlew runClientDevWorld` | Straight into `dev_flat`, the superflat test world |
@@ -53,7 +54,7 @@ with everything except Fabric Loader, LambDynamicLights and Cardinal Components:
 |---|---|
 | The mod | `remapJar` |
 | Fabric API, Fabric Language Kotlin, GeckoLib | jar-in-jar (`include`); Fabric Loader uses a newer copy if the player has one |
-| The map world | `packMapWorld` zips `run/saves/noname_complex` into `every_tunnel/world/noname_complex.zip` |
+| The map world | `packMapWorld` zips `run/saves/noname_complex` into `every_tunnel/world/noname_complex.zip`. Without that world (CI, a fresh clone), `python3 tools/map/common/world_template.py` makes it from `tools/map/common/world_template/` (its `level.dat`: Superflat, no player; `--from <level.dat>` remakes it), then `map_generator.py` installs its levels; it has no regions, the mod builds the levels on opening. CI (`.github/workflows/build.yml`) does both |
 | The player guide | `copyGuide` copies `docs/<lang>/guide/*.md` to `assets/every_tunnel/guide/<lang>/` |
 | `LICENSE.txt`, `CREDITS.md` | Renamed with the mod's name; the CC BY credit has to travel with the mod, and the credits list the bundled libraries |
 
@@ -62,7 +63,7 @@ with everything except Fabric Loader, LambDynamicLights and Cardinal Components:
 (`data/every_tunnel_*`), `data/chunks.dat` (force-loaded chunks), the saved mobs and items
 (`entities/`: without the mod's record of having spawned him, a packed Observer would come
 as a second one) and stray archives in `datapacks/`. It packs the world as
-it is **at that moment**, so build the map first (and empty Chapter 2's two levels with `/et ch2 l1 unbuild` and `/et ch2 l2 unbuild`: their region files would travel in the zip). Without that world (a fresh clone), the
+it is **at that moment**, so build the map first (and empty Chapter 2's Levels 1 and 2 with `/et ch2 l1 unbuild` and `/et ch2 l2 unbuild`: their region files would travel in the zip; Level 3 has no `unbuild` yet, so do not enter it in the world you pack). Without that world (a fresh clone), the
 jar simply has no map.
 
 Not bundled, for licence reasons:
@@ -100,7 +101,7 @@ When uploading:
 
 | Field | Value |
 |---|---|
-| Summary (the line under the name) | `You are the new night-shift security guard of the Noname Complex, an abandoned underground facility. Chapter 1 is complete; the Chapter 2 demo adds a factory and the catacombs below.` |
+| Summary (the line under the name) | `You are the new night-shift security guard of the Noname Complex, an abandoned underground facility. Two complete chapters of psychological horror, where sound is the game.` |
 | Project icon | `docs/media/logo.png` (512×512) |
 | Game version | 1.20.1 |
 | Mod loader | Fabric |
@@ -111,7 +112,7 @@ When uploading:
 | License | All Rights Reserved. The CC BY 4.0 music credit must stay in the description |
 | Source | https://github.com/Daio7771/EveryTunnelMod |
 | Issues | https://github.com/Daio7771/EveryTunnelMod/issues |
-| File | The release jar (`everytunnerBuild`), display name `Every Tunnel <version>` (e.g. `Every Tunnel 2.0.0-demo`), release type **Beta** or **Release**: decided when it is published (see below) |
+| File | The release jar (`everytunnerBuild`), display name `Every Tunnel Beta v<number>` (e.g. `Every Tunnel Beta v2.1`), release type **Beta** (see below) |
 | File changelog | What changed in this version, for players |
 
 The same jar goes to the repository's
@@ -133,7 +134,7 @@ All in `gradle.properties`:
 | Cardinal Components | 5.2.3 |
 | Sound Physics Remastered (dev) | fabric-1.20.1-1.5.1 |
 | Sodium / Iris / Indium (dev) | 0.5.13 / 1.7.6 / 1.0.36 |
-| Mod version | `mod_version` (2.0.0-demo, shown in the main menu as "v2.0.0-demo": the line is `menu.every_tunnel.version`, which takes the version) |
+| Mod version | `mod_version` (2.1-beta, shown in the main menu as "v2.1-beta": the line is `menu.every_tunnel.version`, which takes the version) |
 
 ## Open release questions
 
@@ -141,8 +142,7 @@ Decided: the `[playtest]` log stays on (it helps with GitHub issues), and the sh
 recommended are Complementary Reimagined, Bliss Shaders and Photon Shaders (tested), though any
 shader pack works.
 
-Still to decide: the release type on CurseForge. 2.0.0-demo (Chapter 1 complete plus the Chapter 2
-demo) is the first **Beta**; move to **Release** once a jar has passed a clean-instance test (a new launcher instance with only
+Release type on CurseForge: 2.1-beta (both chapters complete) is a **Beta**; move to **Release** once a jar has passed a clean-instance test (a new launcher instance with only
 LambDynamicLights and Cardinal Components) and a few players' logs have come back without
 mod errors. Also open: the world resource pack prompt, and whether the jar still needs the
 pre-built regions (the map rebuilds on every open anyway).

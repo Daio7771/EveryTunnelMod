@@ -43,7 +43,7 @@ cambia nada más.
 
 ### Stamina
 
-- Baja al esprintar (12/s) y con cada salto (8). Se regenera a 15/s tras 1,5 s sin usarla.
+- Baja al esprintar (7/s); saltar no cuesta nada. Se regenera a 20/s tras 1,5 s sin usarla.
 - A 0 el jugador está **agotado**: no puede esprintar hasta que la stamina vuelve al 30%. Lo
   impone el cliente (`ClientPlayerEntityMixin` hace que `canSprint` sea false), porque el
   sprint lo decide el cliente.
@@ -53,7 +53,7 @@ cambia nada más.
   los bordes de la pantalla se oscurecen y laten con cada respiración
   (`client.hud.ExhaustionVignette`), y el jadeo es un ruido para el Pale man una vez por
   segundo.
-- **Energía de la comida** (`food.energy_seconds`, 10): mientras dura, esprintar y saltar no cuestan nada y la stamina se
+- **Energía de la comida** (`food.energy_seconds`, 25): mientras dura, esprintar y saltar no cuestan nada y la stamina se
   mantiene llena (un jugador agotado deja de estarlo) (`ResourceSystem.eat`, `ResourceState.energySeconds`; no se guarda
   con el mundo). Una comida que se come mientras aún dura se come igualmente y se desperdicia: no suma tiempo. Los
   pulmones del HUD se ven dorados entretanto (`ResourceSyncPacket.energised`). En un nivel seguro (el Nivel 4) la stamina
@@ -77,7 +77,7 @@ lleno no puede beber ("You are not thirsty"). Se gasta fuera de Creativo.
 ### Comer
 
 `ModItems` (`food_plate`, `food_popcorn`, `food_snack`, con el mismo efecto los tres),
-`platform.FoodHooks`: mantén pulsado usar 1,5 s para comer: +8 de vida (4 corazones, nada con la vida llena) y 10 s de
+`platform.FoodHooks`: mantén pulsado usar 1,5 s para comer: +8 de vida (4 corazones, nada con la vida llena) y 25 s de
 energía ilimitada (véase [Stamina](#stamina)). Se puede comer con la vida llena y en cualquier nivel. Hace un ruido
 como beber. Se consume fuera de Creativo.
 
@@ -183,11 +183,10 @@ Cada clave y su valor por defecto:
 | `config_version` | 1 | Versión del formato del archivo |
 | **`stamina`** | | |
 | `max` | 100 | Stamina máxima |
-| `sprint_drain_per_second` | 12 | Se pierde por segundo al esprintar |
-| `jump_cost` | 8 | Se pierde por salto |
-| `regen_per_second` | 15 | Se recupera por segundo sin esprintar |
+| `sprint_drain_per_second` | 7 | Se pierde por segundo al esprintar |
+| `regen_per_second` | 20 | Se recupera por segundo sin esprintar |
 | `regen_delay_seconds` | 1.5 | Espera tras el último uso antes de regenerar |
-| `exhausted_recover_percent` | 30 | Agotado hasta que la stamina vuelve a este % |
+| `exhausted_recover_percent` | 20 | Agotado hasta que la stamina vuelve a este % |
 | **`thirst`** | | |
 | `max` | 100 | Sed máxima (lleno = sin sed) |
 | `drain_per_minute` | 5 | Se pierde por minuto |
@@ -199,7 +198,7 @@ Cada clave y su valor por defecto:
 | **`food`** | | |
 | `heal` | 8 | Vida que devuelve una comida |
 | `eat_seconds` | 1,5 | Tiempo que se tarda en comer |
-| `energy_seconds` | 10 | Segundos de energía ilimitada que da una comida (0 = ninguno) |
+| `energy_seconds` | 25 | Segundos de energía ilimitada que da una comida (0 = ninguno) |
 | **`flashlight`** | | |
 | `battery_max_seconds` | 180 | Segundos de luz de una batería llena |
 | `low_battery_warning_percent` | 20 | Por debajo, el HUD parpadea y el haz falla |

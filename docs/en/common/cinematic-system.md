@@ -240,6 +240,18 @@ the same camera, bands, subtitles and skip, but it is not in a level. `/everytun
   game is never left inside the room.
 - **Not there yet:** the hand-over to Chapter 2's Level 1 (the scene ends and gives the player back).
 
+## The game's ending
+
+The ending ([Chapter 2, Level 4](../chapter2/level-4.md)) added these to `CutsceneView.Kind`; every earlier scene keeps the defaults.
+
+- `holdToSkip`: skipped by holding the jump key for 1.5 s (`core.cutscene.HoldSkip`), with a notice that fills, instead of pressing it twice.
+- `framed = false`: no cinema bands (the television picture); the subtitles stand where the lower band would be, with a shadow.
+- `draw`: a picture over the whole screen (the newspapers, the broadcast), under the bands and the subtitles.
+- `leadsOn`: another scene follows, so the screen stays black until it begins (`SceneCurtain`, which gives the view back after 5 s if it never does).
+- `hushesWorld`: every sound but the scene's own (`MASTER`) and the voices is turned down (`WorldHush`, through `SoundSystemMixin`).
+
+A shot can also walk (`Shot.bob`) and keep its aim on something that moves (`Look.Moving`).
+
 ## Adding another cinematic
 
 `CutsceneView` plays a `Kind` (the director's, the prologue's): each names its `Timeline`, the packet that skips

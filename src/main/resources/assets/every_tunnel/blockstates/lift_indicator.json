@@ -1,0 +1,169 @@
+{
+  "variants": {
+    "facing=north,shown=0": {
+      "model": "every_tunnel:block/lift_indicator_0"
+    },
+    "facing=east,shown=0": {
+      "model": "every_tunnel:block/lift_indicator_0",
+      "y": 90
+    },
+    "facing=south,shown=0": {
+      "model": "every_tunnel:block/lift_indicator_0",
+      "y": 180
+    },
+    "facing=west,shown=0": {
+      "model": "every_tunnel:block/lift_indicator_0",
+      "y": 270
+    },
+    "facing=north,shown=1": {
+      "model": "every_tunnel:block/lift_indicator_1"
+    },
+    "facing=east,shown=1": {
+      "model": "every_tunnel:block/lift_indicator_1",
+      "y": 90
+    },
+    "facing=south,shown=1": {
+      "model": "every_tunnel:block/lift_indicator_1",
+      "y": 180
+    },
+    "facing=west,shown=1": {
+      "model": "every_tunnel:block/lift_indicator_1",
+      "y": 270
+    },
+    "facing=north,shown=2": {
+      "model": "every_tunnel:block/lift_indicator_2"
+    },
+    "facing=east,shown=2": {
+      "model": "every_tunnel:block/lift_indicator_2",
+      "y": 90
+    },
+    "facing=south,shown=2": {
+      "model": "every_tunnel:block/lift_indicator_2",
+      "y": 180
+    },
+    "facing=west,shown=2": {
+      "model": "every_tunnel:block/lift_indicator_2",
+      "y": 270
+    },
+    "facing=north,shown=3": {
+      "model": "every_tunnel:block/lift_indicator_3"
+    },
+    "facing=east,shown=3": {
+      "model": "every_tunnel:block/lift_indicator_3",
+      "y": 90
+    },
+    "facing=south,shown=3": {
+      "model": "every_tunnel:block/lift_indicator_3",
+      "y": 180
+    },
+    "facing=west,shown=3": {
+      "model": "every_tunnel:block/lift_indicator_3",
+      "y": 270
+    },
+    "facing=north,shown=4": {
+      "model": "every_tunnel:block/lift_indicator_4"
+    },
+    "facing=east,shown=4": {
+      "model": "every_tunnel:block/lift_indicator_4",
+      "y": 90
+    },
+    "facing=south,shown=4": {
+      "model": "every_tunnel:block/lift_indicator_4",
+      "y": 180
+    },
+    "facing=west,shown=4": {
+      "model": "every_tunnel:block/lift_indicator_4",
+      "y": 270
+    },
+    "facing=north,shown=5": {
+      "model": "every_tunnel:block/lift_indicator_5"
+    },
+    "facing=east,shown=5": {
+      "model": "every_tunnel:block/lift_indicator_5",
+      "y": 90
+    },
+    "facing=south,shown=5": {
+      "model": "every_tunnel:block/lift_indicator_5",
+      "y": 180
+    },
+    "facing=west,shown=5": {
+      "model": "every_tunnel:block/lift_indicator_5",
+      "y": 270
+    },
+    "facing=north,shown=6": {
+      "model": "every_tunnel:block/lift_indicator_6"
+    },
+    "facing=east,shown=6": {
+      "model": "every_tunnel:block/lift_indicator_6",
+      "y": 90
+    },
+    "facing=south,shown=6": {
+      "model": "every_tunnel:block/lift_indicator_6",
+      "y": 180
+    },
+    "facing=west,shown=6": {
+      "model": "every_tunnel:block/lift_indicator_6",
+      "y": 270
+    },
+    "facing=north,shown=7": {
+      "model": "every_tunnel:block/lift_indicator_7"
+    },
+    "facing=east,shown=7": {
+      "model": "every_tunnel:block/lift_indicator_7",
+      "y": 90
+    },
+    "facing=south,shown=7": {
+      "model": "every_tunnel:block/lift_indicator_7",
+      "y": 180
+    },
+    "facing=west,shown=7": {
+      "model": "every_tunnel:block/lift_indicator_7",
+      "y": 270
+    },
+    "facing=north,shown=8": {
+      "model": "every_tunnel:block/lift_indicator_8"
+    },
+    "facing=east,shown=8": {
+      "model": "every_tunnel:block/lift_indicator_8",
+      "y": 90
+    },
+    "facing=south,shown=8": {
+      "model": "every_tunnel:block/lift_indicator_8",
+      "y": 180
+    },
+    "facing=west,shown=8": {
+      "model": "every_tunnel:block/lift_indicator_8",
+      "y": 270
+    },
+    "facing=north,shown=9": {
+      "model": "every_tunnel:block/lift_indicator_9"
+    },
+    "facing=east,shown=9": {
+      "model": "every_tunnel:block/lift_indicator_9",
+      "y": 90
+    },
+    "facing=south,shown=9": {
+      "model": "every_tunnel:block/lift_indicator_9",
+      "y": 180
+    },
+    "facing=west,shown=9": {
+      "model": "every_tunnel:block/lift_indicator_9",
+      "y": 270
+    },
+    "facing=north,shown=10": {
+      "model": "every_tunnel:block/lift_indicator_10"
+    },
+    "facing=east,shown=10": {
+      "model": "every_tunnel:block/lift_indicator_10",
+      "y": 90
+    },
+    "facing=south,shown=10": {
+      "model": "every_tunnel:block/lift_indicator_10",
+      "y": 180
+    },
+    "facing=west,shown=10": {
+      "model": "every_tunnel:block/lift_indicator_10",
+      "y": 270
+    }
+  }
+}

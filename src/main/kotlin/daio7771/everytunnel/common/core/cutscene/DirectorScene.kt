@@ -44,7 +44,8 @@ data class TitleCue(val key: String, val start: Int, val typeTicks: Int, val hol
  * ([actions]), when he looks away from the player ([lookAway], tick ranges), and the tick his mask lies on the
  * desk ([maskDown]), all on the same ticks. A scene that opens out of black has the screen black for
  * [blackTicks], then fading out over [fadeTicks]; one that ends in a cut goes black at [cutAt] and stays so ([blackAt]),
- * and may type a [title] on it.
+ * and may type a [title] on it. A [veil] darkens the screen by keyframes (tick, how black), eased between them: eyelids
+ * opening and closing; before its first key it does nothing, after its last it keeps the last value.
  */
 class Timeline(
     val cutscene: Cutscene,
@@ -57,14 +58,28 @@ class Timeline(
     val fadeTicks: Int = 0,
     val cutAt: Int = Int.MAX_VALUE,
     val title: TitleCue? = null,
+    val veil: List<Pair<Int, Double>> = emptyList(),
 ) {
+    init {
+        require(veil.zipWithNext().all { (a, b) -> a.first < b.first }) { "veil keys must be in order" }
+    }
 
     /** How black the screen is at [tick] (fractional): 1 all black, 0 clear. */
-    fun blackAt(tick: Double): Double = when {
+    fun blackAt(tick: Double): Double = maxOf(veilAt(tick), when {
         tick >= cutAt -> 1.0
         tick < blackTicks -> 1.0
         fadeTicks > 0 && tick < blackTicks + fadeTicks -> 1.0 - Cutscene.ease((tick - blackTicks) / fadeTicks)
         else -> 0.0
+    })
+
+    /** The [veil] at [tick] (fractional): 0 before its first key. */
+    fun veilAt(tick: Double): Double {
+        if (veil.isEmpty() || tick < veil.first().first) return 0.0
+        if (tick >= veil.last().first) return veil.last().second
+        val i = veil.indexOfLast { it.first <= tick }
+        val (t0, v0) = veil[i]
+        val (t1, v1) = veil[i + 1]
+        return v0 + (v1 - v0) * Cutscene.ease((tick - t0) / (t1 - t0))
     }
 
     /** The subtitle on screen at [tick] (fractional), or null. */

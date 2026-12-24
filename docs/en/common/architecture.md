@@ -80,6 +80,7 @@ daio7771.everytunnel.chapter2            Chapter2 (entrypoint), core/ (its progr
                         .prologue        core/  platform/            (client: chapter2.prologue.client)
                         .level1          core/  platform/            (client: chapter2.level1.client)
                         .level2          core/  platform/
+                        .level3          core/  platform/
 ```
 
 The rule: **`common` never names a chapter, a chapter reaches `common` only through its extension points, and a chapter never names another.** `ChapterBoundaryTest` checks every source
@@ -196,19 +197,20 @@ What the mod remembers is saved with the world, in `<world>/data/`, as vanilla
 | `every_tunnel_lights.dat` | `KeycardHooks` | The lights the keycard put out, to restore them |
 | `every_tunnel_ch2_l1.dat` | `Ch2L1Build` | Which map plan Chapter 2's Level 1 was built from (its fingerprint), so it is rebuilt when the plan changes |
 | `every_tunnel_ch2_l2.dat` | `Ch2L2Build` | The same for Chapter 2's Level 2, the catacombs |
+| `every_tunnel_ch2_l3.dat` | `Ch2L3Build` | The same for Chapter 2's Level 3, The Archives |
 
 `packMapWorld` leaves all of these out of the release jar, so a fresh install starts clean.
 
 The player's progress is kept apart, with the player's own data: `platform.ProgressService`,
 on Cardinal Components (`platform.CardinalProgress`; Chapter 2 keeps its own component, `chapter2.platform.Ch2Progress`: the only
-classes that touch the library). It survives death and reaches that player's client; a new game clears both. Chapter 2's saved game (Level 2's last checkpoint: its state, counters and inventory) is in that component;
+classes that touch the library). It survives death and reaches that player's client; a new game clears both. Chapter 2's saved game (the last checkpoint of Levels 2 and 3: its state, counters and inventory; Level 3's also keeps a seed) is in that component;
 only an empty file in the world's folder, `every_tunnel_chapter2_continue` (`ChapterRequest.setSaved`), tells the main menu, as
 `every_tunnel_continue` does for Chapter 1.
 
 Outside the world, in the game's `config/` folder: `every_tunnel/gameplay.json` (the
 gameplay config) and `every_tunnel/shader_settings_applied.txt` (which shader packs
-`ShaderSettings` has already set up), and, only when the developer puts them there, `every_tunnel/ch2/l1/*.json` and `every_tunnel/ch2/l2/*.json` (edited
-copies of the data of Chapter 2's Levels 1 and 2, read on `/et reload`).
+`ShaderSettings` has already set up), and, only when the developer puts them there, `every_tunnel/ch2/l1/*.json`, `every_tunnel/ch2/l2/*.json` and `every_tunnel/ch2/l3/*.json`
+(edited copies of the data of Chapter 2's Levels 1 to 3, read on `/et reload`).
 
 ## Mixins
 

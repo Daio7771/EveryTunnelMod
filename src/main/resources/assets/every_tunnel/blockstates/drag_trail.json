@@ -1,0 +1,292 @@
+{
+  "variants": {
+    "facing=down,pattern=0": {
+      "model": "every_tunnel:block/drag_trail_0"
+    },
+    "facing=down,pattern=1": {
+      "model": "every_tunnel:block/drag_trail_1"
+    },
+    "facing=down,pattern=2": {
+      "model": "every_tunnel:block/drag_trail_2"
+    },
+    "facing=down,pattern=3": {
+      "model": "every_tunnel:block/drag_trail_0"
+    },
+    "facing=down,pattern=4": {
+      "model": "every_tunnel:block/drag_trail_1"
+    },
+    "facing=down,pattern=5": {
+      "model": "every_tunnel:block/drag_trail_2"
+    },
+    "facing=down,pattern=6": {
+      "model": "every_tunnel:block/drag_trail_0"
+    },
+    "facing=down,pattern=7": {
+      "model": "every_tunnel:block/drag_trail_1"
+    },
+    "facing=down,pattern=8": {
+      "model": "every_tunnel:block/drag_trail_2"
+    },
+    "facing=down,pattern=9": {
+      "model": "every_tunnel:block/drag_trail_0"
+    },
+    "facing=down,pattern=10": {
+      "model": "every_tunnel:block/drag_trail_1"
+    },
+    "facing=down,pattern=11": {
+      "model": "every_tunnel:block/drag_trail_2"
+    },
+    "facing=down,pattern=12": {
+      "model": "every_tunnel:block/drag_trail_0"
+    },
+    "facing=down,pattern=13": {
+      "model": "every_tunnel:block/drag_trail_1"
+    },
+    "facing=down,pattern=14": {
+      "model": "every_tunnel:block/drag_trail_2"
+    },
+    "facing=down,pattern=15": {
+      "model": "every_tunnel:block/drag_trail_0"
+    },
+    "facing=up,pattern=0": {
+      "model": "every_tunnel:block/drag_trail_0"
+    },
+    "facing=up,pattern=1": {
+      "model": "every_tunnel:block/drag_trail_1"
+    },
+    "facing=up,pattern=2": {
+      "model": "every_tunnel:block/drag_trail_2"
+    },
+    "facing=up,pattern=3": {
+      "model": "every_tunnel:block/drag_trail_0"
+    },
+    "facing=up,pattern=4": {
+      "model": "every_tunnel:block/drag_trail_1"
+    },
+    "facing=up,pattern=5": {
+      "model": "every_tunnel:block/drag_trail_2"
+    },
+    "facing=up,pattern=6": {
+      "model": "every_tunnel:block/drag_trail_0"
+    },
+    "facing=up,pattern=7": {
+      "model": "every_tunnel:block/drag_trail_1"
+    },
+    "facing=up,pattern=8": {
+      "model": "every_tunnel:block/drag_trail_2"
+    },
+    "facing=up,pattern=9": {
+      "model": "every_tunnel:block/drag_trail_0"
+    },
+    "facing=up,pattern=10": {
+      "model": "every_tunnel:block/drag_trail_1"
+    },
+    "facing=up,pattern=11": {
+      "model": "every_tunnel:block/drag_trail_2"
+    },
+    "facing=up,pattern=12": {
+      "model": "every_tunnel:block/drag_trail_0"
+    },
+    "facing=up,pattern=13": {
+      "model": "every_tunnel:block/drag_trail_1"
+    },
+    "facing=up,pattern=14": {
+      "model": "every_tunnel:block/drag_trail_2"
+    },
+    "facing=up,pattern=15": {
+      "model": "every_tunnel:block/drag_trail_0"
+    },
+    "facing=north,pattern=0": {
+      "model": "every_tunnel:block/drag_trail_0"
+    },
+    "facing=north,pattern=1": {
+      "model": "every_tunnel:block/drag_trail_1"
+    },
+    "facing=north,pattern=2": {
+      "model": "every_tunnel:block/drag_trail_2"
+    },
+    "facing=north,pattern=3": {
+      "model": "every_tunnel:block/drag_trail_0"
+    },
+    "facing=north,pattern=4": {
+      "model": "every_tunnel:block/drag_trail_1"
+    },
+    "facing=north,pattern=5": {
+      "model": "every_tunnel:block/drag_trail_2"
+    },
+    "facing=north,pattern=6": {
+      "model": "every_tunnel:block/drag_trail_0"
+    },
+    "facing=north,pattern=7": {
+      "model": "every_tunnel:block/drag_trail_1"
+    },
+    "facing=north,pattern=8": {
+      "model": "every_tunnel:block/drag_trail_2"
+    },
+    "facing=north,pattern=9": {
+      "model": "every_tunnel:block/drag_trail_0"
+    },
+    "facing=north,pattern=10": {
+      "model": "every_tunnel:block/drag_trail_1"
+    },
+    "facing=north,pattern=11": {
+      "model": "every_tunnel:block/drag_trail_2"
+    },
+    "facing=north,pattern=12": {
+      "model": "every_tunnel:block/drag_trail_0"
+    },
+    "facing=north,pattern=13": {
+      "model": "every_tunnel:block/drag_trail_1"
+    },
+    "facing=north,pattern=14": {
+      "model": "every_tunnel:block/drag_trail_2"
+    },
+    "facing=north,pattern=15": {
+      "model": "every_tunnel:block/drag_trail_0"
+    },
+    "facing=south,pattern=0": {
+      "model": "every_tunnel:block/drag_trail_0"
+    },
+    "facing=south,pattern=1": {
+      "model": "every_tunnel:block/drag_trail_1"
+    },
+    "facing=south,pattern=2": {
+      "model": "every_tunnel:block/drag_trail_2"
+    },
+    "facing=south,pattern=3": {
+      "model": "every_tunnel:block/drag_trail_0"
+    },
+    "facing=south,pattern=4": {
+      "model": "every_tunnel:block/drag_trail_1"
+    },
+    "facing=south,pattern=5": {
+      "model": "every_tunnel:block/drag_trail_2"
+    },
+    "facing=south,pattern=6": {
+      "model": "every_tunnel:block/drag_trail_0"
+    },
+    "facing=south,pattern=7": {
+      "model": "every_tunnel:block/drag_trail_1"
+    },
+    "facing=south,pattern=8": {
+      "model": "every_tunnel:block/drag_trail_2"
+    },
+    "facing=south,pattern=9": {
+      "model": "every_tunnel:block/drag_trail_0"
+    },
+    "facing=south,pattern=10": {
+      "model": "every_tunnel:block/drag_trail_1"
+    },
+    "facing=south,pattern=11": {
+      "model": "every_tunnel:block/drag_trail_2"
+    },
+    "facing=south,pattern=12": {
+      "model": "every_tunnel:block/drag_trail_0"
+    },
+    "facing=south,pattern=13": {
+      "model": "every_tunnel:block/drag_trail_1"
+    },
+    "facing=south,pattern=14": {
+      "model": "every_tunnel:block/drag_trail_2"
+    },
+    "facing=south,pattern=15": {
+      "model": "every_tunnel:block/drag_trail_0"
+    },
+    "facing=west,pattern=0": {
+      "model": "every_tunnel:block/drag_trail_0"
+    },
+    "facing=west,pattern=1": {
+      "model": "every_tunnel:block/drag_trail_1"
+    },
+    "facing=west,pattern=2": {
+      "model": "every_tunnel:block/drag_trail_2"
+    },
+    "facing=west,pattern=3": {
+      "model": "every_tunnel:block/drag_trail_0"
+    },
+    "facing=west,pattern=4": {
+      "model": "every_tunnel:block/drag_trail_1"
+    },
+    "facing=west,pattern=5": {
+      "model": "every_tunnel:block/drag_trail_2"
+    },
+    "facing=west,pattern=6": {
+      "model": "every_tunnel:block/drag_trail_0"
+    },
+    "facing=west,pattern=7": {
+      "model": "every_tunnel:block/drag_trail_1"
+    },
+    "facing=west,pattern=8": {
+      "model": "every_tunnel:block/drag_trail_2"
+    },
+    "facing=west,pattern=9": {
+      "model": "every_tunnel:block/drag_trail_0"
+    },
+    "facing=west,pattern=10": {
+      "model": "every_tunnel:block/drag_trail_1"
+    },
+    "facing=west,pattern=11": {
+      "model": "every_tunnel:block/drag_trail_2"
+    },
+    "facing=west,pattern=12": {
+      "model": "every_tunnel:block/drag_trail_0"
+    },
+    "facing=west,pattern=13": {
+      "model": "every_tunnel:block/drag_trail_1"
+    },
+    "facing=west,pattern=14": {
+      "model": "every_tunnel:block/drag_trail_2"
+    },
+    "facing=west,pattern=15": {
+      "model": "every_tunnel:block/drag_trail_0"
+    },
+    "facing=east,pattern=0": {
+      "model": "every_tunnel:block/drag_trail_0"
+    },
+    "facing=east,pattern=1": {
+      "model": "every_tunnel:block/drag_trail_1"
+    },
+    "facing=east,pattern=2": {
+      "model": "every_tunnel:block/drag_trail_2"
+    },
+    "facing=east,pattern=3": {
+      "model": "every_tunnel:block/drag_trail_0"
+    },
+    "facing=east,pattern=4": {
+      "model": "every_tunnel:block/drag_trail_1"
+    },
+    "facing=east,pattern=5": {
+      "model": "every_tunnel:block/drag_trail_2"
+    },
+    "facing=east,pattern=6": {
+      "model": "every_tunnel:block/drag_trail_0"
+    },
+    "facing=east,pattern=7": {
+      "model": "every_tunnel:block/drag_trail_1"
+    },
+    "facing=east,pattern=8": {
+      "model": "every_tunnel:block/drag_trail_2"
+    },
+    "facing=east,pattern=9": {
+      "model": "every_tunnel:block/drag_trail_0"
+    },
+    "facing=east,pattern=10": {
+      "model": "every_tunnel:block/drag_trail_1"
+    },
+    "facing=east,pattern=11": {
+      "model": "every_tunnel:block/drag_trail_2"
+    },
+    "facing=east,pattern=12": {
+      "model": "every_tunnel:block/drag_trail_0"
+    },
+    "facing=east,pattern=13": {
+      "model": "every_tunnel:block/drag_trail_1"
+    },
+    "facing=east,pattern=14": {
+      "model": "every_tunnel:block/drag_trail_2"
+    },
+    "facing=east,pattern=15": {
+      "model": "every_tunnel:block/drag_trail_0"
+    }
+  }
+}

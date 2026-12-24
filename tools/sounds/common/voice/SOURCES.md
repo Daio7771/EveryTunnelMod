@@ -12,3 +12,9 @@ Also under that exception (AI voices): Chapter 2's prologue, the scientist's fou
 `prologue_04`), from ElevenLabs library voices (paid plan, not a cloned voice) made by the project's author and
 handed over as `prol_1.mp3` to `prol_4.mp3`. `../prologue_voices.py` turns them into mono Ogg Vorbis, 44.1 kHz, with
 one gain for all four (the group at -18 LUFS, true peak under -1.5 dBTP) and keeps their texts and the subtitles.
+
+# The director's return (Chapter 2 Level 4)
+
+Also under that exception: `rematch_return`, `rematch_blind` and `rematch_last`, and the meeting's and the crane fight's lines (`meeting_1`, `meeting_3`,
+`meeting_4`, `director_enter`, `director_struck_1`, `director_struck_2`, `director_fall`), generated with ElevenLabs (model eleven_v4) with the voice "Jefe" of the
+author's account. The files are in `../../chapter2/voice/ch2l4/`, made by `../../chapter2/ch2_l4_voices.py --director <folder of the MP3s>`.

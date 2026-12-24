@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "every_tunnel:block/ceiling_pipe"
+    },
+    "type=top": {
+      "model": "every_tunnel:block/ceiling_pipe_top"
+    },
+    "type=double": {
+      "model": "every_tunnel:block/ceiling_pipe_double"
+    }
+  }
+}

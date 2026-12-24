@@ -56,7 +56,19 @@ enum class Ch2L1Pose {
     POINTING,
 
     /** A slow clap. */
-    CLAPPING;
+    CLAPPING,
+
+    /** Cowering: crouched, both arms over the head, trembling (the lift's fall, Chapter 2 Level 2's end). */
+    COWERING,
+
+    /** Both hands up beside the head (the arrest in the game's ending). */
+    HANDS_UP,
+
+    /** Hands cuffed behind the back, the head down, looking at nobody; kept while walking. */
+    CUFFED,
+
+    /** Both hands forward at the waist: putting handcuffs on someone, or holding them by the arm. */
+    CUFFING;
 
     companion object {
         fun of(ordinal: Int): Ch2L1Pose = values().getOrElse(ordinal) { NONE }

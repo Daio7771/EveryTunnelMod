@@ -65,6 +65,15 @@ class HunterEntity(type: EntityType<out HostileEntity>, world: World) : HostileE
     /** It does no harm: its hits only push (layer 1's Hunters, the first ones the player meets). */
     var harmless = false
 
+    /**
+     * It runs at a player as any Hunter does, but when it reaches one it does nothing to them: it stops hunting for good ([ignoring]) and wanders where it
+     * stands as if there were no player at all (Chapter 2 Level 3's garage 5: [DistortionHooks.putIn]).
+     */
+    var ignoresOnContact = false
+
+    /** It has reached a player and no longer sees, hears or is told of any ([ignoresOnContact]). Server only, not saved: nothing here is. */
+    private var ignoring = false
+
     private var pathTarget: Position? = null
     private var wanderPoint: Position? = null
     private var wanderPointTick = 0L
@@ -94,9 +103,9 @@ class HunterEntity(type: EntityType<out HostileEntity>, world: World) : HostileE
         val world = world as? ServerWorld ?: return
         val now = world.server.ticks.toLong()
         val home = home ?: Position(x, y, z).also { home = it }
-        val seen = sight(world)
+        val seen = if (ignoring) null else sight(world)
         if (seen != null) DistortionHooks.sighted(group, seen, now)
-        val told = if (seen == null) DistortionHooks.toldOf(this, now) else null
+        val told = if (seen == null && !ignoring) DistortionHooks.toldOf(this, now) else null
         val decision = brain.tick(
             HunterBrain.Senses(now, Position(x, y, z), home, wanderPoint(world, home, now), seen, told, navigation.isIdle),
         )
@@ -104,7 +113,19 @@ class HunterEntity(type: EntityType<out HostileEntity>, world: World) : HostileE
         if (decision.charged) playSound(ModSounds.HUNTER_SHRIEK, 1.4f, 0.9f + random.nextFloat() * 0.25f)
         move(decision)
         (seen ?: told)?.let { lookControl.lookAt(it.position.x, it.position.y + 1.5, it.position.z, 40f, 40f) }
-        decision.attack?.let { id -> (world.getPlayerByUuid(id) as? ServerPlayerEntity)?.let(::hit) }
+        decision.attack?.let { id ->
+            if (ignoresOnContact) ignore() else (world.getPlayerByUuid(id) as? ServerPlayerEntity)?.let(::hit)
+        }
+    }
+
+    /** It has reached a player it ignores ([ignoresOnContact]): no more hunting; it wanders round where it stands. */
+    private fun ignore() {
+        ignoring = true
+        navigation.stop()
+        pathTarget = null
+        brain.reset()
+        running = false
+        home = Position(x, y, z)
     }
 
     private fun move(decision: HunterBrain.Decision) {

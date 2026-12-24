@@ -1,0 +1,69 @@
+{
+  "variants": {
+    "facing=north": [
+      {
+        "model": "every_tunnel:block/house_table",
+        "weight": 3
+      },
+      {
+        "model": "every_tunnel:block/house_table_plate",
+        "weight": 3
+      },
+      {
+        "model": "every_tunnel:block/house_table_candle",
+        "weight": 1
+      }
+    ],
+    "facing=east": [
+      {
+        "model": "every_tunnel:block/house_table",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "every_tunnel:block/house_table_plate",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "every_tunnel:block/house_table_candle",
+        "y": 90,
+        "weight": 1
+      }
+    ],
+    "facing=south": [
+      {
+        "model": "every_tunnel:block/house_table",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "every_tunnel:block/house_table_plate",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "every_tunnel:block/house_table_candle",
+        "y": 180,
+        "weight": 1
+      }
+    ],
+    "facing=west": [
+      {
+        "model": "every_tunnel:block/house_table",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "every_tunnel:block/house_table_plate",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "every_tunnel:block/house_table_candle",
+        "y": 270,
+        "weight": 1
+      }
+    ]
+  }
+}

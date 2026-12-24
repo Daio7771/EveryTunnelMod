@@ -41,7 +41,7 @@ enum class Ch2L2State {
     MAW_DEAD,
     /** The reunion with the coworker and worker B is playing (phase 6.1). */
     REUNION,
-    /** The reunion is over: the level is finished (the card, then the menu). */
+    /** The reunion is over: the level is finished (on into Level 3). */
     DONE;
 
     /** The state after this one, or null at [DONE]. */

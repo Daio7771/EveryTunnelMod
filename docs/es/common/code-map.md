@@ -30,11 +30,13 @@ con un comentario KDoc que cuenta más.
 | `guide/GuideMarkdown.kt` | Lee una página de la guía del jugador (el subconjunto de Markdown) en bloques |
 | `menu/LampFlicker.kt` | Cuándo parpadean las lámparas de la escena del menú |
 | `menu/LogoEver.kt` | El easter egg del logo del menú: cuándo se apagan las palabras dejando EVER y el emblema encendidos, y por cuánto tiempo |
+| `menu/StartupNotice.kt` | Los tiempos del aviso que sale antes del menú en cada arranque |
 | `menu/BlockLight.kt` | Luz de bloque para una caja de bloques sin mundo (la escena del menú) |
 | `achievement/Achievement.kt` | Los catorce logros (tres ocultos), en el orden de la lista, por id |
 | `camera/CameraAim.kt` | Hacia dónde apunta la cabeza de una cámara de seguridad, girando hacia un objetivo no más rápido que su servo |
 | `cutscene/Cutscene.kt` | Una cinemática como datos: poses de cámara, el marco de una escena, planos, el vuelo de entrada y de salida, las bandas negras |
 | `cutscene/DirectorScene.kt` | La escena del director medida con su voz: encuadres, subtítulos, sus gestos, cuándo aparta la vista, su máscara; `SkipPrompt` (saltar pulsando dos veces) |
+| `cutscene/HoldSkip.kt` | Saltar una escena manteniendo una tecla |
 | `cutscene/DirectorLines.kt` | Las líneas de voz del director y sus subtítulos, leídas de `cutscene/director.json` |
 | `wall/WallMessageState.kt` | Los disparadores de un mensaje: fijo, al acercarse, cambia al dejar de mirarlo |
 | `progress/PlayerProgress.kt` | Lo que ha hecho un jugador: piezas, notas leídas, escenas vistas, libros del nivel 3, checkpoint (un capítulo posterior guarda el suyo) |
@@ -138,7 +140,7 @@ con un comentario KDoc que cuenta más.
 | `ResourceSyncPacket.kt` | El paquete de recursos al cliente |
 | `FlashlightHooks.kt` | La petición de encender la linterna, las baterías, los avisos |
 | `DrinkHooks.kt` | Beber botellas de agua |
-| `FoodHooks.kt` | Comer: devuelve vida y da 10 s de energía ilimitada, con cualquier vida |
+| `FoodHooks.kt` | Comer: devuelve vida y da 25 s de energía ilimitada, con cualquier vida |
 | `JumpCounter.kt` | Saltos por jugador a partir de la estadística de vanilla |
 | `NoiseHooks.kt` | Convierte pasos, saltos, aterrizajes, jadeos y game events en ruidos |
 | `AmbienceHooks.kt` | Envía a cada jugador el ambiente de su nivel |
@@ -182,6 +184,7 @@ con un comentario KDoc que cuenta más.
 | `EveryTunnelDataGenerator.kt` | Entrypoint de datagen vacío |
 | `ClientResources.kt` | Los recursos del jugador según los envió el servidor por última vez |
 | `FlashlightControls.kt` | La tecla de la linterna (F) |
+| `VanillaTutorial.kt` | Desactiva el tutorial del propio Minecraft al arrancar el cliente |
 | `ShaderMode.kt` | Shaders sí o no, consultado en vivo con la API de Iris |
 | `ShaderSettings.kt` | Escribe una vez los ajustes recomendados de Complementary |
 | `MapWorldInstaller.kt` | Desempaqueta el mundo del mapa del jar en `saves/` |
@@ -195,6 +198,7 @@ con un comentario KDoc que cuenta más.
 | Archivo | Qué hace |
 |---|---|
 | `AmbiencePlayer.kt` | Bucle del nivel y sonidos aleatorios con posición |
+| `WorldHush.kt` | El mundo en silencio mientras hay una escena dibujada sobre la pantalla |
 | `FluorescentHum.kt` | Zumbido de las 4 luces más cercanas |
 | `DetectorEffect.kt` | El detector del nivel 5 (sin objeto: donde el servidor dice que funciona): la Cloud más cercana a la vista, los chasquidos Geiger |
 | `DistortionEffect.kt` | Las Distortions en los sentidos: susurros, la pantalla distorsionándose ante una Cloud, el violeta de las del pasillo de entrada, el temblor y la deriva del Junior |
@@ -203,7 +207,7 @@ con un comentario KDoc que cuenta más.
 | `IntroMusic.kt` | La canción del ascensor y su parada de cinta |
 | `MenuMusic.kt` | La música del menú, una pista por capítulo, con fundido de una a otra cuando el menú cambia de capítulo |
 | `FlashlightEffect.kt` | Calcula el haz cada tick; parpadeo de batería baja |
-| `ScreenFade.kt` | Fundidos a negro que manda el servidor |
+| `ScreenFade.kt` | Fundidos que manda el servidor: a negro, o al color que nombra (el blanco de la zona blanca) |
 
 ### `hud/`
 
@@ -235,6 +239,7 @@ con un comentario KDoc que cuenta más.
 | Archivo | Qué hace |
 |---|---|
 | `CutsceneView.kt` | Una cinemática en el cliente (la del director, o un `Kind` propio de un capítulo posterior, que añade sus sonidos, temblor, destello y final): una cámara propia movida tick a tick, el HUD apagado, el jugador dibujado desde fuera (si el kind lo dice), la pose del director, líneas de voz, saltar, el negro del que sale una escena |
+| `SceneCurtain.kt` | El negro entre una escena y la que la sigue |
 | `CutsceneScreen.kt` | La pantalla que se queda con las teclas y el ratón durante una cinemática: las bandas negras, los subtítulos, el aviso para saltar |
 
 ### `menu/`
@@ -256,6 +261,7 @@ con un comentario KDoc que cuenta más.
 | `GuideScreen.kt` | La guía del jugador: una hoja de papel con scroll y pestañas |
 | `NoteScreen.kt` | Una nota leída en el papel de la guía sobre el juego, con los huecos rellenos |
 | `SpoilerAlertScreen.kt` | La alerta de spoiler antes de jugar un Capítulo 2 bloqueado: JUGAR IGUAL o VOLVER |
+| `StartupNoticeScreen.kt` | El aviso antes del menú en cada arranque: luces parpadeantes, sustos, en desarrollo |
 | `EraseSaveScreen.kt` | El aviso antes de que Ctrl+Shift+D borre la partida guardada |
 | `LoadingScreen.kt` | La pantalla de carga y `LoadingCover`, que la dibuja encima de todo |
 | `LoadingTips.kt` | Consejos que van cambiando, con las teclas del jugador |
@@ -402,10 +408,10 @@ Tiene sus propios entrypoints (`Chapter2`, `Chapter2Client`) y solo llega al jue
 | Archivo | Qué hace |
 |---|---|
 | `Chapter2.kt` | Entrypoint común del Chapter 2 (tras el del juego base en `fabric.mod.json`): registra los registros del capítulo, su progreso, sus reglas, su arranque desde el menú, sus hooks y comandos |
-| `core/Ch2PlayerProgress.kt` | Lo que ha hecho un jugador en el Chapter 2 (el estado de sus Niveles 1 y 2, si juega alguno, sus contadores, la partida guardada del Nivel 2), aparte del Chapter 1 |
-| `platform/Ch2Progress.kt` | `Ch2PlayerProgress` sobre Cardinal Components, un componente propio (`every_tunnel:ch2_progress`, con la vuelta al Capítulo 1 y el inventario de la partida guardada del Nivel 2), que se borra con una partida nueva del Chapter 1 |
+| `core/Ch2PlayerProgress.kt` | Lo que ha hecho un jugador en el Chapter 2 (el estado de sus Niveles 1 a 3, si juega alguno, sus contadores, las partidas guardadas de los Niveles 2 y 3), aparte del Chapter 1 |
+| `platform/Ch2Progress.kt` | `Ch2PlayerProgress` sobre Cardinal Components, un componente propio (`every_tunnel:ch2_progress`, con la vuelta al Capítulo 1 y los inventarios de las partidas guardadas de los Niveles 2 y 3), que se borra con una partida nueva del Chapter 1 |
 | `platform/Ch2Return.kt` | La vuelta al Capítulo 1: antes de que el capítulo lleve al jugador a ningún sitio (el final del prólogo, CONTINUE) se guarda dónde estaba, lo que llevaba, su vida y sus recursos; al salir del mundo se le devuelve, fuera de los niveles del capítulo |
-| `platform/Ch2Blocks.kt` | Los bloques del Chapter 2 (los de la fábrica, los del banco del prólogo), en la misma pestaña creativa; el tipo de entidad de bloque propio de las cámaras de la fábrica |
+| `platform/Ch2Blocks.kt` | Los bloques del Chapter 2 (los de la fábrica, los del banco del prólogo y el Vacío blanco de la zona blanca del nivel 3: un bloque blanco puro y emisivo que ningún paquete de recursos ni el sombreado pueden agrisar), en la misma pestaña creativa; el tipo de entidad de bloque propio de las cámaras de la fábrica |
 | `platform/Ch2Items.kt` | Los objetos del Chapter 2: la escoba |
 | `platform/Ch2Sounds.kt` | Los eventos de sonido del Chapter 2 que reproduce el código |
 | `platform/Ch2Entities.kt` | Los tipos de entidad del Chapter 2: la gente de la fábrica, el científico del prólogo |
@@ -484,6 +490,61 @@ Tiene sus propios entrypoints (`Chapter2`, `Chapter2Client`) y solo llega al jue
 | `level2/platform/Ch2L2Build.kt` | El `MapBuild` del nivel (su plan, `data/every_tunnel/ch2/l2/map.json`, en (1024, 64, 1280)) y sus lámparas por zona |
 | `level2/platform/Ch2L2Commands.kt` | `/et ch2 l2 enter\|leave\|state\|skip\|reset\|build\|unbuild\|anchors\|goto` (solo en ejecuciones de desarrollo) |
 
+### Nivel 3: `chapter2/level3/` (`core/`, `platform/`)
+
+| Archivo | Qué hace |
+|---|---|
+| `level3/core/Ch2L3State.kt` | Los estados del nivel (`START`, `AWAKE`) |
+| `level3/core/Ch2L3Snapshot.kt` | La partida guardada del Nivel 3: el último lugar guardado (un checkpoint o una pantalla CRT), el estado y los contadores de entonces, la semilla de lo que sortea, y hasta dónde llegó la historia (`reached`: el último checkpoint, nunca una CRT) |
+| `level3/core/ArchiveCrts.kt` | Las reglas de las pantallas CRT (F4): `Ch2L3Crt` (id y si guarda, de `level.json` `crts`), qué significa usar una, qué pantalla es un bloque clicado (por el ancla de delante), Kotlin puro |
+| `level3/core/Ch2L3Level.kt` | `level.json` y su lector: las reglas, los recursos al llegar, las lámparas y los checkpoints; qué checkpoint queda por delante |
+| `level3/core/Ch2L3Data.kt` | Los datos del nivel leídos por última vez (`anchors.json` y `level.json`) y cómo se elige la copia de cada archivo; `Ch2L3Files`, los archivos y dónde viven |
+| `level3/core/ArchiveObjects.kt` | Los objetos de las oficinas como contadores del Nivel 3 (los objetos y las oficinas que los guardan, lo que se debe, recoger, lanzar el Botín), Kotlin puro |
+| `level3/platform/Ch2L3.kt` | El Nivel 3 del Chapter 2: el estado de cada jugador, la entrada desde el final del Nivel 2, los checkpoints y la partida guardada, el reinicio al morir, CONTINUAR |
+| `level3/platform/Ch2L3DataLoader.kt` | Lee los JSON del nivel al arrancar y con `/et reload` (a través de `Ch2DataReload`), y guarda los datos actuales |
+| `level3/platform/Ch2L3Build.kt` | El `MapBuild` del nivel (su plan, `data/every_tunnel/ch2/l3/map.json`, en (1024, 64, 1536)) y sus lámparas por zona |
+| `level3/core/ArchivePillars.kt` | El puzle de la sala de los pilares como contadores del Nivel 3 (qué objeto va en qué pilar, qué hace un clic, cuándo está abierta la Gran Puerta, a qué pilar pertenece un bloque), Kotlin puro; y `BigDoorScene.kt`, la cinemática de ~10 s de la puerta y sus momentos |
+| `level3/platform/Ch2L3Objects.kt` | Los objetos en el mundo y en los bolsillos: atrezos recogidos con clic derecho, objetos atados al jugador, el lanzamiento del Botín y su ruido, todo fijado por los contadores (`sync`) |
+| `level3/platform/ArchivePropBlock.kt` | Lo que hay sobre la mesa de una oficina (el bloque `archive_prop`, una propiedad `object` elige el modelo); un clic derecho lo recoge |
+| `level3/platform/Ch2L3Pillars.kt` | La sala de los pilares en el mundo: un clic derecho con un objeto sobre un pilar lo coloca (o lo rechaza con un golpe y un ruido), los objetos colocados sobre los pilares y las dos compuertas de la Gran Puerta siguen los contadores (`syncWorld`), la cinemática de la puerta |
+| `level3/platform/Ch2L3Crts.kt` | Las pantallas CRT en el mundo: un clic derecho en una guarda la partida allí si guarda (una muerte o CONTINUAR devuelve al jugador delante de ella) y abre su pista en el cliente; `level3/client/Ch2L3CrtScreen.kt` es esa pantalla (texto verde que se escribe, líneas de barrido) |
+| `level3/core/ArchiveHunterBrain.kt` | Las reglas de los cazadores del Archivo (`Ch2L3HunterRules`, `hunters` de `level.json`: puestos (en emboscada tras una esquina, o de patrulla), oído, vista, velocidades, el golpe y su preparación, el empujón y el aturdimiento) y su cerebro: esperar en emboscada en el puesto (o patrullar, o deambular junto a él), escuchar, investigar un ruido, perseguir lo que ven, buscar, volver; cálculo de oído y vista, Kotlin puro. Lentos y torpes desde la revisión (sin cazadores en la primera parte, solo los dos del laberinto) |
+| `level3/platform/ArchiveHunterEntity.kt`, `ArchiveHunters.kt` | El cazador en el mundo ("El Archivista": modelo GeckoLib, animaciones y textura hechos por `tools/entity/chapter2/archive_hunter.py`, dibujado por `client/ArchiveHunterRenderer.kt`; la llave inglesa sube durante `hunters.windupSeconds` antes del golpe, y el servidor sincroniza la animación): oye `NoiseSystem`, ve en un cono corto, dos golpes matan (el primero empuja al jugador y lo aturde), no ve a un jugador escondido (`Ch2L3Hiding`); `ArchiveHunters` pone uno en cada puesto cada vez que empieza el nivel (los dos del laberinto, `afterBigDoor`, solo con la Puerta Grande abierta) |
+| `level3/platform/ArchiveClouds.kt` | Las dos Nubes de Distorsión del laberinto (`level.json` `clouds`, anclas `cloud_maze_N`: el medio de los dos tramos rectos más largos del camino): la nube del juego base (letal al mirarla, se va si nadie la mira), puestas y quitadas con los cazadores del laberinto por `ArchiveHunters` mientras la Gran Puerta está abierta |
+| `level3/core/UnknownGuard.kt` | Las reglas del easter egg del Guardia Desconocido (`level.json` `unknownGuard`: probabilidad 1 partida de cada 6, ancla, distancia de desaparición, tiempo y cono de mirada) y `UnknownGuardWatch`, que decide cuándo se va |
+| `level3/platform/UnknownGuardEntity.kt`, `UnknownGuards.kt` | El Guardia Desconocido en el mundo (modelo GeckoLib hecho por `tools/entity/chapter2/unknown_guard.py`, dibujado por `client/UnknownGuardRenderer.kt`): quieto al fondo de un pasillo del laberinto, se gira para vigilar al jugador más cercano, inofensivo, y desaparece si se acercan o lo miran fijamente; `UnknownGuards` hace el sorteo una vez por partida (contador `unknown_guard`) al empezar el nivel y lo coloca en su ancla; `/et ch2 l3 guard [put\|clear]` |
+| `level3/core/ArchiveRedWalls.kt`, `level3/platform/Ch2L3RedWalls.kt` | Los tres muros rojos del laberinto (F6, `redWalls` de `level.json`): barrotes de cristal rojo (una compuerta del plano `redwall_1..3`, abierta al construirse) que se cierran a tu espalda cuando has cruzado la abertura (`ArchiveRedWalls.crossed`, Kotlin puro); un muro cerrado es el contador `redwall_<n>_closed`, así que morir antes del checkpoint 3 los reabre y el mundo sigue a los contadores (`syncWorld`); `/et ch2 l3 redwalls` |
+| `level3/core/ArchiveHiding.kt`, `level3/platform/Ch2L3Hiding.kt` | Los diez escondites del laberinto (`hiding` de `level.json`, anclas `hide_1..10`, huecos entre dos barriles, construidos por la herramienta del mapa): quedarse quieto en uno oculta al jugador de los cazadores salvo que se acerquen a `findDistance`; los ruidos hechos allí no se oyen. Reglas y `Stillness` en Kotlin puro |
+| `level3/core/ArchiveTeleports.kt`, `level3/platform/Ch2L3Teleports.kt`, `level3/platform/Ch2L3WhiteDoors.kt` | La zona blanca (F7, F7.5, `whiteArea` de `level.json`): la cadena de teletransportes (la caída desde el suelo que se rompe de la Ventilación (ver `ArchiveExit`), la puerta de la Sala blanca, los siete garajes (un zig-zag de naves y pasillos, como el del Nivel 1), la caída por el agujero de los garajes, la puerta final, el paso a la persecución) y las dos puertas. Pisar el ancla de un salto funde la pantalla a blanco, pone al jugador en la siguiente ancla y vuelve a aclarar (un salto puede mantener el blanco, quieto y a ciegas, unos segundos: la caída mantiene seis; puede tener su propio `radius` de captura y un `title`, una línea grande y centrada que se muestra cuando el blanco ya se ha aclarado: la puerta de la Sala blanca muestra «The Tesseract» al entrar en los garajes); solo de ida, automático. Las dos puertas (`doors`) son compuertas del plano, de lana blanca, que el jugador abre con un clic y que se cierran solas cuando no hay nadie cerca. La Sala blanca es el punto de control 4; sin criaturas. Reglas en Kotlin puro |
+| `level3/core/ArchiveGarages.kt`, `level3/platform/Ch2L3Garages.kt` | Los eventos de los garajes finales (F7.5c, F7.5d, `garages` en `level.json`; cada bloque es opcional): en el garaje 5, la primera vez que entra un jugador, tres cazadores negros pequeños corren hacia él desde el fondo y, al alcanzarlo, lo ignoran y deambulan (`HunterEntity.ignoresOnContact`, que se pone con `DistortionHooks.putIn`); en el garaje 6, el científico está quieto al fondo (nunca se guarda) y cuando un jugador se acerca a `triggerDistance` las luces de la zona se apagan `blackoutSeconds` y él ya no está; en el garaje 7, una ventana de cristal de 3x2 en la pared sur muestra a la Guardia Observadora rota (`ObservantGuardEntity.display`, un figurante que nunca actúa) en una celda iluminada detrás, completamente quieta. Todo se reinicia al empezar el nivel. Las reglas son Kotlin plano |
+| `level3/core/ArchiveExit.kt`, `level3/platform/Ch2L3Exit.kt` | El paso de la Ventilación a la zona blanca (F9a, `exit` en `level.json`; el bloque es opcional): el conducto acaba en una puerta EXIT (la `emergency_door` del mod, con barra de empuje, en un marco de hierro, con el cartel `exit_sign` encendido encima) que nunca se abre. Cuando un jugador se acerca a `triggerDistance` bloques de `doorAnchor`, el suelo del último tramo del conducto (`floorGate`, una compuerta del plano de andesita pulida sobre el foso blanco `pitZone`) se agrieta durante `crackSeconds` (sonido, polvo) y luego cae; una grieta ya empezada siempre acaba en la caída. Mientras se agrieta, seis parches de las paredes del conducto (las compuertas del plano `exit_peel_1..6`, `ArchiveExit.peeled`) se vuelven blancos uno tras otro y recuperan la piedra con el suelo. Quien esté encima cae al foso, donde el salto `tp_escape` (un `radius` amplio, un fundido rápido a blanco) lo lleva a la Sala blanca. Cuando nadie ha estado a `holdDistance` (ni en el foso) durante `resealSeconds`, el suelo vuelve a estar entero; también se repara al empezar el nivel. El reloj (SHUT, CRACKING, OPEN) es Kotlin puro; los bloques, los sonidos (`event.ch2l3.floor_crack`, `event.ch2l3.floor_collapse`) y las partículas son el pegamento |
+| `level3/core/ArchiveChase.kt`, `level3/platform/Ch2L3Chase.kt` | La persecución que cierra el nivel (F8a, `chase` en `level.json`; el bloque es opcional): cuando un jugador está en `chase.zone` (punto de control 5, `cp5_chase`) un frente de vacío arranca `startDelaySeconds` después a `headStart` bloques detrás de él y recorre el pasillo hacia `chase_end` a `speed` bloques por segundo, convirtiendo en hormigón negro cada bloque que pasa (aspecto provisional); el jugador a `killMargin` de su cara muere (el precedente de la Fauce: daño `fallingBlock`) y el reinicio tras la muerte reconstruye el pasillo desde el plano (`Ch2L3Build.planState`). La persecución acaba cuando no hay nadie en el pasillo, y el pasillo se queda negro. Los números (`speed` 4.0 frente a un sprint de unos 5.6) son provisionales para afinar. `/et ch2 l3 chase` imprime su estado. Las reglas (dirección, distancia a lo largo del pasillo, el frente, a quién alcanza, qué celdas acaba de tragar) son Kotlin plano en `ArchiveChase`, probadas en `ArchiveChaseTest`, que también comprueba que el mapa del jar tiene los obstáculos que la persecución necesita |
+| `level3/platform/ChalkFrameBlock.kt` | El marco con el dibujo de tiza de cada pilar (el bloque `chalk_frame`, una propiedad `object` elige el dibujo) |
+| `level3/platform/ArchiveLootItem.kt` | El objeto Botín: un clic derecho lanza uno; y `ThrownLootEntity.kt`, su vuelo, que termina en un bloque con un ruido |
+| `level3/platform/Ch2L3Commands.kt` | `/et ch2 l3 enter\|state\|checkpoint\|goto\|objects\|give\|pillars\|door\|hunters\|guard\|chase\|redwalls\|crt` (solo en ejecuciones de desarrollo) |
+| `level3/core/ArchiveWrench.kt` | La llave inglesa (F5.5) como contadores del Nivel 3 (`wrench_taken`, `wrench_kills`, `killed_<puesto>`): recogida, usos, cuándo se rompe |
+| `level3/core/ArchiveLift.kt`, `level3/platform/Ch2L3Lift.kt` | El ascensor que cierra el nivel (F8d): tres compuertas que se abren desde el centro al acercarse un jugador, la cabina (jugador retenido, la puerta que se cierra, el temblor, el indicador de planta que cuenta hacia atrás), la línea de tiempo del final (el golpe del muro, el blanco, la tarjeta «To be continued») y la puerta vuelta a cerrar al reiniciar |
+| `level3/platform/Ch2L3Wake.kt` | El despertar en la recepción tras la caída del ascensor del Nivel 2 (`ElevatorFall.wake`), saltable; el primer checkpoint se toma al estar despierto |
+| `level3/platform/Ch2L3Hold.kt` | La sujeción que usan el final del ascensor y las caídas del área blanca (F13): devuelve al jugador a su sitio cada tick, con las dos rotaciones relativas para que la cámara quede libre; sustituyó a Lentitud VII, cuyo cambio de velocidad hacía zoom en el campo de visión |
+| `client/.../level3/client/Ch2L3ChaseFeel.kt` | Lo que se siente en la persecución (F8c-2): la ventaja del paquete `ch2l3_chase` mueve el temblor de la cámara, el latido y la respiración y la tecla ESPACIO (solo cliente) |
+
+### Nivel 4, el Nivel Final: `chapter2/level4/` (`core/`, `platform/`, `client/`)
+
+Lo que hace está en [Capítulo 2, Nivel 4](../chapter2/level-4.md). Los nombres que siguen al primero de una celda llevan su prefijo `Ch2L4`.
+
+| Archivos | Qué hacen |
+|---|---|
+| `core/Ch2L4Level`, `Data`, `State`, `Tasks`, `Snapshot`, `Space`, `Walk`; `platform/Ch2L4`, `Ch2L4DataLoader`, `Build`, `Solids` | El nivel: datos, entrar y construirlo, el estado, los contadores y lo que guarda un checkpoint |
+| `core/Ch2L4Objectives`, `Guide`, `Props`; `client/Ch2L4ObjectivePanel`, `TaskArrow` | Qué hacer ahora y dónde |
+| `core/Ch2L4Cargo`, `Tape`; `platform/Ch2L4Dock`; `client/Ch2L4TaskListScreen`, `TapeSound` | Las tareas del muelle |
+| `core/Ch2L4Director`, `Rematch`, `MeetingScript`, `ScareScript`; `platform/Ch2L4Director`, `Rematch`, `Meeting`, `DockDirectorEntity`, `HandExtinguisherItem`; `client/DockDirectorRenderer`, `Ch2L4SawSound` | Las dos peleas con el director |
+| `core/Ch2L4House`; `platform/Ch2L4House`, `HouseCabinetBlock`, `HousePortraitBlock`, `HouseValveBlock` | La casa de Rowan |
+| `core/Ch2L4SurvivorPlaces`; `platform/Ch2L4Survivors`, `Chamber`, `SurvivorEntity`; `client/SurvivorRenderer`, `Ch2L4ChamberAmbience` | El pasillo de los supervivientes y la cámara de conservación |
+| `core/Ch2L4Boss`, `BossScripts`, `FallScript`, `Speakers`; `platform/Ch2L4Boss`, `PaleMan14Entity`, `ShotgunItem`; `client/PaleMan14Renderer`, `ShotgunAmmoHud`, `Ch2L4RowanSpeakers` | Pale Man 14 |
+| `core/Ch2L4Soundscape`; `platform/Ch2L4SoundscapeHooks`; `client/Ch2L4Music` | Ambiente y música |
+| `core/Ch2L4ExitScript`, `NewsScript`, `NewsStage`, `OriginsScript`, `OriginsStage`, `CreditsScript`, `CreditsChalk`; `platform/Ch2L4Exit`, `EndingPart`, `News`, `Origins`, `Credits`, `PoliceCarEntity`; `client/Ch2L4ExitDrive`, `PoliceCarRenderer`, `Ch2L4LayerArt`, `NewsView`, `OriginsView`, `CreditsScreen`, `CreditsPen`, `ThanksScreen` | El final del juego |
+| `core/Ch2L4Skip`; `platform/Ch2L4Skips`, `Commands` | Saltos y comandos de depuración |
+
 ### Cliente: `client/kotlin/daio7771/everytunnel/chapter2/` (`prologue/client/`, `level1/client/`)
 
 | Archivo | Qué hace |
@@ -527,6 +588,7 @@ Tiene sus propios entrypoints (`Chapter2`, `Chapter2Client`) y solo llega al jue
 | `assets/every_tunnel/menu/`, `models/block/menu/`, `textures/block/menu/` | La escena del menú (de `tools/map/common/map_generator.py`) |
 | `data/every_tunnel/loot_tables/` | Loot tables de los bloques |
 | `data/every_tunnel/ch2/l2/` | El Nivel 2 del Chapter 2: `map.json`, `anchors.json` y `flood.json`, que escribe `tools/map/chapter2/ch2l2/generate.py` a partir de su `layout.json` |
+| `data/every_tunnel/ch2/l3/` | El Nivel 3 del Chapter 2: `map.json` y `anchors.json`, que escribe `tools/map/chapter2/ch2l3/generate.py` a partir de su `layout.json`, y `level.json`, a mano |
 | `data/every_tunnel/ch2/l1/` | Los valores por defecto de los datos del Nivel 1 del Chapter 2: `anchors.json` y `map.json` (los escribe `tools/map/chapter2/ch2l1/generate.py`), `speakers.json`, `tasks.json`, `patrols.json`, `npcs.json`, `cutscenes/*.json` |
 
 ## Tests: `test/kotlin/daio7771/everytunnel/`

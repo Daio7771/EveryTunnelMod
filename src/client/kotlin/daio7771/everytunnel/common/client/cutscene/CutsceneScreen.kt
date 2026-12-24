@@ -1,6 +1,7 @@
 package daio7771.everytunnel.common.client.cutscene
 
 import daio7771.everytunnel.common.core.cutscene.TitleCue
+import net.minecraft.client.font.TextRenderer
 import net.minecraft.client.gui.DrawContext
 import net.minecraft.client.gui.screen.Screen
 import net.minecraft.text.Text
@@ -26,12 +27,19 @@ class CutsceneScreen : Screen(Text.empty()) {
     override fun shouldCloseOnEsc(): Boolean = false
 
     override fun keyPressed(keyCode: Int, scanCode: Int, modifiers: Int): Boolean {
-        if (client?.options?.jumpKey?.matchesKey(keyCode, scanCode) == true) CutsceneView.skipPressed()
+        val jump = client?.options?.jumpKey?.matchesKey(keyCode, scanCode) == true
+        if (CutsceneView.holdsToSkip()) CutsceneView.holdKey(jump) else if (jump) CutsceneView.skipPressed()
+        return true
+    }
+
+    override fun keyReleased(keyCode: Int, scanCode: Int, modifiers: Int): Boolean {
+        if (client?.options?.jumpKey?.matchesKey(keyCode, scanCode) == true) CutsceneView.releaseHold()
         return true
     }
 
     override fun render(context: DrawContext, mouseX: Int, mouseY: Int, delta: Float) {
         val client = client ?: return
+        CutsceneView.draw(context, width, height, client.tickDelta)
         val band = (height * BAND * CutsceneView.bands(client.tickDelta)).toInt()
         if (band > 0) {
             context.fill(0, 0, width, band, BLACK)
@@ -56,6 +64,14 @@ class CutsceneScreen : Screen(Text.empty()) {
         val black = maxOf(CutsceneView.skipBlack(), CutsceneView.openingBlack(client.tickDelta))
         if (black > 0f) context.fill(0, 0, width, height, ((black * 255).toInt() shl 24))
         CutsceneView.title()?.let { drawTitle(context, it, CutsceneView.sceneTick(client.tickDelta)) }
+        if (CutsceneView.holdsToSkip()) {
+            val time = Util.getMeasuringTimeMs()
+            val progress = CutsceneView.hold.progress(time)
+            val key = client?.options?.jumpKey
+            if (key != null && (progress > 0.0 || time < CutsceneView.holdNoticeUntil)) {
+                drawHoldNotice(context, textRenderer, width, height, key.boundKeyLocalizedText, progress)
+            }
+        }
     }
 
     /** The screen's edges darkened by [strength] (0..1): a gradient over the top and bottom and strips down the sides. */
@@ -99,14 +115,31 @@ class CutsceneScreen : Screen(Text.empty()) {
         } ?: speech
         val lines = textRenderer.wrapLines(text, (width * SUBTITLE_WIDTH).toInt())
         val step = textRenderer.fontHeight + 2
-        var y = height - band / 2 - (lines.size * step - 2) / 2
+        // With no bands the subtitle stands where the lower one would be, with a shadow to be read over the picture.
+        val shelf = if (CutsceneView.framed()) band else (height * BAND).toInt()
+        var y = height - shelf / 2 - (lines.size * step - 2) / 2
         for (line in lines) {
-            context.drawText(textRenderer, line, (width - textRenderer.getWidth(line)) / 2, y, WHITE, false)
+            context.drawText(textRenderer, line, (width - textRenderer.getWidth(line)) / 2, y, WHITE, !CutsceneView.framed())
             y += step
         }
     }
 
     companion object {
+        /** "Hold to skip" in the bottom right corner, filling as the key is held: over everything, the black included. */
+        fun drawHoldNotice(context: DrawContext, textRenderer: TextRenderer, width: Int, height: Int, key: Text, progress: Double) {
+            val text = Text.translatable("message.every_tunnel.skip_scene_hold", key)
+            val matrices = context.matrices
+            matrices.push()
+            matrices.translate(width - 8.0, height - 11.0 - textRenderer.fontHeight * NOTICE_SCALE, 0.0)
+            matrices.scale(NOTICE_SCALE, NOTICE_SCALE, 1f)
+            val wide = textRenderer.getWidth(text)
+            context.drawText(textRenderer, text, -wide, 0, (0xFF shl 24) or NOTICE_GREY, false)
+            val bar = textRenderer.fontHeight + 2
+            context.fill(-wide, bar, 0, bar + 2, 0x60000000 or NOTICE_GREY)
+            context.fill(-wide, bar, -wide + (wide * progress).toInt(), bar + 2, (0xFF shl 24) or WHITE)
+            matrices.pop()
+        }
+
         /** Each band's share of the screen's height: 2.39:1 inside 16:9 leaves an eighth top and bottom. */
         private const val BAND = (1.0 - (16.0 / 9.0) / 2.39) / 2.0
         private const val BLACK = 0xFF000000.toInt()

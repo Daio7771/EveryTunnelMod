@@ -55,7 +55,7 @@ object Ch1Commands {
                 .then(CommandManager.literal("loungeready").executes(::loungeReady))
                 .then(CommandManager.literal("labready").executes(::labReady))
                 .then(CommandManager.literal("filmready").executes(::filmReady))
-            if (DevWorlds.enabled) {
+            if (DevWorlds.commands) {
                 root
                     .then(CommandManager.literal("congrats").executes { EndingHooks.previewCongrats(it.source.playerOrThrow); 1 })
                     .then(CommandManager.literal("paleman").executes(::paleMen))

@@ -89,6 +89,12 @@ object TaskArrow {
             nearest
         }
 
+        drawAt(context, target)
+    }
+
+    /** The arrow over [target] (a world position), spinning and bobbing, as big as its distance needs. Shared by the levels' guides (Level 4's too). */
+    fun drawAt(context: WorldRenderContext, target: Position) {
+        val world = MinecraftClient.getInstance().world ?: return
         val matrices = context.matrixStack() ?: return
         val camera = context.camera().pos
         val time = world.time + context.tickDelta()

@@ -5,6 +5,10 @@ import daio7771.everytunnel.chapter2.core.Ch2PlayerProgress
 import daio7771.everytunnel.chapter2.level1.core.Ch2L1State
 import daio7771.everytunnel.chapter2.level2.core.Ch2L2Snapshot
 import daio7771.everytunnel.chapter2.level2.core.Ch2L2State
+import daio7771.everytunnel.chapter2.level3.core.Ch2L3Snapshot
+import daio7771.everytunnel.chapter2.level3.core.Ch2L3State
+import daio7771.everytunnel.chapter2.level4.core.Ch2L4Snapshot
+import daio7771.everytunnel.chapter2.level4.core.Ch2L4State
 import daio7771.everytunnel.chapter2.prologue.platform.PrologueSceneHooks
 import daio7771.everytunnel.common.platform.ChapterRequest
 import daio7771.everytunnel.common.platform.ProgressService
@@ -42,6 +46,8 @@ object Ch2Progress : EntityComponentInitializer {
         ProgressService.onReset { player ->
             KEY.get(player).returnTo = null
             KEY.get(player).l2Inventory = null
+            KEY.get(player).l3Inventory = null
+            KEY.get(player).l4Inventory = null
             change(player) { it.clear() }
             (player as? ServerPlayerEntity)?.let { ChapterRequest.setSaved(it.server, PrologueSceneHooks.MENU_CHAPTER, false) }
         }
@@ -102,6 +108,80 @@ object Ch2Progress : EntityComponentInitializer {
         change(player) { it.clearL2() }
     }
 
+    /** Where the player is in Chapter 2's Level 3 ([Ch2L3State.START] before they begin it). */
+    fun ch2L3State(player: PlayerEntity): Ch2L3State = of(player).l3State
+
+    fun setCh2L3State(player: PlayerEntity, state: Ch2L3State) = change(player) { it.l3State = state }
+
+    /** The player is playing Chapter 2's Level 3, whose rules apply to them ([Ch2PlayerProgress.l3Active]). */
+    fun ch2L3Active(player: PlayerEntity): Boolean = of(player).l3Active
+
+    fun setCh2L3Active(player: PlayerEntity, active: Boolean) = change(player) { it.l3Active = active }
+
+    /** A named whole number of the player's Chapter 2 Level 3; 0 if it has none. */
+    fun ch2L3Counter(player: PlayerEntity, key: String): Int = of(player).l3Counter(key)
+
+    fun setCh2L3Counter(player: PlayerEntity, key: String, value: Int) = change(player) { it.setL3Counter(key, value) }
+
+    fun ch2L3Counters(player: PlayerEntity): Map<String, Int> = of(player).l3CounterMap
+
+    fun replaceCh2L3Counters(player: PlayerEntity, counters: Map<String, Int>) = change(player) { it.replaceL3Counters(counters) }
+
+    /** Level 3 at its last checkpoint ([Ch2L3Snapshot]), or null. */
+    fun ch2L3Snapshot(player: PlayerEntity): Ch2L3Snapshot? = of(player).l3Snapshot
+
+    /** What the player carried at Level 3's last checkpoint, as [ch2L2Inventory]; null with no snapshot. */
+    fun ch2L3Inventory(player: PlayerEntity): NbtList? = KEY.get(player).l3Inventory
+
+    /** Takes Level 3's snapshot, with what the player carries ([inventory]); null [snapshot] forgets both. */
+    fun setCh2L3Snapshot(player: PlayerEntity, snapshot: Ch2L3Snapshot?, inventory: NbtList?) {
+        KEY.get(player).l3Inventory = if (snapshot == null) null else inventory
+        change(player) { it.l3Snapshot = snapshot }
+    }
+
+    /** Level 3 forgotten: state, counters, snapshot ([Ch2PlayerProgress.clearL3]). */
+    fun clearCh2L3(player: PlayerEntity) {
+        KEY.get(player).l3Inventory = null
+        change(player) { it.clearL3() }
+    }
+
+    /** Where the player is in Chapter 2's Level 4 ([Ch2L4State.START] before they begin it). */
+    fun ch2L4State(player: PlayerEntity): Ch2L4State = of(player).l4State
+
+    fun setCh2L4State(player: PlayerEntity, state: Ch2L4State) = change(player) { it.l4State = state }
+
+    /** The player is playing Chapter 2's Level 4, whose rules apply to them ([Ch2PlayerProgress.l4Active]). */
+    fun ch2L4Active(player: PlayerEntity): Boolean = of(player).l4Active
+
+    fun setCh2L4Active(player: PlayerEntity, active: Boolean) = change(player) { it.l4Active = active }
+
+    /** A named whole number of the player's Chapter 2 Level 4; 0 if it has none. */
+    fun ch2L4Counter(player: PlayerEntity, key: String): Int = of(player).l4Counter(key)
+
+    fun setCh2L4Counter(player: PlayerEntity, key: String, value: Int) = change(player) { it.setL4Counter(key, value) }
+
+    fun ch2L4Counters(player: PlayerEntity): Map<String, Int> = of(player).l4CounterMap
+
+    fun replaceCh2L4Counters(player: PlayerEntity, counters: Map<String, Int>) = change(player) { it.replaceL4Counters(counters) }
+
+    /** Level 4 at its last checkpoint ([Ch2L4Snapshot]), or null. */
+    fun ch2L4Snapshot(player: PlayerEntity): Ch2L4Snapshot? = of(player).l4Snapshot
+
+    /** What the player carried at Level 4's last checkpoint, as [ch2L2Inventory]; null with no snapshot. */
+    fun ch2L4Inventory(player: PlayerEntity): NbtList? = KEY.get(player).l4Inventory
+
+    /** Takes Level 4's snapshot, with what the player carries ([inventory]); null [snapshot] forgets both. */
+    fun setCh2L4Snapshot(player: PlayerEntity, snapshot: Ch2L4Snapshot?, inventory: NbtList?) {
+        KEY.get(player).l4Inventory = if (snapshot == null) null else inventory
+        change(player) { it.l4Snapshot = snapshot }
+    }
+
+    /** Level 4 forgotten: state, counters, snapshot ([Ch2PlayerProgress.clearL4]). */
+    fun clearCh2L4(player: PlayerEntity) {
+        KEY.get(player).l4Inventory = null
+        change(player) { it.clearL4() }
+    }
+
     /** One line for the debug command. */
     fun describe(player: PlayerEntity): String = of(player).describe()
 
@@ -136,6 +216,12 @@ object Ch2Progress : EntityComponentInitializer {
         /** [Ch2Progress.ch2L2Inventory], the same way. */
         var l2Inventory: NbtList? = null
 
+        /** [Ch2Progress.ch2L3Inventory], the same way. */
+        var l3Inventory: NbtList? = null
+
+        /** [Ch2Progress.ch2L4Inventory], the same way. */
+        var l4Inventory: NbtList? = null
+
         override fun shouldSyncWith(player: ServerPlayerEntity): Boolean = player === owner
 
         override fun readFromNbt(tag: NbtCompound) {
@@ -153,6 +239,25 @@ object Ch2Progress : EntityComponentInitializer {
             progress.l2Snapshot = if (!tag.contains(L2_SAVED) || savedState == null) null
             else Ch2L2Snapshot(saved.getString(CHECKPOINT), savedState, counterMap(saved.getCompound(COUNTERS)))
             l2Inventory = if (progress.l2Snapshot != null && saved.contains(INVENTORY)) saved.getList(INVENTORY, NbtElement.COMPOUND_TYPE.toInt()) else null
+            progress.l3State = Ch2L3State.parse(tag.getString(L3_STATE)) ?: Ch2L3State.START
+            progress.l3Active = tag.getBoolean(L3_ACTIVE)
+            progress.replaceL3Counters(counterMap(tag.getCompound(L3_COUNTERS)))
+            val savedL3 = tag.getCompound(L3_SAVED)
+            val savedL3State = Ch2L3State.parse(savedL3.getString(STATE))
+            progress.l3Snapshot = if (!tag.contains(L3_SAVED) || savedL3State == null) null
+            else Ch2L3Snapshot(savedL3.getString(CHECKPOINT), savedL3State, counterMap(savedL3.getCompound(COUNTERS)), savedL3.getLong(SEED),
+                // Saves from before F4 have no "reached": the checkpoint is as far as the story got.
+                if (savedL3.contains(REACHED)) savedL3.getString(REACHED) else savedL3.getString(CHECKPOINT),
+            )
+            l3Inventory = if (progress.l3Snapshot != null && savedL3.contains(INVENTORY)) savedL3.getList(INVENTORY, NbtElement.COMPOUND_TYPE.toInt()) else null
+            progress.l4State = Ch2L4State.parse(tag.getString(L4_STATE)) ?: Ch2L4State.START
+            progress.l4Active = tag.getBoolean(L4_ACTIVE)
+            progress.replaceL4Counters(counterMap(tag.getCompound(L4_COUNTERS)))
+            val savedL4 = tag.getCompound(L4_SAVED)
+            val savedL4State = Ch2L4State.parse(savedL4.getString(STATE))
+            progress.l4Snapshot = if (!tag.contains(L4_SAVED) || savedL4State == null) null
+            else Ch2L4Snapshot(savedL4.getString(CHECKPOINT), savedL4State, counterMap(savedL4.getCompound(COUNTERS)), savedL4.getString(REACHED).ifEmpty { savedL4.getString(CHECKPOINT) })
+            l4Inventory = if (progress.l4Snapshot != null && savedL4.contains(INVENTORY)) savedL4.getList(INVENTORY, NbtElement.COMPOUND_TYPE.toInt()) else null
         }
 
         override fun writeToNbt(tag: NbtCompound) {
@@ -171,6 +276,31 @@ object Ch2Progress : EntityComponentInitializer {
                 l2Inventory?.let { saved.put(INVENTORY, it) }
                 tag.put(L2_SAVED, saved)
             }
+            tag.putString(L3_STATE, progress.l3State.name)
+            tag.putBoolean(L3_ACTIVE, progress.l3Active)
+            tag.put(L3_COUNTERS, counterTag(progress.l3CounterMap))
+            progress.l3Snapshot?.let { snapshot ->
+                val saved = NbtCompound()
+                saved.putString(CHECKPOINT, snapshot.checkpoint)
+                saved.putString(STATE, snapshot.state.name)
+                saved.put(COUNTERS, counterTag(snapshot.counters))
+                saved.putLong(SEED, snapshot.seed)
+                saved.putString(REACHED, snapshot.reached)
+                l3Inventory?.let { saved.put(INVENTORY, it) }
+                tag.put(L3_SAVED, saved)
+            }
+            tag.putString(L4_STATE, progress.l4State.name)
+            tag.putBoolean(L4_ACTIVE, progress.l4Active)
+            tag.put(L4_COUNTERS, counterTag(progress.l4CounterMap))
+            progress.l4Snapshot?.let { snapshot ->
+                val saved = NbtCompound()
+                saved.putString(CHECKPOINT, snapshot.checkpoint)
+                saved.putString(STATE, snapshot.state.name)
+                saved.put(COUNTERS, counterTag(snapshot.counters))
+                saved.putString(REACHED, snapshot.reached)
+                l4Inventory?.let { saved.put(INVENTORY, it) }
+                tag.put(L4_SAVED, saved)
+            }
         }
 
         private fun counterTag(counters: Map<String, Int>): NbtCompound = NbtCompound().also { tag -> counters.forEach { (key, value) -> tag.putInt(key, value) } }
@@ -186,7 +316,17 @@ object Ch2Progress : EntityComponentInitializer {
             const val L2_ACTIVE = "l2_active"
             const val L2_COUNTERS = "l2_counters"
             const val L2_SAVED = "l2_saved"
+            const val L3_STATE = "l3_state"
+            const val L3_ACTIVE = "l3_active"
+            const val L3_COUNTERS = "l3_counters"
+            const val L3_SAVED = "l3_saved"
+            const val L4_STATE = "l4_state"
+            const val L4_ACTIVE = "l4_active"
+            const val L4_COUNTERS = "l4_counters"
+            const val L4_SAVED = "l4_saved"
+            const val SEED = "seed"
             const val CHECKPOINT = "checkpoint"
+            const val REACHED = "reached"
             const val STATE = "state"
             const val COUNTERS = "counters"
             const val INVENTORY = "inventory"

@@ -87,6 +87,12 @@ class VibrationCreatureEntity(type: EntityType<out PathAwareEntity>, world: Worl
      */
     var inFight = false
 
+    /**
+     * Something else drives this body (the library's Pale man, [daio7771.everytunnel.chapter2.level3.platform.Ch2L3PaleMan]): each tick it decides with
+     * [mind] and acts through the `fight*` functions, and the pump room's logic and the fight leave it alone. Server only.
+     */
+    var driver: ((VibrationCreatureEntity, ServerWorld) -> Unit)? = null
+
     init {
         setPathfindingPenalty(PathNodeType.WATER, -1.0f)
         setPathfindingPenalty(PathNodeType.WATER_BORDER, -1.0f)
@@ -111,6 +117,11 @@ class VibrationCreatureEntity(type: EntityType<out PathAwareEntity>, world: Worl
     private fun brainTick() {
         super.mobTick()
         val world = world as? ServerWorld ?: return
+        driver?.let {
+            it(this, world)
+            footsteps()
+            return
+        }
         if (inFight) {
             Ch2L2Maw.tickBody(this, world)
             footsteps()

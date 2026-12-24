@@ -1,0 +1,139 @@
+{
+  "rules": {
+    "flashlight": true,
+    "noise": true
+  },
+  "start": {
+    "battery": 1.0,
+    "thirst": 1.0,
+    "stamina": 1.0
+  },
+  "lights": {"zone_reception": "on", "zone_corridor_1": "flicker", "zone_corridor_2": "flicker", "zone_corridor_3": "flicker", "zone_corridor_4": "flicker", "zone_corridor_5": "flicker", "zone_corridor_6": "flicker", "zone_garage_2": "flicker", "zone_garage_3": "flicker", "zone_garage_4": "flicker", "zone_garage_5": "flicker", "zone_garage_6": "flicker", "zone_garage_7": "flicker"},
+  "objects": {
+    "pickupReach": 4.5,
+    "lootNoiseRadius": 12.0,
+    "lootCooldownTicks": 20,
+    "lootThrowSpeed": 0.9,
+    "lootGravity": 0.05,
+    "wrongPlaceNoiseRadius": 14.0,
+    "wrenchUses": 3
+  },
+  "pillars": ["blueprint", "hard_hat", "flask", "geiger", "guard_light", "wire_cube"],
+  "hunters": {
+    "posts": [
+      {"id": "maze_1", "anchor": "hunter_maze_1", "afterBigDoor": true, "ambush": true},
+      {"id": "maze_2", "anchor": "hunter_maze_2", "afterBigDoor": true, "ambush": true},
+      {"id": "maze_3", "anchor": "hunter_maze_3", "afterBigDoor": true, "ambush": true},
+      {"id": "maze_4", "anchor": "hunter_maze_4", "afterBigDoor": true, "ambush": true},
+      {"id": "maze_5", "anchor": "hunter_maze_5", "afterBigDoor": true, "ambush": true},
+      {"id": "maze_6", "anchor": "hunter_maze_6", "afterBigDoor": true, "ambush": true}
+    ],
+    "wanderRadius": 8.0,
+    "wanderPauseSeconds": 2.5,
+    "hearing": 1.15,
+    "wallMuffle": 0.5,
+    "sightRange": 9.0,
+    "sightRangeSneaking": 4.5,
+    "fovDegrees": 100.0,
+    "alertLoudness": 0.6,
+    "listenSeconds": 1.5,
+    "investigateSeconds": 10.0,
+    "searchSeconds": 5.0,
+    "lostSeconds": 2.0,
+    "attackRange": 1.7,
+    "hitIntervalSeconds": 1.0,
+    "hitFraction": 0.5,
+    "wanderSpeed": 0.35,
+    "investigateSpeed": 0.65,
+    "chaseSpeed": 0.95,
+    "recoverSeconds": 2.5,
+    "knockback": 1.0
+  },
+  "crts": [
+    {"id": "crt_reception", "saves": true},
+    {"id": "crt_theater", "saves": true},
+    {"id": "crt_maze_1", "saves": false},
+    {"id": "crt_maze_2", "saves": false},
+    {"id": "crt_maze_3", "saves": false},
+    {"id": "crt_maze_4", "saves": false},
+    {"id": "crt_maze_5", "saves": false},
+    {"id": "crt_maze_6", "saves": false},
+    {"id": "crt_maze_7", "saves": false},
+    {"id": "crt_maze_8", "saves": false},
+    {"id": "crt_maze_9", "saves": false},
+    {"id": "crt_maze_entry", "saves": false}
+  ],
+  "redWalls": {
+    "walls": ["redwall_1", "redwall_2", "redwall_3"],
+    "closeDistance": 2.5,
+    "reach": 7.0,
+    "sideReach": 2.5
+  },
+  "hiding": {
+    "spots": ["hide_1", "hide_2", "hide_3", "hide_4", "hide_5", "hide_6", "hide_7", "hide_8", "hide_9", "hide_10"],
+    "radius": 0.8,
+    "stillSeconds": 0.5,
+    "findDistance": 1.2,
+    "quietRadius": 1.6
+  },
+  "clouds": ["cloud_maze_1", "cloud_maze_2"],
+  "unknownGuard": {
+    "anchor": "unknown_guard",
+    "chance": 0.16666666666666666,
+    "vanishDistance": 6.0,
+    "stareSeconds": 4.0,
+    "stareDegrees": 14.0
+  },
+  "whiteArea": {
+    "hopRadius": 1.2,
+    "fadeOutSeconds": 0.5,
+    "fadeInSeconds": 0.5,
+    "cooldownSeconds": 1.5,
+    "hops": [
+      {"from": "tp_escape", "to": "cp4_white_room", "fadeOutSeconds": 0.6, "fadeInSeconds": 1.8, "radius": 4.0},
+      {"from": "tp_white_door", "to": "garage_1_in", "title": "every_tunnel.ch2.l3.tesseract_title"},
+      {"from": "tp_hole", "to": "final_door_in", "fadeOutSeconds": 0.6, "holdSeconds": 6.0, "fadeInSeconds": 1.5},
+      {"from": "tp_final_door", "to": "cp5_chase"}
+    ],
+    "doors": ["white_door_start", "white_door_final"]
+  },
+  "garages": {
+    "hunters": {"zone": "zone_garage_5", "anchor": "garage_5_hunters"},
+    "scientist": {"zone": "zone_garage_6", "anchor": "garage_6_scientist", "triggerDistance": 15.0, "blackoutSeconds": 2.0},
+    "guard": {"zone": "zone_garage_7", "anchor": "garage_7_guard"}
+  },
+  "exit": {
+    "doorAnchor": "exit_door",
+    "floorGate": "exit_floor",
+    "pitZone": "zone_exit_pit",
+    "triggerDistance": 6.0,
+    "crackSeconds": 1.6,
+    "holdDistance": 10.0,
+    "resealSeconds": 4.0
+  },
+  "chase": {
+    "zone": "zone_chase",
+    "startAnchor": "cp5_chase",
+    "endAnchor": "chase_end",
+    "speed": 4.0,
+    "topSpeed": 5.0,
+    "rampSeconds": 20.0,
+    "headStart": 9.0,
+    "startDelaySeconds": 2.0,
+    "killMargin": 0.5,
+    "fallLead": 6.0,
+    "falls": [
+      {"along": 41.0, "lanes": [0, 1, 2]},
+      {"along": 76.0, "lanes": [2, 3, 4]},
+      {"along": 108.0, "lanes": [1, 2, 3]},
+      {"along": 138.0, "lanes": [0, 1, 2]}
+    ]
+  },
+  "checkpoints": [
+    {"id": "reception", "anchor": "reception_wake", "zone": "zone_reception"},
+    {"id": "pillars", "anchor": "cp2_pillars", "zone": "zone_pillars"},
+    {"id": "ventilation", "anchor": "cp3_ventilation", "zone": "zone_ventilation"},
+    {"id": "white_room", "anchor": "cp4_white_room", "zone": "zone_white_room"},
+    {"id": "chase", "anchor": "cp5_chase", "zone": "zone_chase"}
+  ]
+}

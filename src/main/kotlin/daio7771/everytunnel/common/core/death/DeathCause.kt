@@ -12,6 +12,7 @@ enum class DeathCause(val id: String) {
     PALE_MAN("pale_man"),
     OBSERVER("observer"),
     HUNTERS("hunters"),
+    ARCHIVIST("archivist"),
     CLOUD("distortion_cloud"),
     THIRST("thirst"),
     FALL("fall"),
@@ -26,6 +27,7 @@ enum class DeathCause(val id: String) {
             "every_tunnel:pale_man" to PALE_MAN,
             "every_tunnel:observer" to OBSERVER,
             "every_tunnel:hunter" to HUNTERS,
+            "every_tunnel:archive_hunter" to ARCHIVIST,
             "every_tunnel:distortion_cloud" to CLOUD,
         )
 

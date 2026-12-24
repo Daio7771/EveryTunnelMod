@@ -42,7 +42,7 @@ object ClientResources {
     /** A Level 3 box or book in the inventory: no sprinting while carrying it (`chapter1.platform.CarryHooks`). */
     private fun carryingBox(): Boolean {
         val player = MinecraftClient.getInstance().player ?: return false
-        val things = setOf("purple_box", "office_book").map { Registries.ITEM.get(Identifier(EveryTunnel.MOD_ID, it)) }.toSet()
+        val things = setOf("purple_box", "office_book", "library_book").map { Registries.ITEM.get(Identifier(EveryTunnel.MOD_ID, it)) }.toSet()
         return player.inventory.containsAny { it.item in things }
     }
 }

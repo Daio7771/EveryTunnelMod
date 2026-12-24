@@ -8,9 +8,9 @@ Level 4, and the direction of everything else (see "Voice and AI" below). All ri
 
 The character voices (the Director's in Level 5, and Chapter 2's characters) are ElevenLabs library
 voices: the only AI-made audio in the game. The design, the story and the music are the author's,
-except Chapter 2's menu theme and its final credits' theme (which quotes both menu themes), composed in
-code by Claude from the CC0 samples listed below and directed by the author. Claude Code also helped
-with the code, the asset tools and part of the text, directed, approved and tested by the author.
+except Chapter 2's menu theme and the song of its credits, composed in code by Claude from CC0 sounds
+(the menu theme's samples are listed below), directed and approved by the author. Claude Code also helped with the code, the asset tools and part of the
+text, directed, approved and tested by the author.
 
 ## Music
 
@@ -26,18 +26,18 @@ Source: `tools/sounds/common/licensed/local_forecast_elevator.mp3`, see `tools/s
 
 ## Recordings
 
-Three of the mod's sounds are made from CC0 (public domain) recordings from Freesound: the
+Some of the mod's sounds are made from CC0 (public domain) recordings from Freesound, such as the
 player's exhausted breathing, the Pale man's breathing and drinking. No credit is required;
 their sources are listed in `tools/sounds/common/cc0/SOURCES.md`. The originals stay public domain; the mod's
 sounds made from them are part of Every Tunnel.
 
 ## Samples
 
-Chapter 2's menu theme and final credits' theme are rendered from two CC0 (public domain) sample sets. No credit is required
+Chapter 2's menu theme is rendered from two CC0 (public domain) sample sets. No credit is required
 by their licence, but one asks for it, so here it is (sources in
 `tools/sounds/common/soundfonts/SOURCES.md`). Only the music rendered from them ships, not the samples.
 
-- **VSCO 2: Community Edition** (the solo violin, and the orchestra of the credits) by Versilian Studios and Sam Gossner (CC0 1.0).
+- **VSCO 2: Community Edition, Solo Violin** by Versilian Studios and Sam Gossner (CC0 1.0).
 - **Old Piano FB** from the FreePats project (CC0 1.0).
 
 ## Libraries inside the jar

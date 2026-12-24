@@ -1,0 +1,49 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "v": "every_tunnel:block/white_void",
+    "particle": "every_tunnel:block/white_void"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#v",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#v",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#v",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#v",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#v",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#v",
+          "cullface": "east"
+        }
+      },
+      "shade": false
+    }
+  ],
+  "ambientocclusion": false
+}

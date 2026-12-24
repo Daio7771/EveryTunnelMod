@@ -1,10 +1,12 @@
-# Builds the mod (unit tests included) on every push and pull request, and attaches the jar as a downloadable
-# artifact, so a build made from the phone can be tested on the PC without compiling there.
+# Builds the mod (unit tests included) on every push, and attaches the jar as a downloadable artifact, so a build
+# made from the phone can be tested on the PC without compiling there. The jar carries the map world, made here from
+# tools/map/common/world_template (it has no regions: the mod builds the levels on opening).
+# Artifact storage is a monthly quota: one run a push (no second one for its pull request), the release jar stored
+# only from main or a manual run, and everything kept three days.
 name: build
 
 on:
   push:
-  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -26,8 +28,21 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
+      # The map world is not in git: made from its template, its levels installed by the map tool,
+      # so that packMapWorld puts it in the jar (docs/en/common/building-and-release.md).
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Make the map world
+        run: |
+          pip install --quiet pillow
+          python3 tools/map/common/world_template.py
+          python3 tools/map/common/map_generator.py
+
       - name: Build and test
-        run: ./gradlew build --console=plain
+        # -PtestBuild: a test jar, with the debug commands (/et ...); a release is built without it.
+        run: ./gradlew build -PtestBuild --console=plain
 
       - name: Upload the jar
         uses: actions/upload-artifact@v4
@@ -37,7 +52,21 @@ jobs:
             build/libs/*.jar
             !build/libs/*-sources.jar
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 3
+
+      # The release jar (the one for CurseForge): the same commit, built without -PtestBuild, so it has no debug
+      # commands or F8 menu. Tests already ran above, so they are skipped here.
+      - name: Build the release jar
+        run: ./gradlew everytunnerBuild -x test --console=plain
+
+      - name: Upload the release jar
+        if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: every_tunnel-release-${{ github.sha }}
+          path: build/libs/everytunnel-*.jar
+          if-no-files-found: error
+          retention-days: 3
 
       - name: Upload test reports on failure
         if: failure()
@@ -45,4 +74,4 @@ jobs:
         with:
           name: test-reports-${{ github.sha }}
           path: build/reports/tests/
-          retention-days: 7
+          retention-days: 3

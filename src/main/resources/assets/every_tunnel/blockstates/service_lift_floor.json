@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "every_tunnel:block/service_lift_floor"
+    }
+  }
+}

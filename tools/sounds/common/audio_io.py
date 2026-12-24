@@ -34,9 +34,6 @@ _SF_FORMAT_OGG = 0x200000
 _SF_FORMAT_VORBIS = 0x0060
 _SFC_SET_VBR_ENCODING_QUALITY = 0x1300
 
-# Frames per write: one huge write crashes libsndfile's Vorbis encoder.
-WRITE_BLOCK = 4096
-
 _lib = None
 
 
@@ -94,10 +91,11 @@ def write_ogg(path, data, sample_rate, quality=0.6):
     data = np.clip(np.asarray(data, dtype=np.float64), -1.0, 1.0)
     channels = 1 if data.ndim == 1 else data.shape[1]
     if _soundfile is not None:
-        # libsndfile's compression level is 1 - quality.
-        with _soundfile.SoundFile(str(path), "w", sample_rate, channels, "VORBIS", format="OGG", compression_level=1.0 - quality) as out:
-            for start in range(0, len(data), WRITE_BLOCK):
-                out.write(data[start:start + WRITE_BLOCK])
+        # Small blocks here too: one huge write crashes libsndfile's Vorbis encoder (1.2.x).
+        with _soundfile.SoundFile(str(path), "w", sample_rate, channels, format="OGG", subtype="VORBIS",
+                                  compression_level=1.0 - quality) as f:
+            for start in range(0, data.shape[0], 4096):
+                f.write(data[start:start + 4096])
         return
     lib = _libsndfile()
     info = _SfInfo(0, sample_rate, channels, _SF_FORMAT_OGG | _SF_FORMAT_VORBIS, 0, 0)
@@ -108,8 +106,10 @@ def write_ogg(path, data, sample_rate, quality=0.6):
         q = ctypes.c_double(quality)
         lib.sf_command(handle, _SFC_SET_VBR_ENCODING_QUALITY, ctypes.byref(q), ctypes.sizeof(q))
         interleaved = np.ascontiguousarray(data.reshape(-1, channels))
-        for start in range(0, interleaved.shape[0], WRITE_BLOCK):
-            chunk = np.ascontiguousarray(interleaved[start:start + WRITE_BLOCK])
+        # Small blocks: one huge write crashes libsndfile's Vorbis encoder.
+        block = 4096
+        for start in range(0, interleaved.shape[0], block):
+            chunk = np.ascontiguousarray(interleaved[start:start + block])
             frames = chunk.shape[0]
             written = lib.sf_writef_double(handle, chunk.ctypes.data_as(ctypes.POINTER(ctypes.c_double)), frames)
             if written != frames:

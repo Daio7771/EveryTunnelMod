@@ -47,6 +47,7 @@ from offices import textures as OT                                     # noqa: E
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "lang" / "common"))
 import langfiles  # noqa: E402
 import briefing                                                         # noqa: E402
+import house                                                            # noqa: E402
 
 NS = "every_tunnel"
 RESOURCES = ROOT / "src" / "main" / "resources"
@@ -424,7 +425,7 @@ def diploma_tex(rng):
 DART_FONT = {
     "0": "111101101101111", "1": "010110010010111", "2": "111001111100111", "3": "111001111001111",
     "4": "101101111001001", "5": "111100111001111", "6": "111100111101111", "7": "111001001001001",
-    "8": "111101111101111", "9": "111101111001111", "-": "000000111000000", ":": "000010000010000",
+    "8": "111101111101111", "9": "111101111001111", "-": "000000111000000", ":": "000010000010000", "B": "110101110101110",
     " ": "000000000000000", "H": "101101111101101", "O": "111101101101111", "U": "101101101101111",
     "S": "111100111001111", "E": "111100110100111", "G": "111100101101111", "A": "111101111101101",
     "M": "1000111011101011000110001", "C": "111100100100111", "L": "100100100100111", "R": "110101110101101",
@@ -499,6 +500,27 @@ def counter_tex(rng, count):
     noise(img, rng, 2)
     if count is not None:
         dart_text(img, 5, 3, str(count), (90, 220, 110) if count == 5 else (226, 62, 44), 2)
+    return img
+
+
+def lift_indicator_tex(rng, label):
+    """Chapter 2 Level 2's service lift's floor indicator (32 px): black glass, an amber label (B4, B17, --) in the middle band the
+    panel's face shows (rows 3 to 28), its glow a little uneven. Dark with an empty label."""
+    img = Image.new("RGBA", (32, 32), (12, 11, 10, 255))
+    for y in range(32):
+        for x in range(32):
+            v = rng.randint(-3, 3)
+            c = img.getpixel((x, y))
+            img.putpixel((x, y), (max(0, c[0] + v), max(0, c[1] + v), max(0, c[2] + v), 255))
+    if label:
+        width = dart_text_width(label, 2)
+        dart_text(img, (32 - width) // 2, 11, label, (255, 150, 44), 2)
+        for y in range(32):
+            for x in range(32):
+                c = img.getpixel((x, y))
+                if c[0] > 200:
+                    k = rng.uniform(0.88, 1.0)
+                    img.putpixel((x, y), (int(c[0] * k), int(c[1] * k), int(c[2] * k), 255))
     return img
 
 
@@ -902,6 +924,136 @@ def pipe_piece_tex(rng):
     for x, y in ((6, 8), (8, 6), (9, 5), (5, 9)):
         img.putpixel((x, y), scratch)
     return img
+
+
+ARCHIVE_IDS = ["blueprint", "hard_hat", "flask", "geiger", "guard_light", "wire_cube", "loot"]
+
+
+def archive_icon(rows, colours):
+    """A flat 16x16 icon from a mask whose rows may be shorter than 16 (and fewer than 16): centred both ways, then drawn as item_from_mask does."""
+    width = max(len(row) for row in rows)
+    top = (16 - len(rows)) // 2
+    left = (16 - width) // 2
+    full = ["." * 16 for _ in range(16)]
+    for i, row in enumerate(rows):
+        line = list(full[top + i])
+        for j, ch in enumerate(row):
+            line[left + j] = ch
+        full[top + i] = "".join(line)
+    return item_from_mask(full, colours)
+
+
+def archive_blueprint_tex(rng):
+    """Item (Chapter 2 Level 3, F2 placeholder): a blueprint, a sheet of blue paper with white plan lines."""
+    return archive_icon([
+        "############",
+        "#bbbbbbbbbb#",
+        "#bwwwwbwwwb#",
+        "#bwbbwbwbwb#",
+        "#bwwwwbwwwb#",
+        "#bbbbbbbbbb#",
+        "#bwbwbwwwwb#",
+        "#bbbbbbbbbb#",
+        "############",
+    ], {"#": ITEM_OUTLINE, "b": (58, 98, 168), "w": (200, 222, 246)})
+
+
+def archive_hard_hat_tex(rng):
+    """Item (placeholder): a yellow hard hat seen from the side, a highlight on the dome and a shaded band over the brim."""
+    return archive_icon([
+        "....####....",
+        "..##yyyy##..",
+        ".#yyYYyyyy#.",
+        "#yyYYyyyyyy#",
+        "#yyyyyyyyyy#",
+        "#ssssssssss#",
+        ".############.",
+    ], {"#": ITEM_OUTLINE, "y": (240, 198, 40), "Y": (255, 236, 120), "s": (196, 150, 22)})
+
+
+def archive_flask_tex(rng):
+    """Item (placeholder): a conical flask of pale glass half full of green liquid."""
+    return archive_icon([
+        "...####...",
+        "...#gg#...",
+        "...#gg#...",
+        "...#gg#...",
+        "..#gggg#..",
+        ".#ggllgg#.",
+        ".#gllllg#.",
+        "#gllllllg#",
+        "#gllllllg#",
+        "##########",
+    ], {"#": ITEM_OUTLINE, "g": (188, 224, 236), "l": (78, 200, 118)})
+
+
+def archive_geiger_tex(rng):
+    """Item (placeholder): a Geiger counter, an olive case with a pale dial, a red needle and three knobs."""
+    return archive_icon([
+        "..########....",
+        ".#gggggggg#...",
+        "#gwwwwwwwwg#..",
+        "#gwrrrwwwwg#..",
+        "#gwwwwwwwwg#..",
+        "#gggggggggg#..",
+        "#gkgkgkgggg#..",
+        "#gggggggggg#..",
+        ".##########...",
+    ], {"#": ITEM_OUTLINE, "g": (96, 110, 70), "w": (230, 232, 214), "r": (200, 50, 40), "k": (30, 30, 34)})
+
+
+def archive_guard_light_tex(rng):
+    """Item (placeholder): the guard's flashlight standing up, a bright lens on top, a dark head, a grey body and a red button."""
+    return archive_icon([
+        "..yyyyyy..",
+        ".#yyYYyy#.",
+        "#kkkkkkkk#",
+        ".#dddddd#.",
+        "..#dddd#..",
+        "..#dddd#..",
+        "..#dddd#..",
+        "..#drrd#..",
+        "..#dddd#..",
+        "..######..",
+    ], {"#": ITEM_OUTLINE, "y": (255, 230, 120), "Y": (255, 255, 200), "k": (40, 40, 44), "d": (74, 80, 92), "r": (200, 60, 50)})
+
+
+def archive_wire_cube_tex(rng):
+    """Item (placeholder): a wireframe cube in light steel wire, its far edges a shade darker."""
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    near, far = (206, 208, 214, 255), (140, 142, 150, 255)
+    ox, oy = 2, 3
+
+    def dot(x, y, c):
+        img.putpixel((ox + x, oy + y), c)
+
+    for k in range(8):                       # the back square (offset up and right), then the front one
+        for x, y in ((3 + k, 0), (3 + k, 7), (3, k), (10, k)):
+            dot(x, y, far)
+    for k in range(4):                       # the four edges joining them
+        for (x0, y0), (dx, dy) in (((0, 3), (1, -1)), ((7, 3), (1, -1)), ((7, 10), (1, -1)), ((0, 10), (1, -1))):
+            dot(x0 + k * dx, y0 + k * dy, far)
+    for k in range(8):
+        for x, y in ((k, 3), (k, 10), (0, 3 + k), (7, 3 + k)):
+            dot(x, y, near)
+    dot(0, 10, near)
+    dot(7, 10, near)
+    return img
+
+
+def archive_loot_tex(rng):
+    """Item (placeholder): the Loot, a tin can with a red label."""
+    return archive_icon([
+        "..########..",
+        ".#hhhhhhhh#.",
+        ".#mmmmmmmm#.",
+        ".#mrrrrrrm#.",
+        ".#mrwwwwrm#.",
+        ".#mrrrrrrm#.",
+        ".#mmmmmmmm#.",
+        ".#hhhhhhhh#.",
+        "..########..",
+    ], {"#": ITEM_OUTLINE, "h": (214, 218, 224), "m": (150, 156, 166), "r": (170, 50, 40), "w": (225, 215, 190)})
 
 
 def keycard_tex(rng):
@@ -2397,6 +2549,27 @@ def counter_screen_frames(rng, frames=16):
     return out
 
 
+def crt_glass_frames(rng, frames=6):
+    """Level 3's CRT screens: dark grey-green glass with a faint cold static that never settles, a soft bright band drifting down it, and
+    a rounded dark corner on each side. 16 x 16, six frames."""
+    out = []
+    for k in range(frames):
+        img = Image.new("RGBA", (16, 16), (22, 28, 30, 255))
+        for y in range(16):
+            band = max(0.0, 1.0 - abs(y - (k * 3) % 18) / 3.0)
+            for x in range(16):
+                n = rng.random()
+                level = 26 + 20 * n + 34 * band + (6 if y % 2 else 0)
+                corner = min(x, 15 - x, y, 15 - y)
+                if corner < 1:
+                    level *= 0.35
+                elif corner < 2:
+                    level *= 0.75
+                img.putpixel((x, y), (int(level * 0.86), int(level * 1.02), int(level * 1.06), 255))
+        out.append(img)
+    return out
+
+
 def recorder_top_frames(rng):
     """The voice recorder from above, 9 x 16 of the frame (the box is 4 x 7 px): a silver grille at the top, a small
     window, the red recording light (on in the first frame, off in the second) and two buttons."""
@@ -3125,6 +3298,947 @@ def rust_stain_tex(rng, i):
     return img
 
 
+ARCHIVE_ICONS = {
+    "blueprint": archive_blueprint_tex, "hard_hat": archive_hard_hat_tex, "flask": archive_flask_tex, "geiger": archive_geiger_tex,
+    "guard_light": archive_guard_light_tex, "wire_cube": archive_wire_cube_tex, "loot": archive_loot_tex,
+}
+
+
+def chalk_tex(rng, obj):
+    """Block texture (Chapter 2 Level 3, F3 placeholder): the chalk drawing on a pillar's frame, a dark slate board in a thin wooden frame with the
+    object's own icon redrawn in chalk (a bright rough outline, the inside a dusty grey), so that each pillar shows what goes on it with no words."""
+    icon = ARCHIVE_ICONS[obj](rng_for(f"archive_{obj}"))
+    img = Image.new("RGBA", (16, 16))
+    for y in range(16):
+        for x in range(16):
+            n = rng.randint(-4, 4)
+            img.putpixel((x, y), (40 + n, 44 + n, 42 + n, 255))
+
+    def solid(x, y):
+        return 0 <= x < 16 and 0 <= y < 16 and icon.getpixel((x, y))[3] > 0
+
+    for y in range(16):
+        for x in range(16):
+            if not solid(x, y):
+                continue
+            if any(not solid(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                v = 236 if rng.random() > 0.15 else 160
+            else:
+                r_, g_, b_, _ = icon.getpixel((x, y))
+                v = int(78 + (r_ + g_ + b_) / 3 * 0.3) + rng.randint(-10, 10)
+            img.putpixel((x, y), (v, v, v - 6, 255))
+    for i in range(16):
+        for x, y in ((i, 0), (i, 15), (0, i), (15, i)):
+            n = rng.randint(-6, 6)
+            img.putpixel((x, y), (92 + n, 64 + n, 38 + n, 255))
+    return img
+
+
+# --- Chapter 2 Level 3's F9 textures: the lift, the white area's doors and the chase corridor ------------------------------------------------------
+
+def _bevel(img, x0, y0, x1, y1, light, dark, alpha=0.8):
+    """A one-pixel bevel round a rectangle: its top and left edges catch the light, its bottom and right edges lie in shade."""
+    for x in range(x0, x1 + 1):
+        px(img, x, y0, light, alpha)
+        px(img, x, y1, dark, alpha)
+    for y in range(y0, y1 + 1):
+        px(img, x0, y, light, alpha)
+        px(img, x1, y, dark, alpha)
+
+
+def lift_door_tex(rng):
+    """The lift's door leaf (a cell of it): grey painted steel, long brushed streaks, an inset panel with a bevel, a dark seam on its left edge
+    (where the leaves meet) and a little grime; dull, nothing shines."""
+    base = (116, 120, 124)
+    img = new(base)
+    for y in range(16):
+        d = rng.uniform(-5, 5)
+        for x in range(16):
+            px(img, x, y, tuple(T.clamp(c + d + rng.uniform(-2, 2)) for c in base), 0.7)
+    _bevel(img, 2, 2, 13, 13, (150, 154, 158), (78, 82, 86))
+    for y in range(16):
+        px(img, 0, y, (70, 73, 77), 0.9)
+        px(img, 15, y, (134, 138, 142), 0.6)
+    for x in range(16):
+        px(img, x, 0, (96, 100, 104), 0.5)
+        px(img, x, 15, (88, 92, 96), 0.6)
+    T.blob(img, rng, (92, 88, 80), 4, 0.22)                      # grime
+    dents(img, rng, 3, scratches=4)
+    return img
+
+
+def lift_cab_tex(rng):
+    """The lift cab's lining (a cell of the walls, floor edge and ceiling): darker steel than the door, a shallow inset, four rivets, a hand's grime."""
+    base = (98, 102, 106)
+    img = new(base)
+    for y in range(16):
+        d = rng.uniform(-4, 4)
+        for x in range(16):
+            px(img, x, y, tuple(T.clamp(c + d + rng.uniform(-2, 2)) for c in base), 0.7)
+    _bevel(img, 1, 1, 14, 14, (126, 130, 134), (64, 67, 71), 0.7)
+    for x, y in ((3, 3), (12, 3), (3, 12), (12, 12)):
+        px(img, x, y, (160, 164, 168), 0.9)
+        px(img, x + 1, y + 1, (60, 62, 66), 0.6)
+    T.blob(img, rng, (84, 80, 72), 5, 0.25)
+    dents(img, rng, 3, scratches=2)
+    return img
+
+
+def white_door_tex(rng):
+    """The white area's door leaf (a cell of it): off-white gloss paint over a flush panel door, a bevelled inset, a faint scuff; it must read as a
+    door against the all-white wall round it, so its edge is a clear grey line."""
+    base = (236, 235, 230)
+    img = new(base)
+    noise(img, rng, 1)
+    _bevel(img, 2, 2, 13, 13, (252, 252, 250), (196, 195, 190), 0.9)
+    for y in range(16):
+        px(img, 0, y, (170, 169, 164), 0.8)
+        px(img, 15, y, (170, 169, 164), 0.8)
+    for x in range(16):
+        px(img, x, 0, (176, 175, 170), 0.5)
+        px(img, x, 15, (176, 175, 170), 0.5)
+    for _ in range(2):
+        x, y = rng.randrange(3, 11), rng.randrange(3, 13)
+        for k in range(rng.randrange(2, 5)):
+            px(img, x + k, y, (206, 204, 198), 0.35)
+    return img
+
+
+def chase_wall_tex(rng):
+    """The chase corridor's wall: bleached blank paper, a few pale vertical streaks like the grain of stacked sheets, a faint grey crease now and then."""
+    base = (240, 240, 238)
+    img = new(base)
+    for x in range(16):
+        d = rng.uniform(-4, 1)
+        for y in range(16):
+            px(img, x, y, tuple(T.clamp(c + d) for c in base), 0.55)
+    noise(img, rng, 1)
+    for _ in range(2):
+        x = rng.randrange(1, 15)
+        for y in range(rng.randrange(0, 6), rng.randrange(9, 16)):
+            px(img, x, y, (214, 214, 212), 0.4)
+    return img
+
+
+def _tone(base, d):
+    return tuple(T.clamp(c + d) for c in base)
+
+
+def office_parquet_tex(rng, worn):
+    """F10A, the offices' floor: strip parquet, four long planks across the cell (a plank runs the whole 16 px, with one end joint in a row, each row's at a different
+    place), a different tone for each plank, grain along it, thin dark joints. The worn version is greyed by dust, with a few scuffs and a dark water stain."""
+    base = (122, 84, 50) if not worn else (128, 94, 60)
+    img = new(base)
+    for row in range(4):
+        cut = (row * 5 + 3) % 16
+        tones = (rng.uniform(-12, 10), rng.uniform(-12, 10))
+        for y in range(row * 4, row * 4 + 4):
+            for x in range(16):
+                tone = tones[0] if (x - cut) % 16 < 16 - ((16 - cut) % 16) or cut == 0 else tones[1]
+                grain = 3 if (y * 3 + x // 4) % 4 == 0 else (-2 if (y + x // 7) % 3 == 0 else 0)
+                px(img, x, y, _tone(base, tone + grain + rng.uniform(-2, 2)), 0.95)
+        for x in range(16):
+            px(img, x, row * 4 + 3, (58, 38, 22), 0.4)       # the joint along the plank
+        for y in range(row * 4, row * 4 + 4):
+            px(img, cut, y, (58, 38, 22), 0.5)               # the end joint
+        px(img, (cut + 6) % 16, row * 4 + 1, _tone(base, -20), 0.45)    # a knot
+    if worn:
+        for _ in range(14):
+            px(img, rng.randrange(16), rng.randrange(16), (170, 156, 132), rng.uniform(0.15, 0.4))
+        T.blob(img, rng, (78, 58, 38), 4, 0.4)
+    else:
+        T.speckle(img, rng, 6, (80, 54, 30), 0.3)
+    return img
+
+
+def office_panel_tex(rng):
+    """F10A, the offices' dado: dark wood panelling in four vertical boards with a shallow groove between them, the grain running down and a lighter bevel on the left
+    of each board (it repeats upwards with no seam)."""
+    base = (88, 60, 38)
+    img = new(base)
+    for board in range(4):
+        tone = rng.uniform(-8, 6)
+        for x in range(board * 4, board * 4 + 4):
+            for y in range(16):
+                grain = 4 if (x + y // 5) % 3 == 0 else 0
+                px(img, x, y, _tone(base, tone + grain + rng.uniform(-2, 2)), 0.95)
+        for y in range(16):
+            px(img, board * 4, y, (56, 36, 22), 0.5)              # the groove
+            px(img, board * 4 + 1, y, (112, 78, 48), 0.3)         # the lit edge
+    T.speckle(img, rng, 5, (44, 28, 18), 0.35)
+    return img
+
+
+def office_trim_tex(rng):
+    """F10A, the offices' chair rail (the row over the dado): a moulded wooden strip, a lit top edge, a dark hollow under it, then the dado's wood again."""
+    base = (98, 66, 40)
+    img = new(base)
+    rows = {0: (140, 98, 60), 1: (126, 88, 54), 2: (112, 76, 46), 3: (98, 66, 40), 4: (86, 58, 34), 5: (60, 40, 24), 6: (48, 32, 20), 7: (74, 50, 30), 8: (90, 60, 36)}
+    for y in range(16):
+        c = rows.get(y, (90, 60, 36))
+        for x in range(16):
+            px(img, x, y, _tone(c, rng.uniform(-4, 4)), 1.0)
+    T.speckle(img, rng, 5, (40, 26, 16), 0.4)
+    return img
+
+
+def office_wallpaper_tex(rng, stained):
+    """F10A, the offices' upper wall: ochre wallpaper in vertical stripes two pixels wide with a fine brown pinstripe every eight, a small diamond between stripes.
+    The stained version has a damp brown mark in the middle (faded at both ends so the cells stack with no seam) and a small peeled corner."""
+    base = (196, 168, 106)
+    img = new(base)
+    for x in range(16):
+        stripe = -8 if (x // 2) % 2 else 6
+        for y in range(16):
+            px(img, x, y, _tone(base, stripe + rng.uniform(-3, 3)), 1.0)
+    for x in (3, 11):
+        for y in range(16):
+            px(img, x, y, (150, 112, 62), 0.6)                  # the pinstripe
+    for x, y in ((7, 4), (7, 12), (15, 8)):
+        for ox, oy in ((0, -1), (-1, 0), (0, 0), (1, 0), (0, 1)):
+            px(img, x + ox, y + oy, (162, 124, 72), 0.55)       # the diamond
+    if stained:
+        cx = rng.randrange(5, 11)
+        for y in range(3, 12):
+            w = 2 if 4 <= y <= 8 else 1
+            for x in range(cx - w, cx + w + 1):
+                px(img, x, y, (140, 102, 56), 0.42 * (1.0 - abs(y - 7) / 6.0))      # a damp mark, faded at both ends
+        for x, y in ((12, 5), (13, 5), (12, 6)):
+            px(img, x, y, (222, 208, 172), 0.7)                                       # a peeled corner
+    else:
+        T.speckle(img, rng, 6, (120, 88, 50), 0.3)
+    return img
+
+
+# --- Chapter 2 Level 4, F1 step 2: the loading dock, its containers and the 1997 offices (`dock` and `office` styles of tools/map/chapter2/ch2l4/layout.json) --------------
+
+
+def dock_floor_tex(rng, line):
+    """The dock's floor: poured concrete in 16 px slabs with a dark expansion joint on two sides (so it tiles), tyre scuffs and an oil stain. `line` paints a worn
+    yellow safety stripe across the middle (the lines that run along the dock's walls and round the crane's post)."""
+    base = (124, 126, 128)
+    img = new(base)
+    for y in range(16):
+        for x in range(16):
+            px(img, x, y, _tone(base, rng.uniform(-5, 5)), 1.0)
+    for _ in range(30):
+        px(img, rng.randrange(16), rng.randrange(16), (96, 98, 100) if rng.random() < 0.6 else (150, 152, 152), rng.uniform(0.3, 0.6))
+    for i in range(16):
+        px(img, i, 0, (70, 72, 74), 0.85)
+        px(img, 0, i, (70, 72, 74), 0.85)
+    T.blob(img, rng, (60, 62, 62), 3.5, 0.35)
+    if line:
+        for y in range(6, 10):
+            for x in range(16):
+                px(img, x, y, (218, 176, 30), 0.92 if rng.random() > 0.12 else 0.45)
+        for _ in range(8):
+            px(img, rng.randrange(16), rng.randrange(6, 10), (110, 100, 60), rng.uniform(0.4, 0.7))
+    return img
+
+
+def dock_wall_tex(rng):
+    """The dock's walls up to the chair line: concrete painted a dull blue-grey, scuffed and chipped down to the grey at the foot, a darker band along the bottom."""
+    base = (92, 106, 118)
+    img = new(base)
+    for y in range(16):
+        for x in range(16):
+            px(img, x, y, _tone(base, rng.uniform(-4, 4)), 1.0)
+    for y in range(12, 16):
+        for x in range(16):
+            px(img, x, y, (70, 80, 88), 0.5)
+    for _ in range(14):
+        px(img, rng.randrange(16), rng.randrange(16), (124, 126, 126), rng.uniform(0.5, 0.9))   # a chip down to the concrete
+    for _ in range(3):
+        x, y = rng.randrange(16), rng.randrange(4, 12)
+        for i in range(rng.randrange(3, 6)):
+            px(img, x + i, y, (40, 44, 48), rng.uniform(0.3, 0.55))                           # a forklift scuff
+    for i in range(16):
+        px(img, i, 0, (60, 70, 78), 0.5)
+    return img
+
+
+def dock_wall_upper_tex(rng):
+    """The dock's upper walls: corrugated steel cladding, a rib every four pixels lit on one side and shaded on the other, rust running down from the seams."""
+    img = new((150, 154, 152))
+    for x in range(16):
+        k = x % 4
+        tone = (176, 180, 178) if k == 0 else (160, 164, 162) if k == 1 else (128, 132, 132) if k == 2 else (112, 116, 116)
+        for y in range(16):
+            px(img, x, y, _tone(tone, rng.uniform(-3, 3)), 1.0)
+    for x in range(16):
+        px(img, x, 0, (84, 88, 88), 0.6)
+    for _ in range(4):
+        x, y = rng.randrange(16), rng.randrange(2, 8)
+        for i in range(rng.randrange(3, 8)):
+            px(img, x, y + i, (140, 84, 48), rng.uniform(0.25, 0.5))
+    return img
+
+
+def dock_ceiling_tex(rng):
+    """The dock's ceiling: dark steel decking, a seam every eight pixels with a row of rivets on it, a faint film of dust."""
+    base = (66, 70, 72)
+    img = new(base)
+    for y in range(16):
+        for x in range(16):
+            px(img, x, y, _tone(base, rng.uniform(-4, 4)), 1.0)
+    for y in (0, 8):
+        for x in range(16):
+            px(img, x, y, (34, 36, 38), 0.8)
+        for x in range(1, 16, 4):
+            px(img, x, y + 1, (110, 114, 116), 0.7)
+    for _ in range(12):
+        px(img, rng.randrange(16), rng.randrange(16), (96, 100, 100), rng.uniform(0.2, 0.4))
+    return img
+
+
+def container_tex(rng, base, rust):
+    """A shipping container's wall: corrugated sheet in `base`, a rib every four pixels, a dark frame on the top and bottom rows, scrapes down to bare steel and, in
+    `rust`, a bloom of rust at the foot. The same on every face, so stacks and rows read as containers from any side."""
+    img = new(base)
+    for x in range(16):
+        k = x % 4
+        d = 14 if k == 0 else 4 if k == 1 else -16 if k == 2 else -8
+        for y in range(16):
+            px(img, x, y, _tone(base, d + rng.uniform(-3, 3)), 1.0)
+    for x in range(16):
+        px(img, x, 0, _tone(base, -46), 0.9)
+        px(img, x, 15, _tone(base, -54), 0.9)
+        px(img, x, 1, _tone(base, 18), 0.4)
+    for _ in range(9):
+        px(img, rng.randrange(16), rng.randrange(2, 14), (150, 148, 140), rng.uniform(0.3, 0.6))
+    for _ in range(18 if rust else 6):
+        x, y = rng.randrange(16), rng.randrange(8, 15)
+        px(img, x, y, (132, 70, 36), rng.uniform(0.4, 0.8))
+    return img
+
+
+def dock_shelf_tex(rng):
+    """The warehouse's racking: orange uprights at the edges, two blue-grey beams, cardboard boxes and shrink-wrapped pallets on the shelves between."""
+    img = new((52, 54, 56))
+    for y in range(16):
+        for x in range(16):
+            px(img, x, y, _tone((44, 46, 48), rng.uniform(-2, 2)), 1.0)
+    for y in range(16):
+        for x in (0, 1, 14, 15):
+            px(img, x, y, (196, 110, 34) if x in (0, 14) else (150, 80, 24), 1.0)
+    for y in (5, 6, 11, 12):
+        for x in range(16):
+            px(img, x, y, (70, 96, 130) if y in (5, 11) else (48, 68, 94), 1.0)
+    for y0 in (0, 7, 13):
+        x = 2
+        while x < 14:
+            w = rng.randrange(3, 6)
+            tone = rng.choice([(160, 124, 82), (176, 140, 96), (140, 108, 70)])
+            for yy in range(y0, min(y0 + 5, 16)):
+                if yy in (5, 6, 11, 12):
+                    continue
+                for xx in range(x, min(x + w, 14)):
+                    px(img, xx, yy, _tone(tone, rng.uniform(-4, 4)), 1.0)
+            x += w + 1
+    return img
+
+
+def office97_carpet_tex(rng):
+    """The 1997 offices' floor: office carpet tiles in a dark blue-grey, flecked, with a seam every eight pixels."""
+    base = (74, 80, 92)
+    img = new(base)
+    for y in range(16):
+        for x in range(16):
+            px(img, x, y, _tone(base, rng.uniform(-6, 6)), 1.0)
+    for _ in range(46):
+        px(img, rng.randrange(16), rng.randrange(16), (96, 102, 116) if rng.random() < 0.5 else (56, 60, 70), rng.uniform(0.4, 0.7))
+    for i in range(16):
+        px(img, i, 0, (46, 50, 58), 0.7)
+        px(img, 0, i, (46, 50, 58), 0.7)
+        px(img, i, 8, (46, 50, 58), 0.4)
+        px(img, 8, i, (46, 50, 58), 0.4)
+    return img
+
+
+def office97_wall_tex(rng):
+    """The 1997 offices' walls: cream painted drywall, a soft roller texture and the odd scuff."""
+    base = (214, 206, 182)
+    img = new(base)
+    for y in range(16):
+        for x in range(16):
+            px(img, x, y, _tone(base, rng.uniform(-3, 3)), 1.0)
+    for _ in range(5):
+        px(img, rng.randrange(16), rng.randrange(16), (170, 160, 136), rng.uniform(0.3, 0.5))
+    return img
+
+
+def office97_trim_tex(rng):
+    """The 1997 offices' dado: a dark green vinyl wainscot with a lit rail along the top and a rubber skirting at the foot."""
+    base = (58, 88, 78)
+    img = new(base)
+    for y in range(16):
+        for x in range(16):
+            px(img, x, y, _tone(base, rng.uniform(-3, 3)), 1.0)
+    for x in range(16):
+        px(img, x, 0, (140, 170, 150), 0.7)
+        px(img, x, 1, (96, 124, 108), 0.5)
+        px(img, x, 14, (30, 32, 34), 0.85)
+        px(img, x, 15, (30, 32, 34), 0.85)
+    return img
+
+
+def office97_ceiling_tex(rng):
+    """The 1997 offices' ceiling: a clean white mineral-fibre tile, fine fissures, a grey grid along two sides."""
+    base = (232, 232, 226)
+    img = new(base)
+    for y in range(16):
+        for x in range(16):
+            px(img, x, y, _tone(base, rng.uniform(-4, 4)), 1.0)
+    for _ in range(30):
+        px(img, rng.randrange(1, 16), rng.randrange(1, 16), (170, 170, 164), rng.uniform(0.3, 0.6))
+    for i in range(16):
+        px(img, i, 0, (150, 152, 150), 0.85)
+        px(img, 0, i, (150, 152, 150), 0.85)
+    return img
+
+
+def office_ceiling_tex(rng):
+    """F10A, the offices' ceiling: a yellowed acoustic tile with a one-pixel dark grid on two sides (so it tiles into a drop ceiling), pin-prick holes and a faint stain."""
+    base = (206, 198, 170)
+    img = new(base)
+    for y in range(16):
+        for x in range(16):
+            px(img, x, y, _tone(base, rng.uniform(-5, 5)), 1.0)
+    for _ in range(26):
+        px(img, rng.randrange(1, 16), rng.randrange(1, 16), (120, 112, 92), rng.uniform(0.4, 0.8))
+    for i in range(16):
+        px(img, i, 0, (92, 86, 72), 0.85)
+        px(img, 0, i, (92, 86, 72), 0.85)
+        px(img, i, 1, (232, 226, 200), 0.35)
+        px(img, 1, i, (232, 226, 200), 0.35)
+    T.blob(img, rng, (156, 128, 76), 4, 0.35)
+    return img
+
+
+def theater_stage_tex(rng):
+    """F10B, the theatre's stage and its frame: old matt-black boards running the whole cell, three of them side by side with a dark joint between, grain along them, pale
+    scuff marks where feet have crossed, a strip of faded gaffer tape across and a few nail heads."""
+    base = (74, 54, 40)
+    img = new(base)
+    edges = (0, 5, 11, 16)
+    for i in range(3):
+        tone = rng.uniform(-6, 5)
+        for x in range(edges[i], edges[i + 1]):
+            for y in range(16):
+                grain = 4 if (x * 3 + y // 5) % 4 == 0 else (-3 if (x + y // 3) % 5 == 0 else 0)
+                px(img, x, y, _tone(base, tone + grain + rng.uniform(-2, 2)), 0.95)
+        for y in range(16):
+            px(img, edges[i], y, (30, 22, 16), 0.6)                # the joint along the board
+        for y in (3, 12):
+            px(img, edges[i] + 2, y, (130, 118, 100), 0.5)         # a nail head
+    for x in range(16):
+        px(img, x, 9, (150, 140, 110), 0.26)                       # a strip of old tape
+    for _ in range(8):
+        x, y = rng.randrange(16), rng.randrange(16)
+        for i in range(rng.randrange(2, 5)):
+            px(img, x, y + i, (140, 124, 100), rng.uniform(0.18, 0.35))     # a scuff
+    return img
+
+
+def theater_carpet_tex(rng):
+    """F10B, the theatre's floor: burgundy carpet woven in a small diamond pattern, flattened to pale threads along a worn track and frayed at one corner, a dark
+    stain. Everything wraps, so the cells tile."""
+    base = (96, 28, 36)
+    img = new(base)
+    for y in range(16):
+        for x in range(16):
+            diamond = (abs((x % 8) - 4) + abs((y % 8) - 4)) <= 2
+            px(img, x, y, _tone((120, 62, 40) if diamond else base, rng.uniform(-4, 4)), 0.55 if diamond else 1.0)
+    for _ in range(18):
+        px(img, rng.randrange(16), rng.randrange(16), (150, 96, 80), rng.uniform(0.25, 0.5))     # threads worn pale
+    T.blob(img, rng, (64, 18, 24), 3.5, 0.5)
+    T.blob(img, rng, (140, 100, 84), 3, 0.3)
+    return img
+
+
+def theater_curtain_tex(rng):
+    """F10B, the theatre's curtains: heavy red velvet hanging in vertical folds (a fold every eight pixels, lit on its crest and dark in the hollow), dusty and bleached
+    along a few threads, a moth hole or two."""
+    base = (132, 24, 32)
+    img = new(base)
+    for x in range(16):
+        fold = math.cos((x / 8.0) * 2 * math.pi)
+        for y in range(16):
+            px(img, x, y, _tone(base, 26 * fold + rng.uniform(-3, 3)), 1.0)
+    for _ in range(3):
+        x = rng.randrange(16)
+        for y in range(rng.randrange(0, 4), 16, 1):
+            px(img, x, y, (180, 120, 110), 0.2)                    # a bleached thread
+    for _ in range(2):
+        px(img, rng.randrange(16), rng.randrange(2, 14), (36, 8, 10), 0.8)    # a moth hole
+    T.speckle(img, rng, 10, (88, 14, 22), 0.4)
+    return img
+
+
+def theater_screen_tex(rng):
+    """F10B, the theatre's projection screen: cream cloth yellowed with age, a fine weave, brown damp stains with ragged edges and a pale patch where the picture used to be
+    brightest. Soft marks only, away from the cell's edge so the screen has no seams."""
+    base = (216, 204, 160)
+    img = new(base)
+    for y in range(16):
+        for x in range(16):
+            weave = -3 if (x + y) % 2 else 2
+            px(img, x, y, _tone(base, weave + rng.uniform(-2.5, 2.5)), 1.0)
+    T.blob(img, rng, (170, 138, 84), 3.5, 0.55, cx=rng.uniform(4, 12), cy=rng.uniform(5, 11))
+    T.blob(img, rng, (232, 224, 190), 4, 0.35, cx=rng.uniform(4, 12), cy=rng.uniform(5, 11))
+    T.speckle(img, rng, 8, (140, 110, 70), 0.3)
+    return img
+
+
+def theater_seat_tex(rng):
+    """F10B, the theatre's seats: red velvet tufted with a button in each quarter and creases running to it, shiny and bald where people sat, one small split."""
+    base = (126, 22, 34)
+    img = new(base)
+    for y in range(16):
+        for x in range(16):
+            near = min(abs(x - 4), abs(x - 12))
+            near_y = min(abs(y - 4), abs(y - 12))
+            crease = 14 if (near <= 1 or near_y <= 1) else 0
+            px(img, x, y, _tone(base, rng.uniform(-4, 4) - crease * 0.6 + (8 if near > 2 and near_y > 2 else 0)), 1.0)
+    for cx in (4, 12):
+        for cy in (4, 12):
+            px(img, cx, cy, (50, 8, 12), 0.95)
+            px(img, cx - 1, cy - 1, (186, 96, 90), 0.45)                    # the button's highlight
+    T.blob(img, rng, (168, 84, 80), 3, 0.35)                                # bald from sitting
+    px(img, 8, 7, (30, 6, 8), 0.8)
+    px(img, 9, 8, (30, 6, 8), 0.8)
+    return img
+
+
+def theater_booth_tex(rng):
+    """F10B, the projection booth's wood: dark boards set upright, soot rising from the foot, a hairline crack, rust-brown nails, a stencilled white stripe near the top."""
+    base = (58, 44, 36)
+    img = new(base)
+    for board in range(4):
+        tone = rng.uniform(-6, 6)
+        for x in range(board * 4, board * 4 + 4):
+            for y in range(16):
+                grain = 3 if (x + y // 4) % 3 == 0 else 0
+                px(img, x, y, _tone(base, tone + grain + rng.uniform(-2, 2)), 0.95)
+        for y in range(16):
+            px(img, board * 4, y, (26, 18, 14), 0.55)
+    for x in range(16):
+        px(img, x, 2, (170, 164, 150), 0.22)                                # a stencilled stripe
+    for y in (4, 12):
+        for board in range(4):
+            px(img, board * 4 + 2, y, (118, 84, 54), 0.6)                  # a nail
+    crack_x = rng.randrange(1, 15)
+    for y in range(5, 12):
+        px(img, crack_x + (1 if y > 8 else 0), y, (20, 14, 10), 0.6)
+    T.speckle(img, rng, 8, (30, 22, 16), 0.4)
+    return img
+
+
+def archive_linoleum_tex(rng, worn):
+    """F10B, the archive's floor: grey linoleum in 8 px tiles of two greys, marbled with fine flecks, a dark seam between the tiles. The worn version is yellowed with
+    dirt in the middle and has black heel scuffs."""
+    base = (112, 118, 114)
+    img = new(base)
+    for y in range(16):
+        for x in range(16):
+            tile = ((x // 8) + (y // 8)) % 2
+            px(img, x, y, _tone((104, 110, 108) if tile else (122, 128, 122), rng.uniform(-3, 3)), 1.0)
+    for _ in range(40):
+        px(img, rng.randrange(16), rng.randrange(16), (156, 160, 154) if rng.random() < 0.5 else (84, 90, 88), rng.uniform(0.25, 0.5))
+    for i in range(16):
+        px(img, i, 0, (60, 64, 62), 0.7)
+        px(img, 0, i, (60, 64, 62), 0.7)
+        px(img, i, 8, (60, 64, 62), 0.7)
+        px(img, 8, i, (60, 64, 62), 0.7)
+    if worn:
+        T.blob(img, rng, (150, 140, 96), 4.5, 0.5)
+        for _ in range(3):
+            x, y = rng.randrange(16), rng.randrange(16)
+            for i in range(rng.randrange(2, 5)):
+                px(img, x + i, y + i // 2, (28, 28, 28), rng.uniform(0.35, 0.6))        # a heel scuff
+    return img
+
+
+def archive_cabinet_tex(rng, scuffed):
+    """F10B, the archive's walls up to waist height: filing cabinets, two drawers to the cell (so two cells make a four-drawer cabinet). Grey-green painted steel, a rolled
+    edge lit on top, a recessed pull and a label card in a holder on each. The scuffed version has a dent, scratches and rust running from the foot."""
+    base = (104, 120, 112)
+    img = new(base)
+    for d in range(2):
+        y0 = d * 8
+        for y in range(y0, y0 + 8):
+            for x in range(16):
+                px(img, x, y, _tone(base, rng.uniform(-3, 3)), 1.0)
+        for x in range(16):
+            px(img, x, y0, (150, 166, 158), 0.7)                            # the lit edge
+            px(img, x, y0 + 7, (50, 60, 56), 0.85)                          # the shadow joint
+        for x in range(5, 11):
+            px(img, x, y0 + 5, (60, 68, 64), 0.9)                           # the pull
+            px(img, x, y0 + 4, (170, 176, 170), 0.5)
+        for x in range(6, 10):
+            for y in range(y0 + 1, y0 + 3):
+                px(img, x, y, (216, 208, 178), 0.95)                        # the label card
+        px(img, 7, y0 + 2, (70, 60, 50), 0.7)
+        px(img, 8, y0 + 2, (70, 60, 50), 0.5)
+        px(img, 0, y0 + 3, (50, 60, 56), 0.5)
+        px(img, 15, y0 + 3, (50, 60, 56), 0.5)
+    if scuffed:
+        T.blob(img, rng, (80, 52, 34), 3.5, 0.55, cy=rng.uniform(6, 10))                 # rust
+        for _ in range(6):
+            x, y = rng.randrange(16), rng.randrange(16)
+            for i in range(rng.randrange(2, 5)):
+                px(img, x + i, y + i, (176, 184, 176), 0.4)                 # a scratch
+        T.blob(img, rng, (60, 74, 68), 2.5, 0.5)                            # a dent
+    return img
+
+
+def archive_trim_tex(rng):
+    """F10B, the row over the filing cabinets: one last drawer below and, above it, the cabinets' top where folders and loose papers have been left in the dust."""
+    base = (104, 120, 112)
+    img = new(base)
+    for y in range(8, 16):
+        for x in range(16):
+            px(img, x, y, _tone(base, rng.uniform(-3, 3)), 1.0)
+    for x in range(16):
+        px(img, x, 8, (150, 166, 158), 0.7)
+        px(img, x, 15, (50, 60, 56), 0.85)
+    for x in range(5, 11):
+        px(img, x, 13, (60, 68, 64), 0.9)
+        px(img, x, 12, (170, 176, 170), 0.5)
+    for x in range(6, 10):
+        for y in range(9, 11):
+            px(img, x, y, (216, 208, 178), 0.95)
+    for y in range(0, 8):
+        for x in range(16):
+            px(img, x, y, _tone((148, 150, 140), rng.uniform(-3, 3)), 1.0)           # the dusty top
+    for x in range(1, 7):
+        for y in range(4, 8):
+            px(img, x, y, (196, 184, 140) if y > 5 else (214, 202, 160), 1.0)       # a folder
+    for x in range(8, 15):
+        px(img, x, 6, (232, 230, 218), 0.95)                                       # loose paper
+        px(img, x, 7, (190, 188, 176), 0.9)
+    for x in range(16):
+        px(img, x, 3, (96, 100, 94), 0.4)                                           # the shelf above's shadow
+    T.speckle(img, rng, 8, (112, 108, 96), 0.35)
+    return img
+
+
+def archive_shelf_tex(rng, boxes):
+    """F10B, the archive's upper walls: shelving with two rows of files on it, two boards. Files are folder spines in faded greens, browns and greys, each with a paper tab;
+    the boxes version has archive boxes in brown cardboard, a label on each end."""
+    base = (66, 62, 56)
+    img = new(base)
+    spines = ((86, 108, 88), (140, 116, 82), (112, 112, 110), (122, 82, 70), (96, 106, 126), (160, 148, 108))
+    for row in range(2):
+        y0 = row * 8
+        for x in range(16):
+            for y in range(y0 + 6, y0 + 8):
+                px(img, x, y, (52, 40, 30) if y == y0 + 7 else (92, 70, 48), 1.0)     # the board
+        if not boxes:
+            x = 0
+            while x < 16:
+                w = rng.choice((2, 2, 3))
+                col = rng.choice(spines)
+                top = y0 + rng.choice((0, 0, 1, 2))
+                for xx in range(x, min(16, x + w)):
+                    for y in range(top, y0 + 6):
+                        px(img, xx, y, _tone(col, rng.uniform(-5, 5)), 1.0)
+                    px(img, xx, y0 + 5, (30, 28, 24), 0.35)
+                px(img, x, top + 1, (216, 208, 178), 0.9)                           # a tab
+                if x:
+                    for y in range(top, y0 + 6):
+                        px(img, x, y, (36, 34, 30), 0.5)
+                x += w
+        else:
+            for x0 in (0, 8):
+                for y in range(y0, y0 + 6):
+                    for x in range(x0, x0 + 8):
+                        px(img, x, y, _tone((172, 134, 90), rng.uniform(-4, 4)), 1.0)
+                for y in range(y0, y0 + 6):
+                    px(img, x0, y, (88, 62, 38), 0.8)
+                for x in range(x0, x0 + 8):
+                    px(img, x, y0 + 5, (120, 88, 56), 0.7)
+                for x in range(x0 + 2, x0 + 6):
+                    for y in range(y0 + 1, y0 + 3):
+                        px(img, x, y, (226, 220, 196), 0.95)                        # a label
+                px(img, x0 + 3, y0 + 2, (60, 50, 44), 0.7)
+    T.speckle(img, rng, 14, (34, 30, 26), 0.35)
+    return img
+
+
+def archive_ceiling_tex(rng):
+    """F10B, the archive's ceiling: low, grey suspended tiles with a dark grid on two sides, holes, and a long damp stain."""
+    base = (150, 154, 146)
+    img = new(base)
+    for y in range(16):
+        for x in range(16):
+            px(img, x, y, _tone(base, rng.uniform(-5, 5)), 1.0)
+    for _ in range(22):
+        px(img, rng.randrange(1, 16), rng.randrange(1, 16), (100, 104, 98), rng.uniform(0.4, 0.8))
+    for i in range(16):
+        px(img, i, 0, (74, 78, 74), 0.85)
+        px(img, 0, i, (74, 78, 74), 0.85)
+        px(img, i, 1, (184, 188, 180), 0.35)
+        px(img, 1, i, (184, 188, 180), 0.35)
+    T.blob(img, rng, (116, 108, 78), 4.5, 0.45)
+    return img
+
+
+def archive_boxes_tex(rng):
+    """F10B, the archive's hiding places: archive boxes stacked two high, brown cardboard, tape across the lids, a hand-grip hole and a labelled card on each, one box shifted."""
+    base = (170, 132, 88)
+    img = new(base)
+    for row in range(2):
+        y0 = row * 8
+        shift = 0 if row == 0 else 4
+        for y in range(y0, y0 + 8):
+            for x in range(16):
+                px(img, x, y, _tone(base, rng.uniform(-4, 4) + (-6 if y == y0 + 7 else 0)), 1.0)
+        for x in range(16):
+            px(img, x, y0, (200, 164, 114), 0.7)                                # the lid's edge
+            px(img, x, y0 + 7, (86, 60, 38), 0.8)                               # the join below
+        for x in (shift, shift + 8):
+            for y in range(y0, y0 + 8):
+                px(img, x, y, (96, 68, 42), 0.7)                                # the box's end
+        cx = shift + 4
+        for x in range(cx - 2, cx + 2):
+            for y in range(y0 + 1, y0 + 3):
+                px(img, x, y, (226, 220, 196), 0.95)                            # the label card
+        px(img, cx - 1, y0 + 2, (60, 50, 44), 0.7)
+        px(img, cx, y0 + 2, (60, 50, 44), 0.6)
+        for x in range(cx - 1, cx + 1):
+            px(img, x, y0 + 5, (60, 40, 24), 0.9)                               # the hand grip
+    T.speckle(img, rng, 14, (110, 80, 50), 0.35)
+    for x in range(16):
+        px(img, x, 4, (206, 180, 128), 0.25)                                    # a strip of tape
+    return img
+
+
+def office_shelf_tex(rng):
+    """F10C, the offices' bookcase (three cells high): dark wood uprights, two boards to the cell and ledgers, binders and loose folders leaning between, faded reds,
+    greens, browns and a bleached tan, the odd gap, a layer of dust on each board."""
+    base = (58, 40, 28)
+    img = new(base)
+    spines = ((120, 44, 40), (62, 94, 70), (130, 98, 58), (92, 70, 52), (70, 82, 112), (176, 160, 118), (96, 96, 92))
+    for row in range(2):
+        y0 = row * 8
+        x = 1
+        while x < 15:
+            if rng.random() < 0.12:
+                x += 1                                              # a gap
+                continue
+            w = rng.choice((2, 2, 3))
+            col = rng.choice(spines)
+            top = y0 + rng.choice((0, 0, 1, 2))
+            for xx in range(x, min(15, x + w)):
+                for y in range(top, y0 + 6):
+                    px(img, xx, y, _tone(col, rng.uniform(-5, 5)), 1.0)
+                px(img, xx, y0 + 5, (30, 22, 16), 0.35)
+            px(img, x, top + 1, (214, 204, 170), 0.8)               # a label on the spine
+            x += w
+        for x in range(16):
+            for y in (y0 + 6, y0 + 7):
+                px(img, x, y, (96, 70, 46) if y == y0 + 6 else (40, 28, 20), 1.0)       # the board, lit on its edge
+            px(img, x, y0 + 6, (150, 138, 118), 0.25)                                    # dust
+    for y in range(16):
+        px(img, 0, y, (44, 30, 20), 0.9)                            # the upright
+        px(img, 15, y, (44, 30, 20), 0.9)
+    T.speckle(img, rng, 10, (30, 22, 16), 0.35)
+    return img
+
+
+def office_desk_tex(rng):
+    """F10C, the offices' desk body: dark stained wood panels with a drawer in the face, a worn brass pull and a keyhole, scuffed at the foot."""
+    base = (82, 56, 36)
+    img = new(base)
+    for y in range(16):
+        for x in range(16):
+            grain = 3 if (x + y // 5) % 3 == 0 else 0
+            px(img, x, y, _tone(base, grain + rng.uniform(-3, 3)), 1.0)
+    for x in range(2, 14):
+        px(img, x, 2, (44, 28, 18), 0.8)
+        px(img, x, 3, (112, 78, 50), 0.4)
+        px(img, x, 12, (44, 28, 18), 0.8)
+        px(img, x, 13, (112, 78, 50), 0.4)
+    for y in range(2, 13):
+        px(img, 2, y, (44, 28, 18), 0.8)
+        px(img, 13, y, (44, 28, 18), 0.8)
+    for x in (6, 7, 8, 9):
+        px(img, x, 7, (176, 140, 70), 0.9)                          # the pull
+        px(img, x, 6, (214, 182, 110), 0.5)
+    px(img, 7, 9, (24, 16, 10), 0.9)                                # the keyhole
+    T.speckle(img, rng, 10, (170, 140, 104), 0.2)
+    return img
+
+
+def office_desk_edge_tex(rng):
+    """F10C, the edge and underside of the desk's top: the stained wood, a lighter rim worn bare by elbows."""
+    base = (90, 62, 40)
+    img = new(base)
+    for y in range(16):
+        for x in range(16):
+            px(img, x, y, _tone(base, (3 if (x + y * 2) % 5 == 0 else 0) + rng.uniform(-3, 3)), 1.0)
+    for x in range(16):
+        px(img, x, 0, (140, 104, 70), 0.4)
+        px(img, x, 15, (50, 32, 20), 0.5)
+    return img
+
+
+def office_desk_laminate_tex(rng):
+    """F10C, the top of the desk: an olive-green laminate blotter in a dark wooden rim, a pale ring from a cup, scratches, a faded ink stain."""
+    base = (92, 104, 78)
+    img = new(base)
+    for y in range(16):
+        for x in range(16):
+            rim = x in (0, 15) or y in (0, 15)
+            px(img, x, y, _tone((70, 48, 30) if rim else base, rng.uniform(-3, 3)), 1.0)
+    for a in range(24):
+        ang = a / 24.0 * 2 * math.pi
+        px(img, int(round(8 + 2.6 * math.cos(ang))), int(round(8 + 2.6 * math.sin(ang))), (176, 178, 156), 0.35)       # the cup ring
+    T.blob(img, rng, (40, 48, 82), 2.5, 0.45, cx=rng.uniform(4, 6), cy=rng.uniform(10, 12))
+    for _ in range(7):
+        x, y = rng.randrange(2, 13), rng.randrange(2, 13)
+        for i in range(rng.randrange(2, 4)):
+            px(img, x + i, y + i, (160, 168, 140), 0.3)
+    return img
+
+
+def ceiling_pipe_tex(rng):
+    """F10C, the ceiling pipes: copper turned dull brown with verdigris creeping from the joints, a bright bead round the pipe every eight pixels."""
+    base = (150, 92, 58)
+    img = new(base)
+    for y in range(16):
+        shade = -14 if y in (0, 15) else (10 if 4 <= y <= 6 else 0)
+        for x in range(16):
+            px(img, x, y, _tone(base, shade + rng.uniform(-4, 4)), 1.0)
+    for x in (0, 8):
+        for y in range(16):
+            px(img, x, y, (96, 56, 34), 0.8)
+            px(img, x + 1, y, (196, 128, 84), 0.45)                 # the band
+    T.blob(img, rng, (86, 140, 118), 3.5, 0.55, cx=rng.choice((0, 8)), cy=rng.uniform(4, 12))
+    T.speckle(img, rng, 8, (80, 130, 108), 0.4)
+    return img
+
+
+def big_door_leaf_tex(rng):
+    """F10C, the Big Door's leaves: heavy dark planks across the cell with a strap of blackened iron over them and a rivet at each end, darker where hands have not reached."""
+    base = (66, 42, 30)
+    img = new(base)
+    for row in range(4):
+        tone = rng.uniform(-6, 5)
+        for y in range(row * 4, row * 4 + 4):
+            for x in range(16):
+                px(img, x, y, _tone(base, tone + (3 if (x + y) % 6 == 0 else 0) + rng.uniform(-2, 2)), 1.0)
+        for x in range(16):
+            px(img, x, row * 4 + 3, (28, 18, 12), 0.6)
+    for y in (3, 4, 5, 10, 11, 12):
+        for x in range(16):
+            px(img, x, y, (34, 36, 40), 0.9 if y in (4, 11) else 0.7)          # the straps
+    for x in (2, 13):
+        for y in (4, 11):
+            px(img, x, y, (120, 122, 128), 0.9)                                  # a rivet
+    T.speckle(img, rng, 8, (24, 16, 12), 0.4)
+    return img
+
+
+def big_door_frame_tex(rng):
+    """F10C, the Big Door's frame and seam: brass gone brown, polished bright along the edges where it is touched, with a fine grain and dark green in the pits."""
+    base = (150, 118, 56)
+    img = new(base)
+    for y in range(16):
+        for x in range(16):
+            px(img, x, y, _tone(base, (6 if x % 4 == 1 else 0) + rng.uniform(-4, 4)), 1.0)
+    for i in range(16):
+        px(img, i, 0, (204, 172, 96), 0.55)
+        px(img, 0, i, (204, 172, 96), 0.55)
+        px(img, i, 15, (84, 62, 28), 0.6)
+        px(img, 15, i, (84, 62, 28), 0.6)
+    T.blob(img, rng, (78, 92, 60), 3, 0.4)
+    T.speckle(img, rng, 10, (96, 70, 30), 0.4)
+    return img
+
+
+def service_lift_wall_tex(rng):
+    """F11, the walls of Level 2's service lift: freight-lift sheet steel, dark olive paint worn through to bare metal at the seams, a rivet at each corner of the panel, rust running
+    down from the rivets, an oil smear and the scuffs of crates at the foot."""
+    base = (74, 80, 66)
+    img = new(base)
+    for y in range(16):
+        d = rng.uniform(-3, 3)
+        for x in range(16):
+            px(img, x, y, _tone(base, d + rng.uniform(-2, 2)), 1.0)
+    for i in range(16):
+        px(img, i, 0, (110, 114, 104), 0.7)                          # the lit lip of the panel above
+        px(img, i, 15, (36, 40, 34), 0.8)                            # the seam
+        px(img, 0, i, (50, 54, 46), 0.5)
+        px(img, 15, i, (96, 100, 92), 0.4)
+    for x, y in ((2, 2), (13, 2), (2, 12), (13, 12)):
+        px(img, x, y, (150, 150, 140), 0.9)                          # a rivet
+        px(img, x + 1, y + 1, (30, 32, 28), 0.7)
+        for k in range(1, rng.randrange(3, 7)):
+            px(img, x, y + k, (122, 72, 40), 0.45 - k * 0.05)        # rust running down
+    T.blob(img, rng, (24, 24, 22), 2.5, 0.5, cx=rng.uniform(5, 10), cy=rng.uniform(6, 10))      # an oil smear
+    for _ in range(6):
+        x = rng.randrange(1, 15)
+        px(img, x, 14, (150, 140, 110), 0.45)                        # the foot, scuffed bare
+        px(img, x, 13, (140, 130, 100), 0.25)
+    T.speckle(img, rng, 10, (40, 44, 36), 0.4)
+    return img
+
+
+def service_lift_floor_tex(rng):
+    """F11, the service lift's floor: checker plate of the freight lift, the lozenges worn bright where crates are dragged, black grease and rust in the low parts."""
+    img = new((92, 96, 98))
+    noise(img, rng, 4)
+    for gy in range(0, 16, 4):
+        for gx in range(0, 16, 4):
+            ox = gx + (2 if (gy // 4) % 2 else 0)
+            diagonal = (gx // 4 + gy // 4) % 2 == 0
+            cells = [(ox, gy + 1), (ox + 1, gy + 2)] if diagonal else [(ox + 1, gy + 1), (ox, gy + 2)]
+            for i, (x, y) in enumerate(cells):
+                px(img, x, y, (156, 160, 162) if i == 0 else (58, 60, 62), 0.85)
+    T.blob(img, rng, (20, 20, 18), 4, 0.6)                           # grease
+    T.blob(img, rng, (110, 64, 34), 3, 0.4)                          # rust
+    T.speckle(img, rng, 10, (40, 40, 40), 0.5)
+    return img
+
+
+def service_lift_ceiling_tex(rng):
+    """F11, the service lift's ceiling: dull sheet steel with a stamped rib across it, welded seams, a brown stain round the lamp's fixing and a cobweb of rust at one corner."""
+    base = (96, 98, 94)
+    img = new(base)
+    for y in range(16):
+        for x in range(16):
+            px(img, x, y, _tone(base, rng.uniform(-4, 4)), 1.0)
+    for x in range(16):
+        px(img, x, 5, (130, 132, 126), 0.7)                          # the stamped rib
+        px(img, x, 6, (56, 58, 54), 0.7)
+        px(img, x, 10, (130, 132, 126), 0.7)
+        px(img, x, 11, (56, 58, 54), 0.7)
+    for i in range(16):
+        px(img, 0, i, (44, 46, 42), 0.7)
+        px(img, i, 0, (44, 46, 42), 0.7)
+    T.blob(img, rng, (92, 72, 44), 3, 0.5, cx=rng.uniform(6, 10), cy=rng.uniform(6, 10))
+    T.blob(img, rng, (110, 64, 34), 2, 0.5, cx=1, cy=1)
+    T.speckle(img, rng, 8, (50, 52, 48), 0.4)
+    return img
+
+
+def chase_floor_tex(rng):
+    """The chase corridor's floor: the same white, laid in slabs, a hairline joint along two edges so the player feels the speed of the floor."""
+    base = (238, 238, 236)
+    img = new(base)
+    noise(img, rng, 1)
+    for i in range(16):
+        px(img, i, 0, (206, 206, 204), 0.8)
+        px(img, 0, i, (210, 210, 208), 0.8)
+    for _ in range(2):
+        x, y = rng.randrange(2, 13), rng.randrange(2, 13)
+        px(img, x, y, (220, 220, 218), 0.5)
+    return img
+
+
+
 class Assets:
     """Everything one run writes, collected first so it can be checked and then written at once."""
 
@@ -3766,6 +4880,12 @@ def build():
     prop("office_book", "Office Book", {"c": "office_book_cover", "p": "office_book_pages"},
          [el((4, 0, 3), (12, 2.5, 13), "c", north=("p", pages_uv), south=("p", pages_uv), east=("p", pages_uv),
              west=("c", (0, 0, 3, 16)))])
+    # Chapter 2 Level 3's library book (LibraryBookBlock): a copy of the office book above, the same look (its own textures: the chapters share no files).
+    a.texture("library_book_cover", office_book_tex(r("library_book_cover"), "cover"), book_glow)
+    a.texture("library_book_pages", office_book_tex(r("library_book_pages"), "pages"), book_glow)
+    prop("library_book", "Library Book", {"c": "library_book_cover", "p": "library_book_pages"},
+         [el((4, 0, 3), (12, 2.5, 13), "c", north=("p", pages_uv), south=("p", pages_uv), east=("p", pages_uv),
+             west=("c", (0, 0, 3, 16)))])
     # A loose typed sheet on a desk (NotePaperBlock, Level 3's documents): the texture covers its top.
     a.texture("note_paper", note_paper_tex(r("note_paper")), T.PAPER)
     sheet_uv = (0, 0, 16, 16)
@@ -3842,6 +4962,18 @@ def build():
                 name = f"breaker_counter_{count}" if lit == "true" else "breaker_counter_blank"
                 variants[f"count={count},facing={facing},lit={lit}"] = {"model": f"{NS}:block/{name}", **({"y": y} if y else {})}
     a.block("breaker_counter", "Breaker Counter", {"variants": variants}, {"parent": f"{NS}:block/breaker_counter_blank"})
+    # Chapter 2 Level 2's service lift: the floor indicator on the cab's wall by the gate (the elevator plan, step E2), one label a state
+    # (chapter2.core.ElevatorFall.LABELS: keep in step), the glass's face the middle band of its 32 px texture.
+    LIFT_LABELS = ["", "B4", "B3", "B2", "B1", "B9", "B17", "B26", "B40", "B63", "--"]
+    variants = {}
+    for i, label in enumerate(LIFT_LABELS):
+        name = f"lift_indicator_{i}"
+        glow = T.PLASTIC.but(smoothness=0.7, relief=0.0, emission=GLOW["DIFFUSER_GLOW"]) if label else T.PLASTIC.but(smoothness=0.7, relief=0.0)
+        a.texture(name, lift_indicator_tex(r("lift_indicator"), label), glow, tiles=False)
+        a.models[name] = model({"f": name, "d": "rack_dark"}, [el((3, 4, 14), (13, 12, 16), "d", north=("f", (0, 1.6, 16, 14.4)))])
+        for facing, y in HORIZONTAL.items():
+            variants[f"facing={facing},shown={i}"] = {"model": f"{NS}:block/{name}", **({"y": y} if y else {})}
+    a.block("lift_indicator", "Lift Indicator", {"variants": variants}, {"parent": f"{NS}:block/lift_indicator_1"})
     # The safes in the Suites: the dial on a dark door; open, the door swung aside and paper inside.
     a.texture("safe_paper", plastic_tex(r("safe_paper"), (214, 204, 176)), T.PAPER, tiles=False)
     a.models["suite_safe_shut"] = model({"m": "rack_dark", "b": "lounge_brass"}, [
@@ -4203,6 +5335,8 @@ def build():
          whole(tripod(14) + [el((5, 18, 4), (11, 24, 14), "b"), el((6.5, 19.5, 0.5), (9.5, 22.5, 4), "d"),
                              el((7.5, 24, 3), (8.5, 30, 9), "b"), el((7.5, 24, 9), (8.5, 29, 14), "b"), el((11, 19, 8), (13, 21, 12), "d")]),
          ao=False)
+    # Chapter 2 Level 4's house (Phase 5): its shell, furniture and the things its traps use (tools/blocks/chapter2/house.py).
+    house.register(a, el, prop, whole, r, model, horizontal_blockstate, cube_all, T.Material, GLOW)
     a.texture("rowan_portrait", rowan_portrait_tex(r("rowan_portrait")), T.Material(0.35, relief=0.25), tiles=False)
     prop("rowan_portrait", "Portrait", {"p": "rowan_portrait", "w": "suite_bed_frame"},
          [el((-8, -4, 15.4), (24, 28, 16), "w", north=("p", (0, 0, 16, 16)))], ao=False)
@@ -4491,6 +5625,11 @@ def build():
     # a voice recorder with its red light blinking (animated), and racks of test tubes with a faint glow.
     a.animated["counter_screen"] = (counter_screen_frames(r("counter_screen")), 8)
     a.animated["recorder_top"] = (recorder_top_frames(r("recorder_top")), 20)
+    # Chapter 2 Level 3's CRT screen: a dark library-wood case, a thin glass with a cold static that never settles, two knobs.
+    a.animated["crt_glass"] = (crt_glass_frames(r("crt_glass")), 6)
+    prop("crt_screen", "CRT Screen", {"w": "library_wood", "s": "crt_glass", "k": "lab_black"},
+         [el((2, 0, 5), (14, 11, 15), "w"), el((3, 2, 4.5), (11, 9.5, 5), "s", north=("s", (0, 0, 16, 16))), el((11.6, 7, 4.2), (12.8, 8.2, 4.6), "k"),
+          el((11.6, 4, 4.2), (12.8, 5.2, 4.6), "k"), el((4, 3, 15), (12, 9, 16), "w"), el((3, 0, 6), (5, 0.8, 8), "k"), el((11, 0, 6), (13, 0.8, 8), "k")])
     a.texture("counter_yellow", plastic_tex(r("counter_yellow"), (206, 168, 40)), T.PLASTIC.but(smoothness=0.4))
     prop("radiation_counter", "Radiation Counter", {"k": "lab_black", "s": "counter_screen", "y": "counter_yellow", "m": "lab_steel"},
          [el((2, 0, 5), (14, 9, 11), "k", north=("k", (0, 0, 16, 16))), el((3, 3, 4.9), (13, 8, 5), "s", north=("s", (0, 0, 16, 8))),
@@ -4841,10 +5980,216 @@ def build():
             variants[f"facing={facing},pattern={pattern}"] = dict({"model": f"{NS}:block/rust_stain_{pattern}"}, **PLANE_ROTATION[facing])
     a.block("rust_stain", "Rust Stain", {"variants": variants},
             {"parent": "minecraft:item/generated", "textures": {"layer0": tex_ref("rust_stain_0")}})
+
+    # --- Archive props: Chapter 2 Level 3's offices (F2 placeholders): what stands on each desk to be picked up, one small model per object --------
+    archive_textures = {
+        "archive_paper": (plastic_tex(r("archive_paper"), (224, 218, 192), "fabric"), T.Material(0.2, porosity=0.6, relief=0.2)),
+        "archive_blue": (plastic_tex(r("archive_blue"), (58, 98, 168)), T.Material(0.3, relief=0.1)),
+        "archive_hat": (plastic_tex(r("archive_hat"), (240, 198, 40)), T.PLASTIC.but(smoothness=0.55)),
+        "archive_olive": (plastic_tex(r("archive_olive"), (92, 104, 68)), T.PLASTIC.but(smoothness=0.4)),
+        "archive_liquid": (plastic_tex(r("archive_liquid"), (78, 200, 118)), T.Material(0.8, relief=0.0)),
+        "archive_glass": (plastic_tex(r("archive_glass"), (178, 214, 226)), T.Material(0.8, relief=0.0)),
+        "archive_lens": (plastic_tex(r("archive_lens"), (255, 232, 140)), T.PLASTIC.but(smoothness=0.6, relief=0.0)),
+        "archive_tin": (plastic_tex(r("archive_tin"), (156, 162, 172)), T.STEEL.but(smoothness=0.6, metal=200, relief=0.1)),
+        "archive_label": (plastic_tex(r("archive_label"), (170, 52, 42)), T.PLASTIC.but(smoothness=0.3)),
+        "archive_wire": (plastic_tex(r("archive_wire"), (196, 198, 204)), T.STEEL.but(smoothness=0.7, metal=220, relief=0.0)),
+    }
+    for name, (img, material) in archive_textures.items():
+        a.texture(name, img, material)
+
+    def archive_model(obj, textures, els):
+        # The prop stands where its desk's middle slab would be: the model carries the slab (the desk stays whole) with the object on top of it.
+        for e in els:
+            e["from"][1] += 8
+            e["to"][1] += 8
+        m = model(textures, [element((0, 0, 0), (16, 8, 16), "d")] + els)
+        m["textures"]["d"] = f"{NS}:block/office_desk_edge"       # F10C: the desk top's own textures (the slab the prop replaces)
+        m["textures"]["dt"] = f"{NS}:block/office_desk_laminate"
+        m["textures"]["particle"] = f"{NS}:block/office_desk_edge"
+        m["elements"][0]["faces"]["up"]["texture"] = "#dt"
+        a.models[f"archive_prop_{obj}"] = m
+
+    archive_model("blueprint", {"p": "archive_paper", "b": "archive_blue"},
+                  [element((3, 0, 6), (13, 3, 10), "p"), element((2.6, 0, 5.6), (3, 3, 10.4), "b"), element((13, 0, 5.6), (13.4, 3, 10.4), "b"),
+                   element((7.5, 0, 5.8), (8.5, 3.2, 10.2), "b")])
+    archive_model("hard_hat", {"h": "archive_hat"},
+                  [element((3, 0, 3), (13, 1, 13), "h"), element((4, 1, 4), (12, 4, 12), "h"), element((5.5, 4, 5.5), (10.5, 5, 10.5), "h"),
+                   element((7.5, 5, 4.5), (8.5, 5.6, 11.5), "h")])
+    archive_model("flask", {"l": "archive_liquid", "g": "archive_glass"},
+                  [element((4.5, 0, 4.5), (11.5, 4, 11.5), "l"), element((6, 4, 6), (10, 5, 10), "g"), element((6.8, 5, 6.8), (9.2, 8, 9.2), "g"),
+                   element((6.2, 8, 6.2), (9.8, 9, 9.8), "g")])
+    archive_model("geiger", {"o": "archive_olive", "p": "archive_paper", "k": "lab_black", "t": "archive_tin"},
+                  [element((3, 0, 5), (13, 6, 11), "o"), element((4, 6, 6), (9, 6.2, 10), "p"), element((10, 6, 6.5), (12, 7.5, 8.5), "k"),
+                   element((10, 6, 9), (12, 7, 10), "k"), element((13, 1, 7), (15, 3, 9), "t")])
+    archive_model("guard_light", {"k": "lab_black", "t": "archive_tin", "l": "archive_lens", "r": "archive_label"},
+                  [element((3, 0, 6.5), (10, 3, 9.5), "k"), element((10, 0, 5.5), (12, 3.5, 10.5), "t"), element((12, 0.4, 6), (12.4, 3.1, 10), "l"),
+                   element((6, 3, 7.5), (7.5, 3.5, 8.5), "r")])
+    edges = []
+    lo, hi, w = 4.0, 11.3, 0.7
+    for y in (0.0, 7.3):
+        for z in (lo, hi):
+            edges.append(element((lo, y, z), (lo + 8, y + w, z + w), "w"))
+        for x in (lo, hi):
+            edges.append(element((x, y, lo), (x + w, y + w, lo + 8), "w"))
+    for x in (lo, hi):
+        for z in (lo, hi):
+            edges.append(element((x, 0, z), (x + w, 8, z + w), "w"))
+    archive_model("wire_cube", {"w": "archive_wire"}, edges)
+    archive_model("loot", {"t": "archive_tin", "l": "archive_label"},
+                  [element((5, 0, 5), (11, 5, 11), "t"), element((4.5, 5, 4.5), (11.5, 5.6, 11.5), "t"), element((4.9, 1.5, 4.9), (11.1, 3.5, 11.1), "l")])
+    a.block("archive_prop", "Archive Prop",
+            {"variants": {f"facing={facing},object={obj}": dict({"model": f"{NS}:block/archive_prop_{obj}"}, **({"y": y} if y else {}))
+                          for facing, y in HORIZONTAL.items() for obj in ARCHIVE_IDS}},
+            {"parent": f"{NS}:block/archive_prop_blueprint", "display": BLOCK_ITEM_DISPLAY_LIGHT})
+
+    # --- Chalk frames: the Pillars room's clue (F3 placeholders): a thin board against a pillar's side with the chalk drawing of the object it takes ---
+    for oid in ARCHIVE_IDS:
+        a.texture(f"chalk_{oid}", chalk_tex(r(f"chalk_{oid}"), oid), T.Material(0.1, porosity=0.8, relief=0.3))
+        m = model({"c": f"chalk_{oid}"}, [element((0, 0, 14), (16, 16, 16), "f", faces=["south", "east", "west", "up", "down"]),
+                                          element((0, 0, 14), (16, 16, 16), "c", faces=["north"])])
+        m["textures"]["f"] = "minecraft:block/dark_oak_planks"
+        m["textures"]["particle"] = "minecraft:block/dark_oak_planks"
+        a.models[f"chalk_frame_{oid}"] = m
+    a.block("chalk_frame", "Chalk Frame",
+            {"variants": {f"facing={facing},object={obj}": dict({"model": f"{NS}:block/chalk_frame_{obj}"}, **({"y": y} if y else {}))
+                          for facing, y in HORIZONTAL.items() for obj in ARCHIVE_IDS}},
+            {"parent": f"{NS}:block/chalk_frame_blueprint", "display": BLOCK_ITEM_DISPLAY_LIGHT})
+
+    # --- White void: the white area's block (Chapter 2 Level 3, F7.5): a full block of pure white, with no face shading and no ambient occlusion, so the
+    # whole room reads as one white (a vanilla white block is greyed by its faces' shading; the world's pack also re-skins the vanilla ones Level 1 uses).
+    a.texture("white_void", new((255, 255, 255)), T.PLASTIC.but(smoothness=0.0, relief=0.0, emission=GLOW["TUBE_GLOW"]), tiles=False)
+    void = element((0, 0, 0), (16, 16, 16), "v", faces=["down", "up", "north", "south", "west", "east"], shade=False)
+    for side, face in void["faces"].items():
+        face["cullface"] = side
+    a.models["white_void"] = model({"v": "white_void"}, [void], ao=False)
+    a.block("white_void", "White Void", {"variants": {"": {"model": f"{NS}:block/white_void"}}}, {"parent": f"{NS}:block/white_void"})
+
+    # --- Chapter 2 Level 3, F9: the lift's door leaf and cab lining, the white area's door leaf and the chase corridor's wall and floor --------------
+    a.texture("lift_door", lift_door_tex(r("lift_door")), T.STEEL.but(smoothness=0.35, metal=200, relief=0.3))
+    a.texture("lift_cab", lift_cab_tex(r("lift_cab")), T.STEEL.but(smoothness=0.3, metal=180, relief=0.3))
+    a.texture("white_door", white_door_tex(r("white_door")), T.PAINTED_METAL.but(smoothness=0.55, relief=0.25))
+    a.texture("chase_wall", chase_wall_tex(r("chase_wall")), T.PLASTIC.but(smoothness=0.0, relief=0.1, emission=GLOW["TUBE_GLOW"]))
+    a.texture("chase_floor", chase_floor_tex(r("chase_floor")), T.PLASTIC.but(smoothness=0.0, relief=0.1, emission=GLOW["TUBE_GLOW"]))
+    for bid, label in (("lift_door", "Lift Door"), ("lift_cab", "Lift Cab Lining"), ("white_door", "White Door"), ("chase_wall", "Chase Wall"), ("chase_floor", "Chase Floor")):
+        a.models[bid] = cube_all(bid)
+        a.block(bid, label, {"variants": {"": {"model": f"{NS}:block/{bid}"}}}, {"parent": f"{NS}:block/{bid}"})
+
+    # --- Chapter 2 Level 3, F10A: the offices' shell (floor, dado, chair rail, wallpaper, ceiling), neglected 1970s office; `wood` style of layout.json ----------
+    office = (("office_parquet", "Office Parquet", office_parquet_tex(r("office_parquet"), False), T.Material(0.35, porosity=0.4, relief=0.5)),
+              ("office_parquet_worn", "Worn Office Parquet", office_parquet_tex(r("office_parquet_worn"), True), T.Material(0.25, porosity=0.5, relief=0.5)),
+              ("office_panel", "Office Panelling", office_panel_tex(r("office_panel")), T.Material(0.35, porosity=0.3, relief=0.6)),
+              ("office_trim", "Office Chair Rail", office_trim_tex(r("office_trim")), T.Material(0.35, porosity=0.3, relief=0.6)),
+              ("office_wallpaper", "Office Wallpaper", office_wallpaper_tex(r("office_wallpaper"), False), T.PAPER),
+              ("office_wallpaper_stained", "Stained Office Wallpaper", office_wallpaper_tex(r("office_wallpaper_stained"), True), T.PAPER),
+              ("office_ceiling", "Office Ceiling Tile", office_ceiling_tex(r("office_ceiling")), T.Material(0.08, porosity=0.8, relief=0.6)))
+    for bid, label, image, material in office:
+        a.texture(bid, image, material)
+        a.models[bid] = cube_all(bid)
+        a.block(bid, label, {"variants": {"": {"model": f"{NS}:block/{bid}"}}}, {"parent": f"{NS}:block/{bid}"})
+
+    # --- Chapter 2 Level 3, F10B: the theatre's own blocks, the maze's archive shell (`archive` style of layout.json) and the archive boxes of its hiding places -------------
+    wood_m = T.Material(0.3, porosity=0.4, relief=0.5)
+    cloth_m = T.Material(0.05, porosity=0.9, relief=0.7)
+    steel_m = T.Material(0.45, porosity=0.2, relief=0.4)
+    f10b = (("theater_stage", "Theatre Stage", theater_stage_tex(r("theater_stage")), wood_m),
+            ("theater_carpet", "Theatre Carpet", theater_carpet_tex(r("theater_carpet")), cloth_m),
+            ("theater_curtain", "Theatre Curtain", theater_curtain_tex(r("theater_curtain")), cloth_m),
+            ("theater_screen", "Projection Screen", theater_screen_tex(r("theater_screen")), T.PAPER),
+            ("theater_booth", "Projection Booth Wood", theater_booth_tex(r("theater_booth")), wood_m),
+            ("archive_linoleum", "Archive Linoleum", archive_linoleum_tex(r("archive_linoleum"), False), T.Material(0.45, porosity=0.2, relief=0.3)),
+            ("archive_linoleum_worn", "Worn Archive Linoleum", archive_linoleum_tex(r("archive_linoleum_worn"), True), T.Material(0.3, porosity=0.3, relief=0.3)),
+            ("archive_cabinet", "Archive Filing Cabinet", archive_cabinet_tex(r("archive_cabinet"), False), steel_m),
+            ("archive_cabinet_scuffed", "Scuffed Archive Filing Cabinet", archive_cabinet_tex(r("archive_cabinet_scuffed"), True), steel_m),
+            ("archive_trim", "Archive Cabinet Top", archive_trim_tex(r("archive_trim")), steel_m),
+            ("archive_shelf", "Archive Shelving", archive_shelf_tex(r("archive_shelf"), False), T.PAPER),
+            ("archive_shelf_boxes", "Archive Box Shelving", archive_shelf_tex(r("archive_shelf_boxes"), True), T.PAPER),
+            ("archive_ceiling", "Archive Ceiling Tile", archive_ceiling_tex(r("archive_ceiling")), T.Material(0.08, porosity=0.8, relief=0.6)),
+            ("archive_boxes", "Archive Boxes", archive_boxes_tex(r("archive_boxes")), T.PAPER))
+    for bid, label, image, material in f10b:
+        a.texture(bid, image, material)
+        a.models[bid] = cube_all(bid)
+        a.block(bid, label, {"variants": {"": {"model": f"{NS}:block/{bid}"}}}, {"parent": f"{NS}:block/{bid}"})
+    # The theatre's seats are stairs (as the vanilla ones they replace: a seat and a back to step up by), the velvet on every face.
+    a.texture("theater_seat", theater_seat_tex(r("theater_seat")), cloth_m)
+    seat_tx = {k: f"{NS}:block/theater_seat" for k in ("bottom", "top", "side")}
+    for suffix, parent in (("", "stairs"), ("_inner", "inner_stairs"), ("_outer", "outer_stairs")):
+        a.models[f"theater_seat{suffix}"] = {"parent": f"minecraft:block/{parent}", "textures": seat_tx}
+    bottom = {"east": 0, "south": 90, "west": 180, "north": 270}
+    left = {"east": 270, "south": 0, "west": 90, "north": 180}
+    top_right = {"east": 90, "south": 180, "west": 270, "north": 0}
+    top_left = {"east": 0, "south": 90, "west": 180, "north": 270}
+    seats = {}
+    for facing in bottom:
+        for half, rotations in (("bottom", {"straight": bottom, "outer_right": bottom, "outer_left": left, "inner_right": bottom, "inner_left": left}),
+                                ("top", {"straight": bottom, "outer_right": top_right, "outer_left": top_left, "inner_right": top_right, "inner_left": top_left})):
+            for shape, rot in rotations.items():
+                kind = "" if shape == "straight" else "_inner" if shape.startswith("inner") else "_outer"
+                v = {"model": f"{NS}:block/theater_seat{kind}", "uvlock": True}
+                if half == "top":
+                    v["x"] = 180
+                if rot[facing]:
+                    v["y"] = rot[facing]
+                seats[f"facing={facing},half={half},shape={shape}"] = v
+    a.block("theater_seat", "Theatre Seat", {"variants": seats}, {"parent": f"{NS}:block/theater_seat"})
+
+    # --- Chapter 2 Level 3, F10C: the offices' furniture (bookcase, desk and its top), the ceiling pipes and the Big Door's leaves and frame ----------------------------------
+    for bid, label, image, material in (("office_shelf", "Office Bookcase", office_shelf_tex(r("office_shelf")), T.PAPER),
+                                        ("office_desk_wood", "Office Desk Wood", office_desk_tex(r("office_desk_wood")), wood_m),
+                                        ("big_door_leaf", "Big Door Leaf", big_door_leaf_tex(r("big_door_leaf")), wood_m),
+                                        ("big_door_frame", "Big Door Frame", big_door_frame_tex(r("big_door_frame")), T.STEEL.but(smoothness=0.5, metal=200, relief=0.3))):
+        a.texture(bid, image, material)
+        a.models[bid] = cube_all(bid)
+        a.block(bid, label, {"variants": {"": {"model": f"{NS}:block/{bid}"}}}, {"parent": f"{NS}:block/{bid}"})
+    a.texture("office_desk_edge", office_desk_edge_tex(r("office_desk_edge")), wood_m)
+    a.texture("office_desk_laminate", office_desk_laminate_tex(r("office_desk_laminate")), T.Material(0.35, porosity=0.3, relief=0.3))
+    a.texture("ceiling_pipe", ceiling_pipe_tex(r("ceiling_pipe")), T.Material(0.5, metal=160, relief=0.4))
+    # Two slabs of the mod's own (SlabBlock), drawn from vanilla's parents: the desk's top (laminate on top, wood round it) and the ceiling pipe.
+    for slab, label, tx in (("office_desk_top", "Office Desk Top", {"bottom": "office_desk_edge", "top": "office_desk_laminate", "side": "office_desk_edge"}),
+                            ("ceiling_pipe", "Ceiling Pipe", {"bottom": "ceiling_pipe", "top": "ceiling_pipe", "side": "ceiling_pipe"})):
+        tx_ns = {k: f"{NS}:block/{v}" for k, v in tx.items()}
+        a.models[slab] = {"parent": "minecraft:block/slab", "textures": tx_ns}
+        a.models[f"{slab}_top"] = {"parent": "minecraft:block/slab_top", "textures": tx_ns}
+        a.models[f"{slab}_double"] = {"parent": "minecraft:block/cube_bottom_top", "textures": tx_ns}
+        a.block(slab, label, {"variants": {"type=bottom": {"model": f"{NS}:block/{slab}"}, "type=top": {"model": f"{NS}:block/{slab}_top"},
+                                          "type=double": {"model": f"{NS}:block/{slab}_double"}}},
+                {"parent": f"{NS}:block/{slab}"})
+
+    # --- Phase 11: Level 2's service lift (its own shell; the doors and fittings are Chapter 1's elevator blocks) -------------------------------------------------------------
+    for bid, label, image, material in (("service_lift_wall", "Service Lift Wall", service_lift_wall_tex(r("service_lift_wall")), steel_m),
+                                        ("service_lift_floor", "Service Lift Floor", service_lift_floor_tex(r("service_lift_floor")), T.STEEL.but(smoothness=0.4, metal=255, relief=0.9)),
+                                        ("service_lift_ceiling", "Service Lift Ceiling", service_lift_ceiling_tex(r("service_lift_ceiling")), steel_m)):
+        a.texture(bid, image, material)
+        a.models[bid] = cube_all(bid)
+        a.block(bid, label, {"variants": {"": {"model": f"{NS}:block/{bid}"}}}, {"parent": f"{NS}:block/{bid}"})
+
+    # --- Chapter 2 Level 4, F1 step 2: the loading dock, its containers and the 1997 offices (`dock` and `office` styles of tools/map/chapter2/ch2l4/layout.json) ---------------
+    concrete_m = T.Material(0.2, porosity=0.6, relief=0.5)
+    sheet_m = T.STEEL.but(smoothness=0.35, metal=200, relief=0.5)
+    carpet_m = T.Material(0.05, porosity=0.9, relief=0.7)
+    l4 = (("dock_floor", "Dock Floor", dock_floor_tex(r("dock_floor"), False), concrete_m),
+          ("dock_floor_line", "Dock Floor with Safety Line", dock_floor_tex(r("dock_floor_line"), True), concrete_m),
+          ("dock_wall", "Dock Wall", dock_wall_tex(r("dock_wall")), concrete_m),
+          ("dock_wall_upper", "Dock Cladding", dock_wall_upper_tex(r("dock_wall_upper")), sheet_m),
+          ("dock_ceiling", "Dock Ceiling Deck", dock_ceiling_tex(r("dock_ceiling")), sheet_m),
+          ("container_red", "Red Container", container_tex(r("container_red"), (148, 52, 44), False), sheet_m),
+          ("container_blue", "Blue Container", container_tex(r("container_blue"), (50, 84, 134), False), sheet_m),
+          ("container_green", "Green Container", container_tex(r("container_green"), (58, 108, 70), False), sheet_m),
+          ("container_rust", "Rusted Container", container_tex(r("container_rust"), (128, 84, 56), True), sheet_m),
+          ("container_yellow", "Yellow Container", container_tex(r("container_yellow"), (200, 164, 40), False), sheet_m),
+          ("dock_shelf", "Warehouse Racking", dock_shelf_tex(r("dock_shelf")), sheet_m),
+          ("office97_carpet", "Office Carpet Tile", office97_carpet_tex(r("office97_carpet")), carpet_m),
+          ("office97_wall", "Office Wall", office97_wall_tex(r("office97_wall")), T.PAPER),
+          ("office97_trim", "Office Wainscot", office97_trim_tex(r("office97_trim")), T.PLASTIC.but(smoothness=0.3, relief=0.3)),
+          ("office97_ceiling", "Office Ceiling Tile", office97_ceiling_tex(r("office97_ceiling")), T.Material(0.08, porosity=0.8, relief=0.6)))
+    for bid, label, image, material in l4:
+        a.texture(bid, image, material)
+        a.models[bid] = cube_all(bid)
+        a.block(bid, label, {"variants": {"": {"model": f"{NS}:block/{bid}"}}}, {"parent": f"{NS}:block/{bid}"})
     return a
 
 
 # =====================================================================================
+
 
 def block_part(block_id):
     """The lang part of the chapter that registers [block_id]: common for ModBlocks.kt, chapter1 for Ch1Blocks.kt, chapter2 for Ch2Blocks.kt."""
@@ -4921,6 +6266,9 @@ def main():
                           ("reel_87", reel_tex), ("reel_94", reel_tex), ("reel_102", reel_tex), ("reel_120", reel_tex),
                           ("dart", dart_tex), ("master_card", master_card_tex), ("master_key", master_key_tex),
                           ("wrench", wrench_tex), ("detector", detector_tex), ("broom", broom_tex), ("lab_badge_copy", lab_badge_copy_tex), ("overtime_pass", overtime_pass_tex), ("pipe_piece", pipe_piece_tex),
+                          ("archive_blueprint", archive_blueprint_tex), ("archive_hard_hat", archive_hard_hat_tex), ("archive_flask", archive_flask_tex),
+                          ("archive_geiger", archive_geiger_tex), ("archive_guard_light", archive_guard_light_tex),
+                          ("archive_wire_cube", archive_wire_cube_tex), ("archive_loot", archive_loot_tex),
                           *((f"factory_reagent_{c}", lambda g, c=c: factory_reagent_tex(g, c)) for c in FACTORY_REAGENTS),
                           *((f"fuse_{amps}a", lambda g, i=i: fuse_item_tex(g, i)) for i, amps in enumerate(FUSE_AMPS)),
                           *((f"reagent_{i + 1}", lambda g, i=i: reagent_item_tex(g, i)) for i in range(4)),
@@ -4931,6 +6279,10 @@ def main():
         write_json(ASSETS / "models" / "item" / f"{item}.json",
                    {"parent": "minecraft:item/handheld" if item in ("wrench", "broom") else "minecraft:item/generated",
                     "textures": {"layer0": f"{NS}:item/{item}"}})
+
+    # Chapter 2 Level 4's weapons against the director: they reuse the pipe's picture and the wall extinguisher's model.
+    write_json(ASSETS / "models" / "item" / "director_pipe.json", {"parent": "minecraft:item/handheld", "textures": {"layer0": f"{NS}:item/pipe_piece"}})
+    write_json(ASSETS / "models" / "item" / "hand_extinguisher.json", {"parent": f"{NS}:block/fire_extinguisher"})
 
     entity_dir = ASSETS / "textures" / "entity"
     entity_dir.mkdir(parents=True, exist_ok=True)

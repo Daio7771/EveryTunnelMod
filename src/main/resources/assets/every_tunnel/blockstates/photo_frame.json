@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "every_tunnel:block/photo_frame"
+    },
+    "facing=east": {
+      "model": "every_tunnel:block/photo_frame",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "every_tunnel:block/photo_frame",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "every_tunnel:block/photo_frame",
+      "y": 270
+    }
+  }
+}

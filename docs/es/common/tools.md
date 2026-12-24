@@ -21,10 +21,14 @@ Las vistas previas y la salida temporal van en `output/` u `out/` dentro de la c
   o más nueva, para MP3). En Arch: `sudo pacman -S python-numpy python-scipy libsndfile`.
   Se usa el paquete `soundfile` si está instalado; si no, se llama a libsndfile
   directamente.
-- **La música muestreada** (`music.menu.chapter_2`, `music.credits.chapter_2`) necesita además el programa **FluidSynth**
-  (`sudo pacman -S fluidsynth`; en Windows, el zip de sus releases de GitHub, con su `bin` en el PATH) y sus muestras: ejecuta una vez
-  `python3 -I tools/sounds/common/soundfonts/fetch.py` (1,5 GB de descarga y unos 1,2 GB de SoundFonts hechos con ella, CC0, no están en git). Sin ellos,
+- **La música muestreada** (`music.menu.chapter_2`) necesita además el programa **FluidSynth**
+  (`sudo pacman -S fluidsynth`) y sus muestras: ejecuta una vez
+  `python3 -I tools/sounds/common/soundfonts/fetch.py` (unos 80 MB, CC0, no están en git). Sin ellos,
   `export.py` se detiene con un mensaje que lo dice.
+- **Los periódicos del final** (`tools/gui/chapter2/news_art.py`) necesitan además **numpy**, **scipy** y **numba** (`pip install numba`).
+  Tardan cerca de un minuto; `--draft` es una vista más rápida.
+- **Los créditos del final** (`tools/gui/chapter2/credits_art.py`) traza los dibujos de tiza a partir de escenas de bloques con los modelos y skins del mod: sus trazos (`credits/ch2.json`) y sus imágenes de color (`textures/gui/ch2_credits/`).
+- **La emisión del final** (`tools/gui/chapter2/origins_art.py <carpeta>`) recibe la carpeta con las capas del póster, que no está en el repositorio.
 - **El logo** solo necesita Pillow y numpy: dibuja él mismo sus letras de tiza, sin fuente. Los
   PNG están en git.
 
@@ -37,12 +41,14 @@ git).
 | `tools/map/common/map_generator.py` | Datapacks de los niveles, resource pack del mundo, lo instala en `run/saves/noname_complex`; la escena del menú en el mod | el mapa o la escena del menú |
 | `tools/map/chapter2/ch2l1/generate.py` | El mapa del Nivel 1 del Chapter 2 a partir del dibujo del autor: `map.json` (el plan que construye el mod) y `anchors.json` (se instalan con `--install` en `data/every_tunnel/ch2/l1/`) y un dibujo desde arriba | la distribución, puertas, lámparas o lugares con nombre del nivel; véase [Chapter 2, Nivel 1](../chapter2/level-1.md#el-mapa) |
 | `tools/map/chapter2/ch2l2/generate.py` | El mapa del Nivel 2 del Chapter 2 a partir de `tools/map/chapter2/ch2l2/layout.json` (espacios, aberturas, elementos, anclas, las etapas de la inundación, todo datos): lo comprueba (el recorrido andado, sin atajos, ningún sitio donde quedarse atrapado, la longitud de la sala de bombas, el agua contenida) y luego escribe `map.json`, `anchors.json` y `flood.json` (se instalan con `--install` en `data/every_tunnel/ch2/l2/`) y dibujos desde arriba, por altura y por estado del agua | cualquier cosa del mapa del nivel: editar `layout.json` y volver a ejecutarlo; véase [Chapter 2, Nivel 2](../chapter2/level-2.md#el-mapa) |
+| `tools/map/chapter2/ch2l3/generate.py` | El mapa del Nivel 3 del Chapter 2 a partir de `tools/map/chapter2/ch2l3/layout.json` (F1: la geometría de El Archivo: recepción, despachos, Teatro, sala de los Pilares, Puerta Grande, un laberinto generado con semilla fija, ventilación y la zona blanca aparte: la Sala blanca, los siete garajes del Chapter 1 que `garages.py` construye con el generador de ese nivel, en zig-zag como el del Nivel 1 (cada nave va al revés que la anterior, unidas por un pasillo en extremos alternos) (limpios, y deformados desde el primer pasillo: las luces parpadean por `level.json`, estanterías sueltas desde el tercero, dianas desde el cuarto), y la sala final; los garajes 5, 6 y 7 reciben las anclas de F7.5c/F7.5d (la salida de los cazadores, el sitio del científico, la celda de la Guardia) y el 7 una ventana de cristal de 3x2 a una celda iluminada aparte; el último pasillo (`zone_chase`) recibe de `decor.py` los obstáculos de la persecución (estanterías y cajas caídas de un bloque que hay que saltar, con las anclas `chase_jump_<n>` para el aviso de salto de F8b, y pilas de dos de alto que hay que sortear); `decor.py` la amuebla, `maze.py` hace el laberinto): lo comprueba (cada ancla de pie, dentro de su zona y alcanzable andando desde el despertar, las salas blancas separadas del mapa principal, el camino del laberinto; sin solapar los demás niveles del capítulo) y escribe `map.json`, `anchors.json` y `level_preview.png` (el mapa desde arriba; los dos primeros se instalan con `--install` en `data/every_tunnel/ch2/l3/`) | cualquier cosa del mapa del nivel: editar `layout.json` y volver a ejecutarlo |
 | `tools/blocks/common/generate.py` | Modelos de bloque y objeto, blockstates, texturas + mapas LabPBR, nombres, loot tables | un bloque del mod |
 | `tools/blocks/chapter1/briefing.py` | La pizarra de seguridad del nivel 5 (la llama `generate.py`, que la corta en las texturas de los bloques): el corcho con dibujos a lápiz renderizados desde los modelos de las entidades y las fichas mecanografiadas, la placa SAFETY BRIEFING; sola, una vista previa | la pizarra |
 | `tools/film/chapter1/film.py` | La película del Cinema: una grabación convertida en fotogramas de cine viejo | la película |
 | `tools/film/chapter1/eye.py` | `film_eye/` | lo que muestra el Cinema durante el apagón: un ojo e INTRUDER DETECTED |
-| `tools/entity/chapter2/observant_guard.py` | Observant Guard del Capítulo 2 Nivel 2: instala el modelo del usuario desde `tools/entity/chapter2/source/observant_guard/` (geo, textura y máscara de brillo, idle, walk y attack; la fuente, se edita en Blockbench) y escribe sus demás animaciones (chase, stunned, death, punch, point, chest) y una vista previa de las poses (sin huevo); comprueba que los puños nunca se acercan a menos de dos unidades en el golpe de pecho. GeckoLib gira un hueso sobre z al revés que una rotación normal del modelo de Blockbench (espeja x al hornearlo): la vista previa sigue a GeckoLib, así que en el brazo "izquierdo" (en +x) una z negativa lo abre hacia fuera | el Observant Guard |
+| `tools/entity/chapter2/observant_guard.py` | Observant Guard del Capítulo 2 Nivel 2: instala el modelo del usuario desde `tools/entity/chapter2/source/observant_guard/` (geo, textura y máscara de brillo, idle, walk y attack; la fuente, se edita en Blockbench) y escribe sus demás animaciones (chase, stunned, death, punch, point, chest, y `still`, una pose fija del primer fotograma del idle para el figurante de la ventana del Nivel 3) y una vista previa de las poses (sin huevo); comprueba que los puños nunca se acercan a menos de dos unidades en el golpe de pecho. GeckoLib gira un hueso sobre z al revés que una rotación normal del modelo de Blockbench (espeja x al hornearlo): la vista previa sigue a GeckoLib, así que en el brazo "izquierdo" (en +x) una z negativa lo abre hacia fuera | el Observant Guard |
 | `tools/entity/chapter2/vibration_creature.py` | Criatura de vibraciones del Capítulo 2 Nivel 2: instala el modelo Stone Maw del usuario desde `tools/entity/chapter2/source/stone_maw/` (geo, textura, idle y walk; la fuente, se edita en Blockbench) y escribe sus demás animaciones (orient, stalk, charge, strike, recover, listen) y una vista previa de las poses (sin huevo) | la criatura de vibraciones |
+| `tools/entity/common/pose.py` | (un módulo) Dónde están las esquinas de un modelo GeckoLib en cada momento de una animación: mantiene la animación sobre el suelo y mide el sitio que ocupa | los generadores del director del muelle y de Pale Man 14 |
 | `tools/entity/common/pale_man.py` | Geometría, animaciones, textura y máscara de brillo del Pale man, modelo del huevo | el Pale man |
 | `tools/entity/common/observer.py` | Geometría, animaciones y textura del Observer, modelo del huevo | el Observer |
 | `tools/entity/common/hunter.py` | Geometría, animaciones, textura y máscara de brillo de los ojos de los Hunters | los Hunters del nivel 5 |
@@ -70,6 +76,7 @@ git).
 | `tools/sounds/common/generate.py` | WAV de prueba y una página para escucharlos (`tools/sounds/common/out/index.html`) | un sonido, para oírlo |
 | `tools/sounds/common/export.py` | Los `.ogg` y `sounds.json` en el mod | un sonido, para meterlo en el juego |
 | `tools/sounds/chapter2/prologue_voices.py` | Las cuatro líneas del científico como Ogg en `tools/sounds/voice/` (de los MP3 del usuario, una sola ganancia para el grupo; la tercera cortada tras su última palabra, desde "WHAT'S HAPPENING" y toda la cuarta en tres capas: original, grave y aguda; los fragmentos situados por el ajuste de las pausas a la puntuación y los de la primera línea a mano, a partir de una medición de sus siete tramos de voz), `cutscene/prologue.json` y el texto de los fragmentos en `en_us.json` (el español, a mano) | su voz o sus palabras; véase [Sistema de cinemáticas](cinematic-system.md) |
+| `tools/sounds/chapter2/past_voices.py` | Las cuatro líneas nuevas del científico del Pasado (`past_01..04`, voz "Past Lab" de ElevenLabs, de los MP3 del usuario, una sola ganancia para el grupo) como Ogg en `tools/sounds/chapter2/voice/`, `cutscene/past.json` (reutiliza el alineado de cues del prólogo) y el texto de los cues en `en_us.json` (el español es a mano) | su voz o sus palabras; ver `docs/temporal/ch2_l3_f12_voice_script.md` |
 | `tools/sounds/common/voices.py` | `cutscene/director.json` y los subtítulos del director en `en_us.json`, a partir de sus archivos de voz (`tools/sounds/voice/`) | una de sus voces o sus palabras; véase [Sistema de cinemáticas](cinematic-system.md) |
 | `tools/sounds/chapter2/ch2_l1_voices.py` | Las 32 líneas de voz del Nivel 1 del Chapter 2 como Ogg en `tools/sounds/chapter2/voice/ch2l1/` (de los MP3 del usuario en `~/Documents/Union` y `~/Documents/Rowan`, una ganancia para cada uno de los dos grupos; los seis `rowan_loyal_*` pasan por un filtro de megafonía, `pa_filter`), y `cutscene/ch2_l1_voices.json` (clave del texto, hablante, duración, fragmentos como rangos de frases del texto del autor, que lee de `en_us.json`) | una voz o las palabras de una línea; véase [Chapter 2, Nivel 1](../chapter2/level-1.md) |
 
@@ -222,16 +229,13 @@ dsp.py: utilidades DSP · audio_io.py: leer/escribir audio
   que se va en la parte central, en un disco gastado), con las notas escritas en código, llamado desde `catalog.py`. Toma
   prestadas las funciones de `menu_piano.py` y añade el acabado de grabación antigua (wow y
   flutter, límite de banda, siseo, crujido).
-- `credits_theme_ch2.py`: el tema de los créditos finales del Chapter 2, para orquesta ([Audio](audio.md#los-créditos-finales-del-chapter-2)): las
-  notas en una pequeña notación de texto, los acordes repartidos por código, el escenario, la sala y la mezcla. Se renderiza en unos 20 s.
 - `sampler.py`: toca una partitura con muestras CC0. Un `Part` es un instrumento de un SoundFont
   tocado por FluidSynth (sus notas, controladores y pitch bends en segundos; `render()` escribe
   un MIDI de un tick por milisegundo y ejecuta `fluidsynth` en seco, sin su reverb ni chorus).
   Un `SamplePlayer` hace lo mismo con una carpeta de grabaciones WAV sin SoundFont (el violín
   solo). Ambos devuelven audio estéreo para que la pieza lo mezcle.
 - `soundfonts/`: `fetch.py` descarga los instrumentos CC0 con su SHA-256 (el SoundFont
-  Old Piano FB de FreePats, los WAV del violín solo de VSCO 2 CE, en `solo_violin.sha256`, y su orquesta, en `vsco_orchestra.sha256`); `sfz2sf2.py`
-  convierte los mapas SFZ de la orquesta en SoundFonts, afinados e igualados; `SOURCES.md` los
+  Old Piano FB de FreePats y los WAV del violín solo de VSCO 2 CE, en `solo_violin.sha256`); `SOURCES.md` los
   lista. Los `.sf2`, `solo_violin/` y `files/` están fuera de git.
 - `dsp.py`: 44,1 kHz, ruido con semilla (con `peaks` resonantes si se quiere), envolventes,
   filtros, `struck()` (modos que suenan desde el reposo, movidos por un impulso de fuerza cuya
@@ -242,7 +246,7 @@ dsp.py: utilidades DSP · audio_io.py: leer/escribir audio
   remuestreo, mono, fundidos, normalización.
 - `export.py`: el codificador Ogg pone un número de stream aleatorio en cada archivo, así
   que `export_manifest.json` guarda un hash del audio de cada archivo y los que no cambian
-  no se reescriben. Los diffs de git quedan limpios. Con ids de sonidos como argumentos exporta solo esos.
+  no se reescriben. Los diffs de git quedan limpios.
 
 Licencias: en `cc0/` solo van grabaciones CC0 (con su fuente en `cc0/SOURCES.md`). Lo que
 necesite crédito va en `licensed/`, con su crédito en `CREDITS.md`.

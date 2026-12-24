@@ -2,15 +2,14 @@
 Exports the sounds into the mod.
 
 Usage (from the repository root):
-    python3 tools/sounds/common/export.py                          # everything
-    python3 tools/sounds/common/export.py music.credits.chapter_2  # only these generated sounds (exact ids), the rest untouched
+    python3 tools/sounds/common/export.py
 
 Writes Ogg Vorbis files to src/main/resources/assets/every_tunnel/sounds/ (same folder
 layout as the sound ids: item.flashlight.on -> item/flashlight/on_1.ogg) and the
 sounds.json that declares every sound event and its variations. Sources:
 - every generated sound in catalog.SOUNDS (exactly what generate.py renders)
 - every recording cut in cc0_cuts.CUTS (CC0, and the credited ones in licensed/)
-- the director's voice lines in voice/ (voices.py), the scientist's (prologue_voices.py) Chapter 2 Level 1's (ch2_l1_voices.py) and Level 2's reunion (ch2_l2_voices.py), as they are
+- the director's voice lines in voice/ (voices.py), the scientist's (prologue_voices.py, and past_voices.py in the Past) Chapter 2 Level 1's (ch2_l1_voices.py) and Level 2's reunion (ch2_l2_voices.py), as they are
 
 The Ogg encoder stamps each file with a random stream number, so re-encoding unchanged
 audio would still change the files. export_manifest.json keeps a hash of each file's
@@ -33,6 +32,8 @@ import audio_io  # noqa: E402
 import cc0_cuts  # noqa: E402
 import ch2_l1_voices  # noqa: E402
 import ch2_l2_voices  # noqa: E402
+import ch2_l4_voices  # noqa: E402
+import past_voices  # noqa: E402
 import prologue_voices  # noqa: E402
 import voices  # noqa: E402
 from catalog import SOUNDS  # noqa: E402
@@ -55,10 +56,10 @@ def audio_hash(x):
     return hashlib.sha256(np.round(x * 32767).astype(np.int16).tobytes() + str(QUALITY).encode()).hexdigest()[:16]
 
 
-def main(only=()):
-    unknown = set(only) - {sound.id for sound in SOUNDS}
-    if unknown:
-        sys.exit(f"not a generated sound: {', '.join(sorted(unknown))}")
+def main():
+    # `--only PREFIX`: renders just the catalog's sounds and voice lines whose id starts with it and merges them into what is already exported, for a machine
+    # without the soundfonts that other sounds need. Nothing else is rewritten or removed.
+    only = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else None
     manifest = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {}
     new_manifest = {}
     events = {}
@@ -90,17 +91,41 @@ def main(only=()):
         events.setdefault(sound_id, {"sounds": []})["sounds"].append(entry)
 
     for sound in SOUNDS:
-        if only and sound.id not in only:
+        if only is not None and not sound.id.startswith(only):
             continue
         for v in range(sound.variants):
             x, _ = render_variant(sound, v)
             export(sound.id, file_name(sound.id, v)[:-len(".wav")], x, sound.stream, sound.game_volume, sound.attenuation)
 
-    if only:
-        declared = json.loads((ASSETS / "sounds.json").read_text(encoding="utf-8"))
-        (ASSETS / "sounds.json").write_text(json.dumps(dict(sorted({**declared, **events}.items())), indent=2) + "\n", encoding="utf-8")
+    def voice_lines():
+        """(sound id, path under sounds/, samples, attenuation) of every recorded and AI voice line."""
+        for sound_id, relative, x in voices.sounds():
+            yield sound_id, relative, x, None
+        for sound_id, relative, x in prologue_voices.sounds():
+            yield sound_id, relative, x, None
+        for sound_id, relative, x in past_voices.sounds():
+            yield sound_id, relative, x, None
+        for sound_id, relative, x in ch2_l1_voices.sounds():
+            # Rowan's announcements come out of a ceiling speaker and are heard all through its zone (platform.Ch2L1SpeakerHooks).
+            yield sound_id, relative, x, 48 if "rowan_loyal_" in sound_id else None
+        for sound_id, relative, x in ch2_l2_voices.sounds():
+            yield sound_id, relative, x, 24
+        for sound_id, relative, x in ch2_l4_voices.sounds():
+            # The call on the manager's cassette is heard near the recorder; the director's lines, across the dock.
+            yield sound_id, relative, x, 16 if sound_id.endswith(".call") else 32
+
+    def export_voices():
+        for sound_id, relative, x, attenuation in voice_lines():
+            if only is None or sound_id.startswith(only):
+                export(sound_id, relative, x, stream=False, attenuation=attenuation)
+
+    if only is not None:
+        export_voices()
+        merged = json.loads((ASSETS / "sounds.json").read_text())
+        merged.update(events)
+        (ASSETS / "sounds.json").write_text(json.dumps(dict(sorted(merged.items())), indent=2) + "\n", encoding="utf-8")
         MANIFEST.write_text(json.dumps(dict(sorted({**manifest, **new_manifest}.items())), indent=2) + "\n", encoding="utf-8")
-        print(f"{', '.join(events)}: {written} written, {skipped} unchanged")
+        print(f"{len(events)} sound events, {len(new_manifest)} files ({written} written, {skipped} unchanged)")
         return
 
     cut_titles = {}
@@ -118,15 +143,7 @@ def main(only=()):
         cut_titles[cut.id] = {"use": cut.use, "source": cut.source, "channels": cut.channels, "files": files}
     (OUT / "cuts" / "titles.json").write_text(json.dumps(cut_titles, indent=2), encoding="utf-8")
 
-    for sound_id, relative, x in voices.sounds():
-        export(sound_id, relative, x, stream=False)
-    for sound_id, relative, x in prologue_voices.sounds():
-        export(sound_id, relative, x, stream=False)
-    for sound_id, relative, x in ch2_l1_voices.sounds():
-        # Rowan's announcements come out of a ceiling speaker and are heard all through its zone (platform.Ch2L1SpeakerHooks).
-        export(sound_id, relative, x, stream=False, attenuation=48 if "rowan_loyal_" in sound_id else None)
-    for sound_id, relative, x in ch2_l2_voices.sounds():
-        export(sound_id, relative, x, stream=False, attenuation=24)
+    export_voices()
 
     # Remove .ogg files that no sound produces any more.
     removed = 0
@@ -144,4 +161,4 @@ def main(only=()):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    main()

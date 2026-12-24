@@ -43,7 +43,11 @@ object MapWorldInstaller {
             val world = saves.resolve(FOLDER)
             val version = FabricLoader.getInstance().getModContainer(EveryTunnel.MOD_ID)
                 .map { it.metadata.version.friendlyString }.orElse("unknown")
-            if (javaClass.getResource(RESOURCE) == null) return
+            if (javaClass.getResource(RESOURCE) == null) {
+                EveryTunnel.LOGGER.warn("This jar has no packed map world ({}): {} is not installed", RESOURCE, world)
+                return
+            }
+            EveryTunnel.LOGGER.info("Map world packed in the jar (version {}); {} has a level.dat: {}", version, world, world.resolve("level.dat").exists())
             when {
                 !world.resolve("level.dat").exists() -> installFresh(saves, world, version)
                 world.resolve(VERSION_FILE).exists() && world.resolve(VERSION_FILE).readText().trim() != version ->

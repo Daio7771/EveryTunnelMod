@@ -1,5 +1,7 @@
 package daio7771.everytunnel.common.core.cutscene
 
+import kotlin.math.PI
+import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.hypot
@@ -60,6 +62,9 @@ sealed interface Look {
     /** A place given from the scene's someone. */
     data class At(val place: Local) : Look
 
+    /** Something on the move: [at] says where it is at each moment of the shot (0 to 1), and the aim stays on it. */
+    class Moving(val at: (Double) -> Local) : Look
+
     /** The player's eyes, wherever they stand. */
     data object Player : Look
 }
@@ -67,10 +72,21 @@ sealed interface Look {
 /**
  * One shot: the camera glides from [from] to [to] (eased) over [ticks], looking at [look]; if [lookTo] is another
  * place it looks at [look] to begin with and its aim moves to [lookTo] along the same ease (a camera tracking
- * sideways keeps its heading by moving the place it looks at as it goes; a pan is the aim moving alone). Shots
+ * sideways keeps its heading by moving the place it looks at as it goes; a pan is the aim moving alone). With
+ * [bob] the camera is someone walking: it rises up to that many blocks between one footfall and the next. Shots
  * meet in a cut.
  */
-data class Shot(val ticks: Int, val from: Local, val to: Local, val look: Look, val lookTo: Look = look)
+data class Shot(val ticks: Int, val from: Local, val to: Local, val look: Look, val lookTo: Look = look, val bob: Double = 0.0) {
+
+    /** The strides of a walking shot: whole ones, so that it starts and ends with the eyes level. */
+    val strides: Int = if (bob <= 0.0) 0 else Math.round(hypot(to.forward - from.forward, to.right - from.right) / Cutscene.STRIDE).toInt()
+
+    /** How many steps have been walked at [t] (0..1 of the shot), fractional. */
+    fun stride(t: Double): Double = Cutscene.ease(t) * strides
+
+    /** The eyes' lift at [t]: down on each footfall, up between them. */
+    fun lift(t: Double): Double = if (strides == 0) 0.0 else bob * abs(sin(PI * stride(t)))
+}
 
 /**
  * A cinematic laid out in ticks: black bands slide in ([BANDS_TICKS]) while the camera flies out of the
@@ -126,18 +142,22 @@ class Cutscene(val shots: List<Shot>, val flyInTicks: Int, val flyOutTicks: Int)
     private fun shotPose(i: Int, t: Double, frame: SceneFrame, playerEyes: Triple<Double, Double, Double>): CameraPose {
         val shot = shots[i]
         val e = ease(t)
-        val (x, y, z) = frame.at(lerp(shot.from.forward, shot.to.forward, e), lerp(shot.from.right, shot.to.right, e), lerp(shot.from.up, shot.to.up, e))
+        val (x, y, z) = frame.at(lerp(shot.from.forward, shot.to.forward, e), lerp(shot.from.right, shot.to.right, e), lerp(shot.from.up, shot.to.up, e) + shot.lift(t))
         val (tx, ty, tz) = when (val look = shot.look) {
             is Look.At -> {
                 val end = (shot.lookTo as? Look.At)?.place ?: look.place
                 frame.at(lerp(look.place.forward, end.forward, e), lerp(look.place.right, end.right, e), lerp(look.place.up, end.up, e))
             }
+            is Look.Moving -> look.at(t).let { frame.at(it.forward, it.right, it.up) }
             Look.Player -> playerEyes
         }
         return CameraPose.looking(x, y, z, tx, ty, tz)
     }
 
     companion object {
+        /** A walking shot's step (blocks). */
+        const val STRIDE = 1.5
+
         /** The bands slide in and out in a second. */
         const val BANDS_TICKS = 20
 

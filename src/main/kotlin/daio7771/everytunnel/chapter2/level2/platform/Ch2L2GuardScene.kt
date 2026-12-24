@@ -1,6 +1,7 @@
 package daio7771.everytunnel.chapter2.level2.platform
 
 import daio7771.everytunnel.common.EveryTunnel
+import daio7771.everytunnel.chapter2.core.ElevatorFall
 import daio7771.everytunnel.chapter2.level2.core.Ch2L2Event
 import daio7771.everytunnel.chapter2.level2.core.GuardIntro
 import daio7771.everytunnel.common.core.cutscene.Cutscene
@@ -27,16 +28,22 @@ import java.util.UUID
  * client ([skipId]) ends it at once and runs [onSkip], which leaves the same world as watching it. Leaving the world drops it, after
  * [onLeave] if the scene has one (what a scene that is a win must still do, so that CONTINUE does not play the fight again); a start of
  * the level (a death, CONTINUE, `reset`) or the player dying drops it too, with no effects. Server thread, but [build] is also read by the client (a single-player game shares the data). The two scenes are in [Ch2L2GuardScenes].
+ *
+ * Any of Chapter 2's first-person scenes can use it: [idPrefix] names its packets, [ticks] hooks its clock and [restarts] the start of
+ * the level that drops it (Level 2's by default; Level 3's wake-up after the lift's fall passes its own, `level3.platform.Ch2L3Wake`).
  */
 class Ch2L2GuardScene(
     key: String,
     private val build: (DoubleArray) -> Timeline,
     private val onLeave: ((MinecraftServer, ServerPlayerEntity) -> Unit)? = null,
+    idPrefix: String = "ch2l2_guard_",
+    private val ticks: ((MinecraftServer) -> Unit) -> Unit = { tick -> Ch2L2Perf.register("scenes", tick) },
+    private val restarts: ((ServerPlayerEntity) -> Unit) -> Unit = { drop -> Ch2L2.onStart { player, _ -> drop(player) } },
     private val onSkip: (MinecraftServer, ServerPlayerEntity) -> Unit,
 ) {
-    val startId = Identifier(EveryTunnel.MOD_ID, "ch2l2_guard_${key}_start")
-    val endId = Identifier(EveryTunnel.MOD_ID, "ch2l2_guard_${key}_end")
-    val skipId = Identifier(EveryTunnel.MOD_ID, "ch2l2_guard_${key}_skip")
+    val startId = Identifier(EveryTunnel.MOD_ID, "$idPrefix${key}_start")
+    val endId = Identifier(EveryTunnel.MOD_ID, "$idPrefix${key}_end")
+    val skipId = Identifier(EveryTunnel.MOD_ID, "$idPrefix${key}_skip")
 
     private class Running(
         val player: UUID, val startTick: Long, val at: Vec3d, var yaw: Float, var pitch: Float, val total: Int,
@@ -58,7 +65,7 @@ class Ch2L2GuardScene(
         ServerPlayNetworking.registerGlobalReceiver(skipId) { server, player, _, _, _ ->
             server.execute { if (current?.player == player.uuid) finish(server, skipped = true) }
         }
-        Ch2L2Perf.register("scenes", ::tick)
+        ticks(::tick)
         ServerPlayConnectionEvents.DISCONNECT.register { handler, _ ->
             if (current?.player == handler.player.uuid) {
                 current = null
@@ -66,12 +73,12 @@ class Ch2L2GuardScene(
                     try {
                         leave(handler.player.server, handler.player)
                     } catch (e: Exception) {
-                        EveryTunnel.LOGGER.error("Chapter 2 Level 2: the end of the {} cinematic on leaving failed", startId.path, e)
+                        EveryTunnel.LOGGER.error("Chapter 2: the end of the {} cinematic on leaving failed", startId.path, e)
                     }
                 }
             }
         }
-        Ch2L2.onStart { player, _ -> drop(player) }
+        restarts(::drop)
     }
 
     /** The scene dropped with no effects, if it is [player]'s (the level started again, or they died): the client gives their camera and keys back. */
@@ -108,7 +115,7 @@ class Ch2L2GuardScene(
         buf.writeInt(extras.size)
         extras.forEach(buf::writeDouble)
         ServerPlayNetworking.send(player, startId, buf)
-        EveryTunnel.LOGGER.info("Chapter 2 Level 2: the Guard's {} cinematic begins for {} ({} ticks)", startId.path, player.gameProfile.name, total)
+        EveryTunnel.LOGGER.info("Chapter 2: the {} cinematic begins for {} ({} ticks)", startId.path, player.gameProfile.name, total)
         return true
     }
 
@@ -166,7 +173,7 @@ class Ch2L2GuardScene(
             buf.writeBoolean(skipped)
             ServerPlayNetworking.send(player, endId, buf)
         }
-        EveryTunnel.LOGGER.info("Chapter 2 Level 2: the Guard's {} cinematic {}", startId.path, if (skipped) "skipped" else "ends")
+        EveryTunnel.LOGGER.info("Chapter 2: the {} cinematic {}", startId.path, if (skipped) "skipped" else "ends")
         if (skipped) onSkip(server, player)
     }
 }
@@ -218,12 +225,19 @@ object Ch2L2GuardScenes {
     }
 }
 
-/** The reunion's cinematic (phase 6.1): the generic scene, with [Ch2L2Reunion]'s timeline; its skip is [Ch2L2Reunion.finish]. */
+/**
+ * The reunion's cinematic (phase 6.1): the generic scene, with [Ch2L2Reunion]'s timeline; its skip is [Ch2L2Reunion.finish]. And the lift's
+ * fall into Level 3 ([FALL], `chapter2.core.ElevatorFall.fall`), played by [Ch2L2Ending]; its skip is [Ch2L2Ending.skipFall]. Leaving the
+ * world mid-fall needs nothing: CONTINUE stands the player in the cab again and it plays from the start.
+ */
 object Ch2L2Scenes {
 
     val REUNION = Ch2L2GuardScene("reunion", { Ch2L2Reunion.timeline() }) { server, player -> Ch2L2Reunion.finish(server, player) }
 
+    val FALL = Ch2L2GuardScene("fall", { ElevatorFall.fall(ElevatorFall.FallPlaces.of(it)) }) { _, player -> Ch2L2Ending.skipFall(player) }
+
     fun register() {
         REUNION.register()
+        FALL.register()
     }
 }

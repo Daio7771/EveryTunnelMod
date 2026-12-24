@@ -16,7 +16,7 @@ object PrologueCommand {
 
     fun register() {
         CommandRegistrationCallback.EVENT.register { dispatcher, _, _ ->
-            if (!DevWorlds.enabled) return@register
+            if (!DevWorlds.commands) return@register
             dispatcher.register(
                 CommandManager.literal("everytunnel")
                     .requires { it.hasPermissionLevel(2) }

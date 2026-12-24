@@ -42,7 +42,7 @@ save, and it changes nothing else.
 
 ### Stamina
 
-- Drains while sprinting (12/s) and per jump (8). Regenerates at 15/s after 1.5 s without
+- Drains while sprinting (7/s); jumping costs nothing. Regenerates at 20/s after 1.5 s without
   use.
 - At 0 the player is **exhausted**: no sprinting until stamina is back to 30%. The client
   enforces it (`ClientPlayerEntityMixin` makes `canSprint` false), because sprinting is
@@ -52,7 +52,7 @@ save, and it changes nothing else.
 - While exhausted: heavy breathing in the player's head (`client.effects.BreathingEffect`),
   the screen edges darken and swell with each breath (`client.hud.ExhaustionVignette`),
   and panting is a noise for the Pale man once per second.
-- **Energy from food** (`food.energy_seconds`, 10): sprinting and jumping cost nothing and stamina stays full (an
+- **Energy from food** (`food.energy_seconds`, 25): sprinting and jumping cost nothing and stamina stays full (an
   exhausted player is not any more) while it lasts (`ResourceSystem.eat`, `ResourceState.energySeconds`; not saved with
   the world). A food eaten while it still lasts is eaten all the same and wasted: no more time. The HUD's lungs are gold
   meanwhile (`ResourceSyncPacket.energised`). In a safe level (Level 4) stamina is free anyway, so it changes nothing there.
@@ -75,7 +75,7 @@ player cannot drink ("You are not thirsty"). Consumed outside Creative.
 ### Eating
 
 `ModItems` (`food_plate`, `food_popcorn`, `food_snack`, the same effect in all three),
-`platform.FoodHooks`: hold use for 1.5 s to eat: +8 health (4 hearts, nothing at full health) and 10 s of
+`platform.FoodHooks`: hold use for 1.5 s to eat: +8 health (4 hearts, nothing at full health) and 25 s of
 unlimited energy (see [Stamina](#stamina)). It can be eaten at full health and in any level. A noise like drinking.
 Consumed outside Creative.
 
@@ -177,11 +177,10 @@ Every key and its default:
 | `config_version` | 1 | File format version |
 | **`stamina`** | | |
 | `max` | 100 | Maximum stamina |
-| `sprint_drain_per_second` | 12 | Lost per second while sprinting |
-| `jump_cost` | 8 | Lost per jump |
-| `regen_per_second` | 15 | Regained per second while not sprinting |
+| `sprint_drain_per_second` | 7 | Lost per second while sprinting |
+| `regen_per_second` | 20 | Regained per second while not sprinting |
 | `regen_delay_seconds` | 1.5 | Wait after the last use before regenerating |
-| `exhausted_recover_percent` | 30 | Exhausted until stamina is back to this % |
+| `exhausted_recover_percent` | 20 | Exhausted until stamina is back to this % |
 | **`thirst`** | | |
 | `max` | 100 | Maximum thirst (full = not thirsty) |
 | `drain_per_minute` | 5 | Lost per minute |
@@ -193,7 +192,7 @@ Every key and its default:
 | **`food`** | | |
 | `heal` | 8 | Health one food gives back |
 | `eat_seconds` | 1.5 | Time spent eating |
-| `energy_seconds` | 10 | Seconds of unlimited energy a food gives (0 = none) |
+| `energy_seconds` | 25 | Seconds of unlimited energy a food gives (0 = none) |
 | **`flashlight`** | | |
 | `battery_max_seconds` | 180 | Seconds of light from a full battery |
 | `low_battery_warning_percent` | 20 | Below this the HUD blinks and the beam flickers |

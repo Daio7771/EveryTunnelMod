@@ -3,6 +3,8 @@ package daio7771.everytunnel.chapter2.platform
 import daio7771.everytunnel.common.EveryTunnel
 import daio7771.everytunnel.chapter2.level1.platform.Ch2L1
 import daio7771.everytunnel.chapter2.level2.platform.Ch2L2
+import daio7771.everytunnel.chapter2.level3.platform.Ch2L3
+import daio7771.everytunnel.chapter2.level4.platform.Ch2L4
 import daio7771.everytunnel.common.config.ConfigManager
 import daio7771.everytunnel.common.systems.ResourceSystem
 import net.fabricmc.fabric.api.event.Event
@@ -72,7 +74,7 @@ object Ch2Return {
     }
 
     /**
-     * [player] is out of the chapter's levels ([Ch2L1.leave], [Ch2L2.leave]), their things back in their pockets, their health and
+     * [player] is out of the chapter's levels ([Ch2L1.leave], [Ch2L2.leave], [Ch2L3.leave], [Ch2L4.leave]), their things back in their pockets, their health and
      * resources as they were, and themselves where they were kept; the way back is forgotten. Nothing if none is kept. On leaving the
      * world they are only placed there (the save takes them as they are).
      */
@@ -80,6 +82,8 @@ object Ch2Return {
         val tag = Ch2Progress.ch2Return(player) ?: return
         if (Ch2L1.active(player)) Ch2L1.leave(player)
         if (Ch2L2.active(player)) Ch2L2.leave(player)
+        if (Ch2L3.active(player)) Ch2L3.leave(player)
+        if (Ch2L4.active(player)) Ch2L4.leave(player)
         player.closeHandledScreen()
         player.inventory.clear()
         player.inventory.readNbt(tag.getList(INVENTORY, NbtElement.COMPOUND_TYPE.toInt()))

@@ -1,0 +1,14 @@
+{
+  "variants": {
+    "axis=z": {
+      "model": "every_tunnel:block/floor_cable"
+    },
+    "axis=x": {
+      "model": "every_tunnel:block/floor_cable",
+      "y": 90
+    },
+    "axis=y": {
+      "model": "every_tunnel:block/floor_cable"
+    }
+  }
+}

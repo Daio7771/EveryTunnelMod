@@ -17,6 +17,11 @@ player was not the first to wear it), each with a face of their own painted over
     guard_1     short black hair, a shadow of beard
     guard_2     a darker man, bald, with a beard
 
+and the two police officers of the game's ending (Level 4), in a navy uniform with a peaked cap:
+
+    police_1    short brown hair, a shadow of beard
+    police_2    a darker man, shaven-headed
+
 and the player of Chapter 2 (the new hire, the scientist hired in the place of the one who "fell ill"), whose skin the
 chapter puts on the player in Level 1 in place of the night guard's uniform (`PlayerRules.Rules.skin`):
 
@@ -157,7 +162,27 @@ def paint_leg(img, leg, p):
 GUARDS = {
     "guard_1": dict(skin=(224, 180, 150), hair=(30, 28, 28), style="parted", brows=(30, 28, 28), stubble=True),
     "guard_2": dict(skin=(150, 104, 78), hair=(26, 22, 20), style="bald", brows=(26, 22, 20), beard=True),
+    # Chapter 2 Level 4: the last man who fell into Rowan's lap, before he is Pale Man 14; the number is painted on his chest and his back.
+    "guard_14": dict(skin=(206, 190, 180), hair=(44, 38, 34), style="parted", brows=(44, 38, 34), stubble=True, nervous=True, number="14"),
 }
+
+DIGITS = {"1": ("01", "11", "01", "01", "01"), "4": ("101", "101", "111", "001", "001")}
+
+
+def paint_number(img, number, colour=(232, 232, 224)):
+    """[number] in big white figures across the front and the back of the uniform."""
+    f = faces(BODY)
+    width = sum(len(DIGITS[c][0]) for c in number) + len(number) - 1
+    for side in ("front", "back"):
+        rect = f[side]
+        block(img, rect, (rect[2] - width) // 2 - 1 if width + 2 <= rect[2] else 0, 2, min(width + 2, rect[2]), 7, (26, 28, 34))
+        x = (rect[2] - width) // 2
+        for c in number:
+            for y, row in enumerate(DIGITS[c]):
+                for i, on in enumerate(row):
+                    if on == "1":
+                        put(img, rect, x + i, 3 + y, colour)
+            x += len(DIGITS[c][0]) + 1
 
 
 def paint_head(img, p):
@@ -320,6 +345,66 @@ def view(img, back=False):
     return out
 
 
+# The police of the game's ending (Chapter 2 Level 4): a navy uniform and a peaked cap, each with a face of their own.
+POLICE = {
+    "police_1": dict(skin=(226, 178, 148), hair=(70, 50, 36), style="parted", brows=(56, 40, 30), stubble=True),
+    "police_2": dict(skin=(152, 106, 80), hair=(26, 22, 20), style="bald", brows=(26, 22, 20)),
+}
+NAVY_UNIFORM, NAVY_DARK, NAVY_SEAM = (34, 46, 78), (24, 32, 56), (44, 58, 94)
+BELT, BUCKLE, BRASS = (22, 20, 20), (176, 170, 150), (218, 178, 74)
+
+
+def paint_police(p):
+    """The whole skin of an officer: the uniform, the face and the cap."""
+    img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+    f = faces(BODY)
+    for name in ("top", "bottom", "right", "left", "front", "back"):
+        block(img, f[name], 0, 0, f[name][2], f[name][3], NAVY_UNIFORM)
+    front, back = f["front"], f["back"]
+    block(img, front, 2, 0, 4, 1, NAVY_DARK)             # the collar
+    block(img, front, 3, 0, 2, 2, (206, 210, 218))       # the shirt under it
+    block(img, front, 3, 1, 2, 6, (18, 18, 22))          # the tie
+    block(img, front, 6, 2, 1, 2, BRASS)                 # the badge on the wearer's left chest
+    put(img, front, 5, 2, BRASS)
+    block(img, front, 1, 2, 2, 1, NAVY_SEAM)             # the name strip
+    block(img, front, 0, 4, 3, 1, NAVY_DARK)             # the pocket flaps
+    block(img, front, 5, 4, 3, 1, NAVY_DARK)
+    for name in ("front", "back", "right", "left"):
+        w = f[name][2]
+        block(img, f[name], 0, 10, w, 2, BELT)
+    block(img, front, 3, 10, 2, 1, BUCKLE)
+    block(img, back, 0, 3, 8, 1, NAVY_SEAM)              # the yoke
+    for arm in (RIGHT_ARM, LEFT_ARM):
+        a = faces(arm)
+        for name in ("top", "front", "back", "right", "left"):
+            w, h = a[name][2], a[name][3]
+            block(img, a[name], 0, 0, w, h, NAVY_UNIFORM)
+            if name != "top":
+                block(img, a[name], 0, 9, w, 1, NAVY_DARK)
+                block(img, a[name], 0, 10, w, 2, p["skin"])
+        block(img, a["bottom"], 0, 0, a["bottom"][2], a["bottom"][3], shade(p["skin"], -14))
+        outer = a["right"] if arm is RIGHT_ARM else a["left"]
+        block(img, outer, 1, 1, 2, 2, BRASS)             # the shoulder patch
+    for leg in (RIGHT_LEG, LEFT_LEG):
+        g = faces(leg)
+        for name in ("top", "front", "back", "right", "left"):
+            block(img, g[name], 0, 0, g[name][2], g[name][3], NAVY_DARK)
+            if name != "top":
+                block(img, g[name], 0, 10, g[name][2], 2, (16, 16, 20))
+        block(img, g["bottom"], 0, 0, g["bottom"][2], g["bottom"][3], (26, 24, 24))
+        block(img, g["front"], 1, 1, 1, 9, NAVY_UNIFORM)  # the crease
+    paint_head(img, p)
+    cap = faces(HEAD)                                     # the cap, painted on the head itself: the skins have nothing in their second layer
+    block(img, cap["top"], 0, 0, 8, 8, NAVY_DARK)
+    for name in ("right", "left", "back"):
+        block(img, cap[name], 0, 0, 8, 2, NAVY_DARK)
+        block(img, cap[name], 0, 2, 8, 1, (14, 14, 18))  # the band
+    block(img, cap["front"], 0, 0, 8, 2, NAVY_DARK)
+    block(img, cap["front"], 3, 0, 2, 2, BRASS)          # the cap badge
+    block(img, cap["front"], 0, 2, 8, 1, (10, 10, 12))   # the peak
+    return img
+
+
 def preview(skins):
     scale, pad, label = 8, 12, 16
     cell_w, cell_h = 16 * scale, 32 * scale
@@ -345,6 +430,12 @@ def main():
     for name, person in GUARDS.items():
         img = uniform.copy()
         paint_head(img, person)
+        if person.get("number"):
+            paint_number(img, person["number"])
+        img.save(TEXTURES / f"{name}.png")
+        skins.append((name, img))
+    for name, person in POLICE.items():
+        img = paint_police(person)
         img.save(TEXTURES / f"{name}.png")
         skins.append((name, img))
     hire = paint(NEW_HIRE)
@@ -354,7 +445,7 @@ def main():
     if rowan.exists():
         skins.append(("rowan", Image.open(rowan).convert("RGBA")))
     preview(skins).save(OUT / "workers_preview.png")
-    print(f"{len(PEOPLE) + len(GUARDS) + 1} skins in {TEXTURES.relative_to(ROOT)}, preview in {OUT.relative_to(ROOT)}/workers_preview.png")
+    print(f"{len(PEOPLE) + len(GUARDS) + len(POLICE) + 1} skins in {TEXTURES.relative_to(ROOT)}, preview in {OUT.relative_to(ROOT)}/workers_preview.png")
 
 
 if __name__ == "__main__":

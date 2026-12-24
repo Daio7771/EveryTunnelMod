@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "every_tunnel:block/house_wardrobe"
+    },
+    "facing=east": {
+      "model": "every_tunnel:block/house_wardrobe",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "every_tunnel:block/house_wardrobe",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "every_tunnel:block/house_wardrobe",
+      "y": 270
+    }
+  }
+}

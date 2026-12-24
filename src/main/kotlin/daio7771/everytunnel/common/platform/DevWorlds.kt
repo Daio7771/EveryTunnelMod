@@ -31,6 +31,16 @@ object DevWorlds {
 
     val enabled: Boolean get() = FabricLoader.getInstance().isDevelopmentEnvironment
 
+    /**
+     * The debug commands (`/everytunnel ...`, `/et ...`) are there: while developing, or in a test jar, built with
+     * `-PtestBuild` (the CI's: build.gradle.kts puts [TEST_BUILD_MARKER] in it). A release jar has neither. They still ask for
+     * the permission of cheats (an Open to LAN with cheats on, in a world without them).
+     */
+    val commands: Boolean by lazy { enabled || DevWorlds::class.java.getResource(TEST_BUILD_MARKER) != null }
+
+    /** In a test jar's resources only. */
+    const val TEST_BUILD_MARKER = "/every_tunnel/test_build.txt"
+
     private val templates: Path get() = FabricLoader.getInstance().gameDir.resolve("dev_templates")
     private val saves: Path get() = FabricLoader.getInstance().gameDir.resolve("saves")
 

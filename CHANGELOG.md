@@ -1,5 +1,37 @@
 # Changelog
 
+## 2.1-beta (2026-12-24): Chapter 2 complete
+
+Chapter 2 is no longer a demo: this version adds its **Final Level** and the game's ending. Chapter 1 is
+unchanged. This is a beta: not all of the game has been polished yet. The requirements are the same
+(Minecraft 1.20.1, Fabric Loader, LambDynamicLights and Cardinal Components API).
+
+### What is new
+
+- **Chapter 2, Level 4: the Final Level.** It begins past Level 3's last door.
+- **The game's ending**, with its own credits and their own song.
+- A warning at every start: flashing lights, jumpscares, and that the game is still in development.
+- New sounds, voices and secrets.
+
+Updating from 2.0.3-demo: replace the old jar in mods/. The map updates itself on the next launch.
+
+## 2.0.3-demo: Chapter 2, Level 3
+
+Chapter 1 is unchanged and complete. This version adds **Level 3 (the Archives)** to the Chapter 2 demo.
+The requirements are the same (Minecraft 1.20.1, Fabric Loader, LambDynamicLights and Cardinal Components API).
+
+### What is new
+
+- **Chapter 2, Level 3: the Archives.** A floor of offices and a maze of files, a chase down a long corridor,
+  a lift, and what lies beyond it. The demo ends at its last door.
+- New sounds, voices and secrets for the level.
+
+### Known issues
+
+- The demo ends at Level 3's last door, with a "To be continued" card.
+
+Updating from 2.0.0-demo: replace the old jar in mods/. The map updates itself on the next launch.
+
 ## 2.0.0-demo: Chapter 2 demo
 
 Chapter 1 is unchanged and complete. This version adds a demo of Chapter 2. The requirements are the

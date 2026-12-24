@@ -8,7 +8,7 @@ animations, the glowmask of its one white point, the editable Blockbench file an
 Blockbench and export it there, never edit what this tool writes. This tool writes into src/main/resources/assets/every_tunnel/
 (committed with the mod):
   geo/entity/observant_guard.geo.json                   the source geo, renamed geometry.observant_guard
-  animations/entity/observant_guard.animation.json      idle, walk and attack from the source; chase, stunned death (a fall to the floor, then coming apart), punch, point and chest (its entrance) written here
+  animations/entity/observant_guard.animation.json      idle, walk and attack from the source; chase, stunned death (a fall to the floor, then coming apart), punch, point and chest (its entrance) and still (a held pose) written here
                                                         on its bones
   textures/entity/observant_guard.png                   the source texture
   textures/entity/observant_guard_glowmask.png          the point's mask (drawn by client.render.EyesGlowLayer)
@@ -244,6 +244,14 @@ def check_hands(geo, anims):
             raise SystemExit(f"the fists come within {worst:.1f} units of each other in the chest beat (at {at:.2f} s)")
 
 
+def still(idle):
+    """A held pose, nothing moving (Level 3's display Guard): the idle's first frame, one key per channel, looped over a second."""
+    out = {"loop": True, "animation_length": 1.0, "bones": {}}
+    for bone, channels in idle["bones"].items():
+        out["bones"][bone] = {kind: {"0": ch["0"]} for kind, ch in channels.items() if isinstance(ch, dict) and "0" in ch}
+    return out
+
+
 def animations(source):
     """The source's idle, walk and attack, renamed, and ours."""
     A = {}
@@ -255,6 +263,7 @@ def animations(source):
     A[f"animation.{NAME}.punch"] = punch()
     A[f"animation.{NAME}.point"] = point()
     A[f"animation.{NAME}.chest"] = chest()
+    A[f"animation.{NAME}.still"] = still(A[f"animation.{NAME}.idle"])
     return {"format_version": "1.8.0", "animations": A, "geckolib_format_version": 2}
 
 

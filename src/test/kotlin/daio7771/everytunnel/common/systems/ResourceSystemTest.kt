@@ -1,6 +1,7 @@
 package daio7771.everytunnel.common.systems
 
 import daio7771.everytunnel.common.config.FlashlightConfig
+import daio7771.everytunnel.common.config.FoodConfig
 import daio7771.everytunnel.common.config.GameplayConfig
 import daio7771.everytunnel.common.config.StaminaConfig
 import daio7771.everytunnel.common.config.ThirstConfig
@@ -13,17 +14,18 @@ class ResourceSystemTest {
 
     private val config = GameplayConfig(
         stamina = StaminaConfig(
-            max = 100.0, sprintDrainPerSecond = 10.0, jumpCost = 5.0,
+            max = 100.0, sprintDrainPerSecond = 10.0,
             regenPerSecond = 20.0, regenDelaySeconds = 1.0, exhaustedRecoverPercent = 30.0,
         ),
+        food = FoodConfig(energySeconds = 10.0),
         thirst = ThirstConfig(
             max = 100.0, drainPerMinute = 60.0, sprintDrainMultiplier = 2.0,
             damageWhenEmpty = 2.0, damageIntervalSeconds = 5.0,
         ),
         flashlight = FlashlightConfig(batteryMaxSeconds = 10.0, batteryRefillPercent = 50.0),
     )
-    private val idle = ResourceInput(sprinting = false, jumps = 0)
-    private val sprint = ResourceInput(sprinting = true, jumps = 0)
+    private val idle = ResourceInput(sprinting = false)
+    private val sprint = ResourceInput(sprinting = true)
 
     /** Runs [seconds] of one-second steps. */
     private fun run(state: ResourceState, input: ResourceInput, seconds: Int): ResourceState {
@@ -33,17 +35,14 @@ class ResourceSystemTest {
     }
 
     @Test
-    fun `sprinting and jumping drain stamina, regeneration waits for the delay`() {
+    fun `sprinting drains stamina and regeneration waits for the delay, and jumping costs nothing`() {
         val sprinted = run(ResourceState.full(config), sprint, 3)
         assertEquals(70.0, sprinted.stamina, 1e-9)
 
-        val jumped = ResourceSystem.step(sprinted, ResourceInput(false, 2), 1.0, config).state
-        assertEquals(60.0, jumped.stamina, 1e-9)
-
-        val waited = ResourceSystem.step(jumped, idle, 1.0, config).state
-        assertEquals(60.0, waited.stamina, 1e-9, "no regeneration during the delay")
+        val waited = ResourceSystem.step(sprinted, idle, 1.0, config).state
+        assertEquals(70.0, waited.stamina, 1e-9, "no regeneration during the delay")
         val regenerated = ResourceSystem.step(waited, idle, 1.0, config).state
-        assertEquals(80.0, regenerated.stamina, 1e-9)
+        assertEquals(90.0, regenerated.stamina, 1e-9)
         assertEquals(100.0, run(regenerated, idle, 10).stamina, 1e-9, "capped at max")
     }
 
@@ -156,7 +155,7 @@ class ResourceSystemTest {
 
     @Test
     fun `in a safe level nothing runs down and stamina recovers`() {
-        val safeSprint = ResourceInput(sprinting = true, jumps = 1, safe = true)
+        val safeSprint = ResourceInput(sprinting = true, safe = true)
         val tired = ResourceState(stamina = 50.0, thirst = 40.0, battery = 5.0, flashlightOn = true)
         val step = ResourceSystem.step(tired, safeSprint, 1.0, config)
         assertEquals(70.0, step.state.stamina, 1e-9, "sprinting and jumping cost nothing, and it keeps recovering")
@@ -168,12 +167,12 @@ class ResourceSystemTest {
     @Test
     fun `in a safe level empty thirst does no damage and an exhausted player recovers`() {
         val state = ResourceState(stamina = 0.0, thirst = 0.0, battery = 5.0, exhausted = true, thirstDamageTimer = 4.9)
-        val step = ResourceSystem.step(state, ResourceInput(sprinting = false, jumps = 0, safe = true), 1.0, config)
+        val step = ResourceSystem.step(state, ResourceInput(sprinting = false, safe = true), 1.0, config)
         assertEquals(0.0, step.damage, 1e-9)
         assertEquals(0.0, step.state.thirst, 1e-9)
         assertEquals(20.0, step.state.stamina, 1e-9)
         assertTrue(step.state.exhausted, "20 of 100 is under the 30% to recover")
-        assertFalse(ResourceSystem.step(step.state, ResourceInput(false, 0, safe = true), 1.0, config).state.exhausted)
+        assertFalse(ResourceSystem.step(step.state, ResourceInput(false, safe = true), 1.0, config).state.exhausted)
     }
 
     @Test
@@ -192,7 +191,7 @@ class ResourceSystemTest {
         assertEquals(FoodEnergy.STARTED, started)
         assertEquals(10.0, energised.energySeconds, 1e-9)
 
-        val sprinted = run(energised, ResourceInput(sprinting = true, jumps = 3), 5)
+        val sprinted = run(energised, ResourceInput(sprinting = true), 5)
         assertEquals(100.0, sprinted.stamina, 1e-9)
         assertFalse(sprinted.exhausted)
         assertEquals(5.0, sprinted.energySeconds, 1e-9)

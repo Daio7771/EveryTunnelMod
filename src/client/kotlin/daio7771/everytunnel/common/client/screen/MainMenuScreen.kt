@@ -414,12 +414,17 @@ class MainMenuScreen : Screen(Text.translatable("menu.every_tunnel.title")) {
         /**
          * What a screen being opened becomes (from `MinecraftClientMixin`): ours instead of
          * vanilla's title screen. No screen with no world open is the title screen too (vanilla
-         * makes one then, as when Escape closes the options).
+         * makes one then, as when Escape closes the options). The first time of a launch it is
+         * the warning that goes before the menu ([StartupNoticeScreen]), until it is closed.
          */
         @JvmStatic
         fun replace(screen: Screen?): Screen? {
             val title = screen is TitleScreen || (screen == null && MinecraftClient.getInstance().world == null)
-            return if (title && !vanillaShown) MainMenuScreen() else screen
+            return when {
+                !title || vanillaShown -> screen
+                !StartupNoticeScreen.acknowledged -> StartupNoticeScreen()
+                else -> MainMenuScreen()
+            }
         }
 
         fun register() {

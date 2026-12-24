@@ -3,6 +3,8 @@ package daio7771.everytunnel.chapter2.core
 import daio7771.everytunnel.chapter2.level1.core.Ch2L1State
 import daio7771.everytunnel.chapter2.level2.core.Ch2L2Snapshot
 import daio7771.everytunnel.chapter2.level2.core.Ch2L2State
+import daio7771.everytunnel.chapter2.level3.core.Ch2L3Snapshot
+import daio7771.everytunnel.chapter2.level3.core.Ch2L3State
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -64,6 +66,33 @@ class Ch2PlayerProgressTest {
         assertEquals(Ch2L1State.DONE, progress.l1State)
         progress.l2Snapshot = Ch2L2Snapshot("entry", Ch2L2State.ARRIVED, emptyMap())
         progress.clear()
+        assertNull(progress.l2Snapshot)
+    }
+
+    @Test
+    fun `Level 3 keeps its state, counters and saved game apart, and forgetting it leaves Level 2`() {
+        val progress = Ch2PlayerProgress()
+        assertEquals(Ch2L3State.START, progress.l3State)
+        progress.l2Snapshot = Ch2L2Snapshot("chapter_end", Ch2L2State.DONE, emptyMap())
+        progress.l3Active = true
+        progress.l3State = Ch2L3State.AWAKE
+        progress.setL3Counter("discs", 3)
+        progress.setL3Counter("none", 0)
+        progress.l3Snapshot = Ch2L3Snapshot("lounge", Ch2L3State.AWAKE, mapOf("discs" to 1), seed = 42)
+        assertEquals("lounge", progress.l3Snapshot!!.reached)
+        assertTrue("AWAKE" in progress.describe() && "lounge" in progress.describe())
+        assertEquals(mapOf("discs" to 3), progress.l3CounterMap)
+        progress.replaceL3Counters(progress.l3Snapshot!!.counters)
+        assertEquals(mapOf("discs" to 1), progress.l3CounterMap)
+        progress.clearL3()
+        assertEquals(Ch2L3State.START, progress.l3State)
+        assertFalse(progress.l3Active)
+        assertEquals(0, progress.l3Counter("discs"))
+        assertNull(progress.l3Snapshot)
+        assertEquals("chapter_end", progress.l2Snapshot?.checkpoint)
+        progress.l3Snapshot = Ch2L3Snapshot("lounge", Ch2L3State.AWAKE, emptyMap())
+        progress.clear()
+        assertNull(progress.l3Snapshot)
         assertNull(progress.l2Snapshot)
     }
 }

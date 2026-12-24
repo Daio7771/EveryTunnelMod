@@ -2,7 +2,7 @@
 
 *[English version](../../en/common/game-flow.md) · [Todas las páginas](../README.md)*
 
-La demo se juega del menú principal a los créditos finales. Esta página sigue una partida y
+El Capítulo 1 se juega del menú principal a sus créditos. Esta página sigue una partida y
 nombra el código que hay detrás de cada paso.
 
 ```mermaid
@@ -42,6 +42,8 @@ flowchart TD
   `resources.zip`.
 - `client.ShaderSettings` escribe los ajustes recomendados en cualquier pack Complementary
   de `shaderpacks/`, una vez por pack y versión de los ajustes (ver [Gráficos](graphics.md)).
+- `client.VanillaTutorial` desactiva el tutorial del propio Minecraft («golpea un árbol» y demás) si en las opciones aún le queda
+  algún paso, y las guarda. La opción es del juego, así que el tutorial también queda desactivado en los mundos vanilla.
 - La pantalla de Mojang sale como siempre.
 
 ## 2. Menú principal
@@ -49,6 +51,11 @@ flowchart TD
 `client.screen.MainMenuScreen` sustituye la pantalla de título de vanilla allí donde el
 juego la abriría (`MinecraftClientMixin`): al arrancar, al salir de un mundo, tras los
 créditos y al cerrarse una pantalla sin mundo abierto (Escape en las opciones).
+
+**La primera vez de cada arranque va antes un aviso** (`client.screen.StartupNoticeScreen`, con los tiempos en
+`core.menu.StartupNotice`): luces parpadeantes, ruidos fuertes y sustos, y que el juego sigue en desarrollo. Texto sobre
+negro y sin sonido; su reloj empieza cuando se va la pantalla de carga, cualquier tecla o clic lo cierra a partir del
+tercer segundo, y después vienen el menú y su música.
 
 - **El menú es el de un capítulo** (al principio el del Capítulo 1): su escena, su música y su forma de entrar al juego. **ELEGIR CAPÍTULO** cambia las opciones por los capítulos en el mismo menú, **CAPÍTULO 1**, **CAPÍTULO 2** y **VOLVER** (Escape hace lo mismo): pasar sobre uno previsualiza su escena y su música con un fundido corto (`MenuScene.show`, `MenuMusic.setChapter`), y elegir uno hace que todo el menú sea de ese capítulo, y lo sigue siendo mientras el juego esté abierto. **CAPÍTULO 2** lleva un candado hasta ganar el logro "Nothing in There". La forma de entrar al juego es una sola opción, según el estado. En el menú del Capítulo 1 es **CONTINUE** con una partida guardada (`platform.ContinueGame`) y **NUEVA PARTIDA**, que abre Noname Complex, sin ella; para empezar de nuevo, Ctrl+Shift+D borra la partida guardada tras preguntar (`EraseSaveScreen`) y vuelve NUEVA PARTIDA. En el del Capítulo 2 es **NUEVA PARTIDA** (una alerta de spoiler, `SpoilerAlertScreen`, que se puede saltar, mientras esté bloqueado), que abre el mundo solo para jugar el Capítulo 2 desde su prólogo ([Sistema de cinemáticas](cinematic-system.md)), luego su Nivel 1 y, bajando por su alcantarilla, el Nivel 2; o, con la partida guardada propia del Capítulo 2 (el último checkpoint del Nivel 2, [Capítulo 2, Nivel 2](../chapter2/level-2.md#checkpoints-y-partida-guardada)), **CONTINUE**, que vuelve allí. La partida guardada de cada capítulo va aparte: Ctrl+Shift+D borra la del capítulo del menú. Una partida guardada tiene: puntos de control al inicio de cada nivel (con el inventario de entonces; antes se saca, en silencio, lo que ya no sirve de ese nivel en adelante: la tarjeta de acceso al llegar al nivel 3, la tarjeta maestra y sus cuatro piezas al llegar al nivel 5, `core.progress.LeftBehind`), el nivel 4 como se dejó (`chapter1.level4.core.LoungeSave`), salvo coger la llave, y se borra con los créditos. Si el mundo falta, dice "The map is missing. Reinstall the
   mod."
@@ -453,8 +460,8 @@ taquillas, y una puerta de acero (cerrada) a las escaleras (un tramo, con el tec
 libres sobre cada peldaño). Capa 2, 10 bloques más abajo: el pasillo de los
 sujetos con las salas S-1 a S-4, el Lab hall, un bucle al norte por la Office, un bucle al sur por Storage
 hasta la sala de químicos, el atajo y la trampilla al drenaje tras una rejilla. La capa 3, otros 7 bloques más
-abajo y al este de todo, es el drenaje, sucio e industrial, y subiendo su escalera el despacho del director (la
-escena del jefe está por llegar). Sus zonas están en [Niveles](../chapter1/levels.md#nivel-5). Lo que ya funciona:
+abajo y al este de todo, es el drenaje, sucio e industrial, y subiendo su escalera el despacho del director (con
+su escena). Sus zonas están en [Niveles](../chapter1/levels.md#nivel-5). Lo que ya funciona:
 
 - **La capa 1, el tutorial.** Amueblada (`tools/map/chapter1/lab/furnish.py`), fría y usada hasta hace poco: acero
   inoxidable, melamina blanca, plástico verde quirófano. El Lobby: mostrador de recepción, asientos, plantas;

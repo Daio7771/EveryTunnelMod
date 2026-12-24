@@ -82,6 +82,12 @@ class Ch2L2MapPlanTest {
         assertTrue(data.anchors.zone("level_box") != null)
     }
 
+    /** Whether a cell stops a body: the cab's fittings (pads, handrail, buttons, indicator) are passable props the companions stand in. */
+    private fun obstructs(cell: Cell): Boolean {
+        val block = cells[cell] ?: return false
+        return listOf("moving_pad", "handrail", "elevator_buttons", "lift_indicator").none { block.contains(it) }
+    }
+
     @Test
     fun `every place to stand is air with a floor under it, the wall where the Guard comes out is a wall, and a note's anchor is its board`() {
         for (point in data.anchors.points) {
@@ -109,6 +115,10 @@ class Ch2L2MapPlanTest {
                 continue
             }
             if (point.id == "lift_gate") continue      // the lift gate's sound, in its own cells
+            if (point.id == "lift_indicator") {
+                assertTrue(Cell(x, y, z) in cells, "${point.id}: no indicator at ${point.position}")      // the indicator's own cell, on the cab's wall
+                continue
+            }
             if (point.id.startsWith("maw_pipe_") || point.id in setOf("maw_entry_door", "maw_mouth", "maw_far_door")) continue      // a ceiling point, or a gate's sound: not places to stand
             if (point.id == "pipe_burst" || point.id == "exit_hatch") {
                 assertTrue(Cell(x, y, z) in cells, "${point.id}: no pipe or door at ${point.position}")      // the burst pipe's own cell, and the exit door's plates
@@ -122,9 +132,25 @@ class Ch2L2MapPlanTest {
                 assertTrue(Cell(x, y, z) !in cells, "${point.id}: the pipe is let fall inside something at ${point.position}")      // open air
                 continue
             }
-            assertTrue(Cell(x, y, z) !in cells && Cell(x, y + 1, z) !in cells, "${point.id}: no room to stand at ${point.position}")
+            assertTrue(!obstructs(Cell(x, y, z)) && !obstructs(Cell(x, y + 1, z)), "${point.id}: no room to stand at ${point.position}")
             assertTrue(Cell(x, y - 1, z) in cells, "${point.id}: no floor under ${point.position}")
         }
+    }
+
+    @Test
+    fun `the service lift has its own shell, Chapter 1's cabin fittings and a gate of two steel sheets`() {
+        val gate = plan.gate("lift_gate") ?: error("no lift_gate")
+        assertEquals("open", gate.built)
+        assertEquals("minecraft:air", gate.states["open"])
+        assertTrue(gate.states.getValue("shut").startsWith("every_tunnel:elevator_door"))
+        assertEquals(16, gate.cells.size)
+        for (c in gate.cells) assertTrue(c !in cells, "the open gate's cell $c is filled")
+        assertEquals("every_tunnel:service_lift_floor", cells[Cell(-58, 23, 81)])
+        assertEquals("every_tunnel:service_lift_ceiling", cells[Cell(-58, 28, 81)])
+        assertEquals("every_tunnel:service_lift_wall", cells[Cell(-61, 25, 82)])
+        assertEquals("every_tunnel:moving_pad[facing=east]", cells[Cell(-60, 24, 82)])
+        assertEquals("every_tunnel:handrail[facing=west]", cells[Cell(-57, 24, 81)])
+        assertEquals("every_tunnel:elevator_buttons[facing=west]", cells[Cell(-57, 25, 80)])
     }
 
     @Test

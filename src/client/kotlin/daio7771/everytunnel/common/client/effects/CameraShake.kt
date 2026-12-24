@@ -39,19 +39,32 @@ object CameraShake {
                 length = ticks
             }
         }
-        ClientPlayConnectionEvents.DISCONNECT.register { _, _ -> startedAt = null }
+        ClientPlayConnectionEvents.DISCONNECT.register { _, _ ->
+            startedAt = null
+            ambient = 0f
+        }
     }
+
+    /**
+     * A tremor that stays for as long as a level keeps it set (0 for none), apart from the shakes the server starts: a chase's wall closing in sets it from its distance.
+     * The view shakes with the stronger of the two. Client thread only.
+     */
+    @JvmStatic
+    var ambient = 0f
 
     @JvmStatic
     fun apply(matrices: MatrixStack, tickDelta: Float) {
-        val start = startedAt ?: return
         val world = MinecraftClient.getInstance().world ?: return
-        val t = (world.time - start) + tickDelta
-        val strength = if (length > 0) scale * (1f - t / length).coerceAtLeast(0f).let { it * it } else CollapseSchedule.shake(t)
-        if (strength <= 0f) {
-            if (t >= (if (length > 0) length else CollapseSchedule.LENGTH).toFloat()) startedAt = null
-            return
+        val start = startedAt
+        // With a shake started, its own clock; with none, the world's (wrapped so a float keeps its fractions).
+        val t = if (start != null) (world.time - start) + tickDelta else (world.time % 100000L) + tickDelta
+        var strength = ambient
+        if (start != null) {
+            val own = if (length > 0) scale * (1f - t / length).coerceAtLeast(0f).let { it * it } else CollapseSchedule.shake(t)
+            if (own <= 0f && t >= (if (length > 0) length else CollapseSchedule.LENGTH).toFloat()) startedAt = null
+            strength = maxOf(strength, own)
         }
+        if (strength <= 0f) return
         val a = MAX_DEGREES * strength
         matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(a * (0.6f * sin(t * 1.9f) + 0.4f * sin(t * 4.3f + 1f))))
         matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(a * (0.5f * sin(t * 2.3f + 2f) + 0.5f * sin(t * 5.1f))))

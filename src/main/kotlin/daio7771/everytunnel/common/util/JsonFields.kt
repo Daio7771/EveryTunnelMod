@@ -150,6 +150,11 @@ class JsonFields(
         return JsonFields(childObject, pathOf(key), problems, missingKeys)
     }
 
+    /** Marks [keys] as known and unused (a setting a later version dropped), so an old file that still has them is not reported. */
+    fun ignoreLegacy(vararg keys: String) {
+        readKeys += keys
+    }
+
     /** Records a problem for every key in this object that was never read (usually a typo). */
     fun reportUnknownKeys() {
         for (key in obj.keySet()) {

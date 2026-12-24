@@ -1,7 +1,7 @@
 ![Every Tunnel](https://raw.githubusercontent.com/Daio7771/EveryTunnelMod/main/docs/media/curseforge_header.png)
 
 **A singleplayer psychological horror mod for Minecraft 1.20.1 (Fabric).**
-*Chapter 1 complete · Chapter 2 demo*
+*Beta v2.1 · Chapters 1 and 2 complete*
 
 You are the new night-shift security guard of the **Noname Complex**, an abandoned underground
 facility. Your shift starts in the service elevator. Play with headphones: **sound is the game**.
@@ -11,7 +11,7 @@ facility. Your shift starts in the service elevator. Play with headphones: **sou
 | | |
 |---|---|
 | **Chapter 1** | **Level 1** is empty and teaches you to listen. **Level 2** adds the **Pale man**: tall, blind, and hunting by sound. **Level 3** is a vast, spotless library, and something in it watches. **Level 4** is the VIP lounge: warm, perfectly kept, and very glad you came. **Level 5** is the laboratory, where whatever was kept did not stay put. |
-| **Chapter 2** *(demo)* | A prologue, then **Level 1**, a factory where you are the new hire under a supervisor, and **Level 2**, the catacombs below it and the **Stone Maw**. Unlocks when you finish Chapter 1. |
+| **Chapter 2** | A prologue, then **Level 1**, a factory where you are the new hire under a supervisor, **Level 2**, the catacombs below it and the **Stone Maw**, **Level 3**, the Archives, a floor of offices and a maze of files, and a **Final Level** with the game's ending. Unlocks when you finish Chapter 1. |
 
 ![Features](https://raw.githubusercontent.com/Daio7771/EveryTunnelMod/main/docs/media/curseforge_features.png)
 
@@ -63,7 +63,9 @@ Keep the Music volume on: the music tells you things.
 ![Good to know](https://raw.githubusercontent.com/Daio7771/EveryTunnelMod/main/docs/media/curseforge_good_to_know.png)
 
 - Singleplayer, Fabric only, Minecraft 1.20.1 only.
-- Chapter 2 is a demo and unlocks when you finish Chapter 1.
+- Chapter 2 unlocks when you finish Chapter 1.
+- This is a beta: not all of the game has been polished yet.
+- Flashing lights, sudden loud noises and jumpscares. A warning shows at every start.
 - Brightness always counts as "Moody" in the levels. The dark is part of the game.
 - The mod replaces the title screen. **Ctrl+Shift+V** switches to Minecraft's and back.
 - Your other worlds stay vanilla.
@@ -80,9 +82,9 @@ game, and include it in modpacks that download it from CurseForge or GitHub. Ple
 it. The sounds are synthesized for the game or come from CC0 recordings, except the character voices.
 
 **About AI.** The character voices (the Director's, and Chapter 2's characters) are ElevenLabs
-library voices. The design, story and music are the author's, except Chapter 2's menu theme,
-composed in code by Claude from CC0 samples and directed by the author. AI tools also helped with
-the code, the asset tools and parts of the text.
+library voices. The design, story and music are the author's, except Chapter 2's menu theme and
+the song of its credits, composed in code by Claude from CC0 sounds and directed by the author.
+AI tools also helped with the code, the asset tools and parts of the text.
 
 Music: "Local Forecast - Elevator" Kevin MacLeod (incompetech.com)
 Licensed under Creative Commons: By Attribution 4.0 License

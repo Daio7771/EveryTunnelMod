@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "every_tunnel:block/blood_splatter"
+    },
+    "facing=east": {
+      "model": "every_tunnel:block/blood_splatter",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "every_tunnel:block/blood_splatter",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "every_tunnel:block/blood_splatter",
+      "y": 270
+    }
+  }
+}

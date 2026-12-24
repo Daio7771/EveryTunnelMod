@@ -76,7 +76,7 @@ object DebugCommands {
             val root = CommandManager.literal("everytunnel")
                 .requires { it.hasPermissionLevel(2) }
                 .then(CommandManager.literal("rebuilt").executes(::rebuilt))
-            if (!DevWorlds.enabled) {
+            if (!DevWorlds.commands) {
                 dispatcher.register(root)
                 return@register
             }

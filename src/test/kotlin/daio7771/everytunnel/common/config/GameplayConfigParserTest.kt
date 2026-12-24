@@ -17,11 +17,11 @@ class GameplayConfigParserTest {
     @Test
     fun `out of range and wrong type values fall back to defaults`() {
         val result = GameplayConfigParser.parse(
-            """{ "stamina": { "max": -5, "jump_cost": "lots" }, "flashlight": { "low_battery_warning_percent": 150 } }""",
+            """{ "stamina": { "max": -5, "regen_per_second": "lots" }, "flashlight": { "low_battery_warning_percent": 150 } }""",
         )
         val defaults = GameplayConfig()
         assertEquals(defaults.stamina.max, result.config.stamina.max)
-        assertEquals(defaults.stamina.jumpCost, result.config.stamina.jumpCost)
+        assertEquals(defaults.stamina.regenPerSecond, result.config.stamina.regenPerSecond)
         assertEquals(defaults.flashlight.lowBatteryWarningPercent, result.config.flashlight.lowBatteryWarningPercent)
         assertEquals(3, result.problems.size, result.problems.toString())
     }
@@ -46,5 +46,12 @@ class GameplayConfigParserTest {
         val result = GameplayConfigParser.parse("{ not json")
         assertTrue(result.syntaxError)
         assertEquals(GameplayConfig(), result.config)
+    }
+
+    @Test
+    fun `an old file's jump cost is ignored without a warning`() {
+        val result = GameplayConfigParser.parse("""{ "stamina": { "jump_cost": 5 } }""")
+        assertEquals(emptyList(), result.problems)
+        assertEquals(GameplayConfig().stamina, result.config.stamina)
     }
 }

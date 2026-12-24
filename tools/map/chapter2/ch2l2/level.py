@@ -26,13 +26,15 @@ SIDES = [(1, 0), (-1, 0), (0, 1), (0, -1)]
 FACING = {(1, 0): "east", (-1, 0): "west", (0, 1): "south", (0, -1): "north"}
 # Where several styles face one block of shell (a wall one block thick between two spaces), the first of these wins: the
 # old masonry was there first, the factory built against it.
-STYLE_ORDER = ["machine", "masonry", "drain"]
+STYLE_ORDER = ["service_lift", "machine", "masonry", "drain"]
 # Blocks that water flows into (it waterlogs them, or they are not in its way): a flood stage must never touch one of these
 # outside its own spaces. Everything else the plan places is watertight.
 PERMEABLE = ("minecraft:air", "minecraft:iron_bars", "_slab", "_stairs", "_wall", "every_tunnel:ceiling_cable", "every_tunnel:hanging_cable", "every_tunnel:puddle",
              "every_tunnel:metal_grating", "every_tunnel:drain_ladder", "minecraft:ladder", "every_tunnel:cage_lamp", "every_tunnel:catacomb_lamp", "every_tunnel:emergency_lamp", "every_tunnel:alarm_light", "_trapdoor",
              # phase 8's decoration with no collision (a player walks through it, and water goes round it)
              "every_tunnel:pipe", "every_tunnel:cable_tray", "every_tunnel:valve_wheel", "every_tunnel:pressure_gauge", "every_tunnel:rust_stain",
+             # phase 11: the service lift's fittings (Chapter 1's cabin) and its floor indicator
+             "every_tunnel:moving_pad", "every_tunnel:handrail", "every_tunnel:elevator_buttons", "every_tunnel:lift_indicator",
              "every_tunnel:stain", "every_tunnel:wall_sconce", "every_tunnel:electrical_panel", "every_tunnel:tool_board", "every_tunnel:first_aid_box",
              "every_tunnel:chalk_arrow", "every_tunnel:time_clock", "every_tunnel:loose_bricks", "every_tunnel:mattress", "every_tunnel:tin_cans",
              "every_tunnel:dead_flashlight", "every_tunnel:wooden_chair", "every_tunnel:leaning_broom",
@@ -333,13 +335,14 @@ class Level:
 
     def feature_prop(self, f, s):
         """A block of furniture or a sign standing in a space's air: `at` [x, z], `dy` blocks over the space's floor there, the `block`;
-        `text` (a lang key) and `style` if it is a wall_text. Like a rail, it is no longer air."""
+        `text` (a lang key) and `style` if it is a wall_text. Like a rail, it is no longer air (unless it is `passable`)."""
         x, z = f["at"]
         c = (x, s.floor_at(x, z) + f.get("dy", 0), z)
         if c not in self.air:
             self.problems.append(f"prop in {s.id} at {c}: no air there")
             return
-        self.remove_air(c, s.id)
+        if not f.get("passable"):             # `passable`: a fitting with no collision (a pad, a rail on a wall): the cell stays air to walk through and stand in
+            self.remove_air(c, s.id)
         self.blocks[c] = f["block"]
         if "text" in f:
             entry = {"at": list(c), "text": f["text"], "style": f.get("style", "poster")}

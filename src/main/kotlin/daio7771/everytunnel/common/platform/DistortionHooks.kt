@@ -72,6 +72,7 @@ object DistortionHooks {
         val yaw: Float,
         val group: String,
         val harmless: Boolean = false,
+        val ignoresOnContact: Boolean = false,
     )
 
     private data class Sighting(val player: UUID, val position: Position, val tick: Long)
@@ -180,6 +181,7 @@ object DistortionHooks {
                             group = post.group
                             levelId = post.levelId
                             harmless = post.harmless
+                            ignoresOnContact = post.ignoresOnContact
                         }
                     }
                 }
@@ -330,11 +332,12 @@ object DistortionHooks {
     /**
      * Three Hunters ([what] [HUNTERS_TAG]) or a Junior ([JUNIOR_TAG]) put in at [position], for once (no post:
      * a death in their level clears them): the chemical room's alarm ([ChemicalHooks]). A chapter's own level (not a [LevelDefinition])
-     * puts its groups in this way, under a [levelId] of its own, and puts them back with [discard].
+     * puts its groups in this way, under a [levelId] of its own, and puts them back with [discard]. [ignoresOnContact] ([HunterEntity.ignoresOnContact]): the
+     * Hunters run at a player as usual but, once they reach one, do nothing to them and ignore them (Chapter 2 Level 3's garage 5).
      */
-    fun putIn(world: ServerWorld, what: String, position: Position, yaw: Float, levelId: String?) {
+    fun putIn(world: ServerWorld, what: String, position: Position, yaw: Float, levelId: String?, ignoresOnContact: Boolean = false) {
         val kind = if (what == HUNTERS_TAG) Kind.HUNTERS else Kind.JUNIOR
-        spawn(world, Post(kind, levelId, world.registryKey, position, yaw, "$ONCE_GROUP${++onceSpawns}"))
+        spawn(world, Post(kind, levelId, world.registryKey, position, yaw, "$ONCE_GROUP${++onceSpawns}", ignoresOnContact = ignoresOnContact))
     }
 
     // --- helpers -----------------------------------------------------------------------

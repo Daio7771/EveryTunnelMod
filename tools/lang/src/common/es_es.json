@@ -58,6 +58,10 @@
   "menu.every_tunnel.spoiler.line2": "Jugarlo antes revela cómo termina el Capítulo 1.",
   "menu.every_tunnel.spoiler.play": "JUGAR IGUAL",
   "menu.every_tunnel.spoiler.back": "VOLVER",
+  "menu.every_tunnel.notice.title": "AVISO",
+  "menu.every_tunnel.notice.flashing": "Este juego contiene luces parpadeantes, ruidos fuertes repentinos y sustos. Si tienes epilepsia o eres sensible a las luces parpadeantes, juega con precaución o no juegues.",
+  "menu.every_tunnel.notice.development": "Every Tunnel es un producto en desarrollo que aún no ha acabado de pulir todo el juego.",
+  "menu.every_tunnel.notice.prompt": "Pulsa cualquier tecla para continuar",
   "menu.every_tunnel.continue": "CONTINUAR",
   "menu.every_tunnel.options": "OPCIONES",
   "menu.every_tunnel.guide": "GUÍA",
@@ -390,5 +394,6 @@
   "achievement.every_tunnel.guard_note": "Revisión salarial",
   "achievement.every_tunnel.guard_note.description": "Leíste una nota de una sala que antes no estaba.",
   "achievement.every_tunnel.every_final": "Every Final",
-  "achievement.every_tunnel.every_final.description": "Saliste antes del despacho del Director. El título lo recordó."
+  "achievement.every_tunnel.every_final.description": "Saliste antes del despacho del Director. El título lo recordó.",
+  "message.every_tunnel.skip_scene_hold": "Mantén %s para saltar"
 }

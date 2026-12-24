@@ -65,6 +65,7 @@
   {"id":"lift_coworker","pos":[964.5,88,1362.5],"yaw":180},
   {"id":"lift_worker_b","pos":[967.5,88,1362.5],"yaw":180},
   {"id":"lift_player","pos":[965.5,88,1361.5],"yaw":180},
+  {"id":"lift_indicator","pos":[967.85,90.5,1360.5],"yaw":0},
   {"id":"lift_gate","pos":[965.5,89,1359.0],"yaw":0},
   {"id":"chapter_end","pos":[966.5,88,1361.5],"yaw":180},
   {"id":"pipe_burst","pos":[1087.5,63,1377.5],"yaw":0},

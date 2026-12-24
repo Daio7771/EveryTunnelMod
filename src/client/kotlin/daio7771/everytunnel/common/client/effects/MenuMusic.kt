@@ -3,6 +3,7 @@ package daio7771.everytunnel.common.client.effects
 import daio7771.everytunnel.common.EveryTunnel
 import daio7771.everytunnel.common.client.screen.LoadingCover
 import daio7771.everytunnel.common.client.screen.MainMenuScreen
+import daio7771.everytunnel.common.client.screen.StartupNoticeScreen
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
 import net.minecraft.client.MinecraftClient
 import net.minecraft.client.sound.MovingSoundInstance
@@ -69,7 +70,9 @@ object MenuMusic {
     }
 
     private fun tick(client: MinecraftClient) {
-        val inMenus = client.world == null && !MainMenuScreen.vanillaShown && !LoadingCover.active
+        // Silent behind the warning that goes before the menu ([StartupNoticeScreen]).
+        val inMenus = client.world == null && client.currentScreen !is StartupNoticeScreen &&
+            !MainMenuScreen.vanillaShown && !LoadingCover.active
         val sounds = client.soundManager
         if (!inMenus) {
             playing?.let { sounds.stop(it) }

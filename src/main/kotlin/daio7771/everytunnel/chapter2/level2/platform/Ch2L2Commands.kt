@@ -4,6 +4,7 @@ import com.mojang.brigadier.arguments.IntegerArgumentType
 import com.mojang.brigadier.arguments.StringArgumentType
 import com.mojang.brigadier.context.CommandContext
 import com.mojang.brigadier.suggestion.SuggestionProvider
+import daio7771.everytunnel.chapter2.level1.platform.Ch2L1
 import daio7771.everytunnel.chapter2.level2.core.Ch2L2Event
 import daio7771.everytunnel.chapter2.level2.core.Ch2L2State
 import daio7771.everytunnel.chapter2.platform.Ch2Progress
@@ -24,8 +25,8 @@ import net.minecraft.util.Identifier
  * (`/et ch2 l1 ...`), under the same `/et` (Brigadier joins the two trees).
  *
  * - `/et ch2 l2 enter`: you begin the level as if you had come down Level 1's manhole ([Ch2L2.enter]): built if it is not, your
- *   pockets emptied, the resources of `level.json`, at `sealed_entry`, its first checkpoint taken. `/et ch2 l2 leave` ends it (the
- *   saved game stays).
+ *   pockets emptied, the resources of `level.json`, at `sealed_entry`, its first checkpoint taken. If you were playing Level 1, you
+ *   are out of it ([Ch2L1.leave]). `/et ch2 l2 leave` ends it (the saved game stays).
  * - `/et ch2 l2 state`: your state, the last checkpoint and the state it saved, the flood's stage and where you are in each encounter;
  *   `state <state>` puts you in another one (every system of the level is told, as if you had got there by playing).
  * - `/et ch2 l2 skip`: on to the next state; `skip <event>` past an encounter (`hunters`, `creature`, `guard`, `flood`).
@@ -41,7 +42,7 @@ import net.minecraft.util.Identifier
  *   again to turn it off ([Ch2L2Guard]). `skip guard` runs its finish at once; `reset guard` puts the wall whole again at the vestibule.
  * - `/et ch2 l2 flood <0|1|2|3>`: the water at once to that stage, whatever your state (0 drains it); `skip flood` fills all three and
  *   shuts the station's door, `reset flood` drains it and opens the vestibule's gate again at the collector ([Ch2L2FloodRun]).
- *   `/et ch2 l2 ending` plays the ending (fade, card, main menu; the level is finished only if you are in the reunion or past it) ([Ch2L2Ending]).
+ *   `/et ch2 l2 ending` plays the ending (the fade, then Level 3; Level 2 is finished only if you are in the reunion or past it) ([Ch2L2Ending]).
  * - `/et ch2 l2 maw`: Stone Maw's fight (phase 6.1): its phase, pillars broken and mode; `maw hit` counts a hit, `maw kill` breaks the pillars at once (the ceiling comes down, the escape begins), `maw pillar <n>` damages pillar n once. `skip maw`
  *   runs its death's end at once, `reset maw` puts the fight back at its start. `/et ch2 l2 reunion` plays the reunion (you are put at its spot) ([Ch2L2Maw], [Ch2L2Reunion]).
  * - `/et ch2 l2 perf`: what the level costs where you stand (phase 7): its entities by type (more than one where only one belongs is flagged), the
@@ -69,7 +70,7 @@ object Ch2L2Commands {
 
     fun register() {
         CommandRegistrationCallback.EVENT.register { dispatcher, _, _ ->
-            if (!DevWorlds.enabled) return@register
+            if (!DevWorlds.commands) return@register
             dispatcher.register(
                 CommandManager.literal("et")
                     .requires { it.hasPermissionLevel(2) }
@@ -141,6 +142,8 @@ object Ch2L2Commands {
             reply(context, why)
             return 0
         }
+        // Out of Level 1, as after its manhole: its rules, which come first (nothing hurts, no bars, no flashlight), would stay.
+        if (Ch2L1.active(player)) Ch2L1.leave(player)
         reply(context, "Into the catacombs (built first if they are not).")
         return 1
     }
@@ -268,7 +271,7 @@ object Ch2L2Commands {
             reply(context, "The ending is playing already.")
             return 0
         }
-        reply(context, "The ending: the fade, the card, the menu.${if (Ch2L2.state(player) < Ch2L2State.REUNION) " (You are before the reunion: the level does not finish.)" else ""}")
+        reply(context, "The ending: the fade, then Level 3.${if (Ch2L2.state(player) < Ch2L2State.REUNION) " (You are before the reunion: the level does not finish.)" else ""}")
         return 1
     }
 
@@ -397,7 +400,7 @@ object Ch2L2Commands {
         reply(context, "entities (${entities.size}): ${byType.entries.joinToString(", ") { "${it.key} ${it.value}" }.ifEmpty { "none" }}")
         val onlyOne = listOf(
             "Observant Guard" to entities.count { it is ObservantGuardEntity },
-            "pump creature" to entities.count { it is VibrationCreatureEntity && !it.inFight },
+            "pump creature" to entities.count { it is VibrationCreatureEntity && !it.inFight && it.driver == null },
             "Stone Maw" to entities.count { it is VibrationCreatureEntity && it.inFight },
         ).filter { it.second > 1 }
         if (onlyOne.isNotEmpty()) reply(context, "  DUPLICATES: ${onlyOne.joinToString { "${it.first} x${it.second}" }}")

@@ -71,7 +71,7 @@ object Ch2L1Commands {
 
     fun register() {
         CommandRegistrationCallback.EVENT.register { dispatcher, _, _ ->
-            if (!DevWorlds.enabled) return@register
+            if (!DevWorlds.commands) return@register
             dispatcher.register(
                 CommandManager.literal("et")
                     .requires { it.hasPermissionLevel(2) }

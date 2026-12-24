@@ -45,7 +45,7 @@ registered in `platform.ModSounds`. Any of them can be tried with
 | Player | `player.heartbeat` (4 variations), `player.tinnitus`, `player.breathing_exhausted`, `player.drink` | synth / CC0 (breathing, gulps) |
 | The Pale man | `entity.pale_man.step`, `.step_run`, `entity.pale_man.breathing` | synth / CC0 (breathing) |
 | The Observer | `music.observer.approach`, `music.observer.chase` (no footsteps: his music gives him away); in the book phase `event.observer.tick` / `tock` (the library clock in the head, quicker as he nears) | synth |
-| Music | `music.menu`, `music.menu.chapter_2`, `music.credits.chapter_2`, `music.elevator`, `music.tension.pulse`, `.rising`, `.strings`, `music.chase`, `music.stinger.heard` | synth / CC BY (elevator) |
+| Music | `music.menu`, `music.menu.chapter_2`, `music.elevator`, `music.tension.pulse`, `.rising`, `.strings`, `music.chase`, `music.stinger.heard` | synth / CC BY (elevator) |
 | Events | `event.death`, `event.death.reveal` (the death screen's words coming up), `event.level_transition`, `event.observer.alert` (placeholder), `event.collapse` (Level 3's tunnel collapse) | synth |
 | Level 5 | `block.airlock.close`, `block.airlock.open` (the airlock's and the locked doors), `item.wrench.hit` (3 variations), `item.detector.click`, `.clicks`, `.crackle` (the detector, a Geiger counter: one count, two to four, six to twelve in a tick; 6 variations each), `event.lab.unlock` (the south route opening, far off), `block.fuse.insert`, `block.fuse.reject`, `block.fuse.power` (the fuse box), `block.breaker.dead` (the stairs' lever without power), `block.mixer.fill`, `block.mixer.run`, `block.grate.dissolve`, `event.lab.alarm` (the chemical puzzle), `event.lab.sting` (into the Lab hall), `block.terminal.key` (the computers), `block.camera.servo` (the anteroom's camera turning, 3 variations) | synth |
 | Level 5's lab | `ambient.lab.air` (loop: the air handling, ducts rushing softly, a fan, a low rumble), `ambient.lab.compressor` (a fridge's compressor off somewhere, starting or stopping), `ambient.lab.duct` (a sheet-steel duct popping and ticking, 4 variations); in layer 1's zones from the Lobby on, and in layer 2's with Level 3's far-off phone (`ambient.offices.phone`) as well (`ZONE_AMBIENCE` in `LEVEL_5`). The drain hatch opening is Level 3's `block.hatch.open`. Layer 1's lights, set into the ceiling, are silent; layer 2's hanging ones hum by themselves (`block.fluorescent.hum`). The entry corridor's game: `ambient.cloud_game.static` (loop: a monotone static, a dry hiss with a buzzing tone in it and crackles), heard from nowhere while its Cloud is about, its pitch rising towards the end (`DistortionEffect`) | synth |
@@ -55,6 +55,10 @@ registered in `platform.ModSounds`. Any of them can be tried with
 | Level 5's director | `voice.director.boss_01` to `boss_20` (his lines in the cinematic, subtitled by `cutscene/director.json`), `voice.director.loop_1` to `loop_6` (what he repeats afterwards); flat, under Voice/Speech, from `tools/sounds/common/voices.py` | ElevenLabs (see above) |
 | Chapter 2's prologue | `voice.prologue_01` to `prologue_04` (the scientist's four lines, subtitled by `cutscene/prologue.json`; flat, under Voice/Speech; ElevenLabs, from `tools/sounds/chapter2/prologue_voices.py`), `ambient.prologue.hum` (loop: the lights' hum, a fridge, the ventilation; flat, Ambient slider) and `music.prologue.drone` (loop: a low drone, two tones a semitone apart beating; its volume rises to the change), `event.prologue.crack` (3 variations: dry cracks of joints, a dull thump, a creak; one at each stage of his change), `music.prologue.reveal` (the Level 2 stinger's hit, as he becomes a Pale man) and `event.prologue.title` (one low blow under the typed title), all played by `client.cutscene.PrologueSound`, which also plays Level 1's `block.fluorescent.flicker`, `.off` and `.start` on the lights' beats and the Pale man's `entity.pale_man.breathing`; the radiation counter's Geiger clicks are Level 5's `item.detector.click`, `.clicks`, `.crackle`, played from the counter on the bench (positional, ever faster) | voices: AI voices, the rest synth |
 | Chapter 2, Level 1 | `voice.follow_01` to `follow_03` (the coworker asking the player to follow), `voice.meeting_01` to `meeting_15` (the meeting at the lockers: the coworker, and workers A and B in the `_a` and `_b` ones), `voice.rowan_loyal_a1` to `a6` (Rowan on the loudspeakers) and `voice.rowan_office_c1` to `c8` (Rowan in his office): 32 files, one sound event each, subtitled by `cutscene/ch2_l1_voices.json`; and `voice.basement_recording`, the basement terminal's easter egg, a voice reversed by the tool with an old tape's echo and grain, never subtitled; `rowan_loyal_*` come out of the ceiling speakers in Act 1 (`Ch2L1SpeakerHooks`, a loudspeaker filter baked in by the tool, heard all through a zone: `attenuation_distance` 48) after the chime `event.ch2l1.ding`, the other voices are not played yet, and `client.hud.Ch2L1Subtitles` shows the subtitles of any that plays, `/playsound` included; the tasks' sounds are `block.ch2l1.sweep` and `block.ch2l1.blip`; ElevenLabs, from `tools/sounds/chapter2/ch2_l1_voices.py` | voices: AI voices |
+| Chapter 2, Level 3 | `event.ch2l3.fall` (the lift's fall, one stereo track of 29.5 s played flat by the scene: the motor, Chapter 1's elevator song from the cab's speaker, the jolt, the creak (CC0 recording), string tension (the CC0 solo violin) and a heartbeat, the snap, the fall, the impact and the ringing into the wake; the companions' six lines are mixed in, from `tools/sounds/chapter2/ch2_l3_voices.py`, subtitled by `ElevatorFall.VOICES`; `catalog_ch2.FALL_STEMS`, reviewed with `fall_review.py`); `event.ch2l3.floor_crack` (1.5 s) and `event.ch2l3.floor_collapse` (3.0 s), the Ventilation's floor cracking and falling (F9a, placeholders; synthesized in `catalog_ch2.py`) | synth, CC0, the credited song, AI voices |
+| Chapter 2, Level 3 (offices) | `event.ch2l3.object_pickup` (a prop picked up: paper rustling), `event.ch2l3.loot_throw` (the Loot thrown: a swish of air), `event.ch2l3.loot_land` (the Loot landing, the lure's noise: metal bouncing on the floor, heard from 40 blocks) | CC0 (`paper_map_use`, `swish_*`, `metal_falling_*`, cut by `cc0_cuts.py`) |
+| Chapter 2, Level 3 (pillars) | `event.ch2l3.pillar_place` (an object set on its pillar: a soft heavy thud), `event.ch2l3.pillar_reject` (an object on the wrong pillar: a dull knock; its noise is the level's), `event.ch2l3.door_open` (the Big Door's mechanism, 6 s of deep rumble for its cinematic, from the door) | CC0 (`thud_*`, `wood_hit_*`, `hit_02`, `rumble_fx`, cut by `cc0_cuts.py`) |
+| Chapter 2, Level 3 (CRT screens) | `event.ch2l3.crt_on` (a screen switching on as it is used). **Pending: no sound file yet** (the event is registered and silent until one is cut or made) |
 
 ## Who plays what
 
@@ -123,31 +127,6 @@ slightly saturated sound, hiss, crackle and the odd pop. Played like Chapter 1's
 silence, again) by `MenuMusic` in Chapter 2's menu; peak -5.2 dB, about -16.8 LUFS. Only the
 rendered `.ogg` ships; the samples (`tools/sounds/common/soundfonts/`, sources and licenses in its
 `SOURCES.md`) do not.
-
-## Chapter 2's final credits
-
-`music.credits.chapter_2` (`credits_theme_ch2.py`), 6:06, the end of the game's timeline for full orchestra,
-organ, piano and solo violin. **Nothing plays it yet**: Chapter 2's credits do not exist; until then,
-`/playsound every_tunnel:music.credits.chapter_2 master @s`. It is built on the two menu themes, which share a home
-(D) and never reach it: Chapter 1's hangs on D major 7 with an E flat on top, Chapter 2's swerves to B flat. Here
-both arrive. The third theme is the Observant Guard's lament. Its parts, to time the credits by (running the file prints them,
-`BARS_AT` has them):
-
-| At | Part | What happens |
-|---|---|---|
-| 0:00 | Black | A heartbeat, a low D, Chapter 1's theme on the piano |
-| 0:34 | Waltz | Chapter 2's theme: the old piano and the solo violin, then strings and winds |
-| 1:11 | Descent | The lament over a string ostinato that keeps growing |
-| 1:52 | Battle | Chapter 2's theme by everyone; at 2:25 it swerves to B flat again |
-| 2:32 | Loss | The lament, solo violin and harp |
-| 2:58 | Light | Chapter 1's theme in D major, a horn alone, then strings; from 3:21 everything climbs |
-| 3:52 | Apotheosis | Both themes at once, with the organ |
-| 4:49 | The leading note | Everything held on the note both themes were left on, then silence |
-| 4:55 | The door | D major |
-| 5:18 | Home | Piano and violin; the E flat comes back and falls to D (last chord at 5:55) |
-
-The orchestra is VSCO 2 CE (CC0) through FluidSynth: `soundfonts/sfz2sf2.py` turns its WAV files and SFZ maps into
-SoundFonts. The hall and the mix are synthesized in the same file. Not a loop. Peak -1 dB, about -13 LUFS (Chapter 1's credits are at -10).
 
 ## Making and changing sounds
 

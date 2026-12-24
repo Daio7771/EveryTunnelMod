@@ -27,8 +27,8 @@ data class ResourceState(
     }
 }
 
-/** What the player did during one tick. [safe]: in a level without risk (`LevelDefinition.safe`). */
-data class ResourceInput(val sprinting: Boolean, val jumps: Int, val safe: Boolean = false)
+/** What the player did during one tick. [safe]: in a level without risk (`LevelDefinition.safe`). Jumping costs nothing, so it is not an input. */
+data class ResourceInput(val sprinting: Boolean, val safe: Boolean = false)
 
 /**
  * The state after one tick, the health damage to deal (0 if none), and whether the
@@ -48,7 +48,7 @@ enum class FoodEnergy { STARTED, WASTED }
 /**
  * Stamina, thirst and flashlight battery simulation.
  *
- * - Stamina drains while sprinting and per jump, and regenerates after a short
+ * - Stamina drains while sprinting (jumping is free), and regenerates after a short
  *   delay without use. At 0 the player is exhausted and cannot sprint until it
  *   recovers to a configured percentage.
  * - Thirst drains slowly all the time (faster while sprinting). When empty, the
@@ -115,12 +115,9 @@ object ResourceSystem {
         var cooldown = state.regenCooldown
         val energised = state.energySeconds > 0.0
         val energySeconds = (state.energySeconds - dtSeconds).coerceAtLeast(0.0)
-        val used = !input.safe && !energised && (input.sprinting || input.jumps > 0)
+        val used = !input.safe && !energised && input.sprinting
         if (used) {
-            if (input.sprinting) stamina -= s.sprintDrainPerSecond * dtSeconds
-            stamina -= s.jumpCost * input.jumps
-        }
-        if (used) {
+            stamina -= s.sprintDrainPerSecond * dtSeconds
             cooldown = s.regenDelaySeconds
         } else if (cooldown > 0.0) {
             cooldown = (cooldown - dtSeconds).coerceAtLeast(0.0)

@@ -26,8 +26,7 @@ import java.util.UUID
  *   [WorldRules] are active. The flashlight works in any game mode except Spectator
  *   in worlds with levels (see [FlashlightHooks.available]), but only drains the
  *   battery where the rules apply.
- * - Sprinting comes from the player's sprint flag; jumps from the vanilla jump
- *   statistic, which the server increments for every jump.
+ * - Sprinting comes from the player's sprint flag (jumping costs nothing).
  * - Empty thirst deals "dehydration" damage (vanilla `dryOut` damage source).
  * - In a safe level ([SafeLevelHooks]) thirst and the battery do not run down and sprinting costs
  *   nothing ([ResourceSystem]); the client is told, to dim those bars.
@@ -56,7 +55,6 @@ object ResourceHooks {
     private const val SAVE_ID = "every_tunnel_resources"
 
     // Server thread only.
-    private val jumps = JumpCounter()
     private val lastSent = HashMap<UUID, ResourceSyncPacket>()
     /** Players in a zone tagged [DEAD_BATTERY_TAG]. */
     private val inDark = HashSet<UUID>()
@@ -67,12 +65,10 @@ object ResourceHooks {
             if (!alive) ResourceSystem.reset(newPlayer.uuid)
         }
         ServerPlayConnectionEvents.DISCONNECT.register { handler, _ ->
-            jumps.forget(handler.player.uuid)
             lastSent.remove(handler.player.uuid)
             inDark.remove(handler.player.uuid)
         }
         ServerLifecycleEvents.SERVER_STOPPED.register {
-            jumps.clear()
             lastSent.clear()
             inDark.clear()
             ResourceSystem.clear()
@@ -90,7 +86,6 @@ object ResourceHooks {
         val config = ConfigManager.gameplay
         val save = saveData(server)
         for (player in server.playerManager.playerList) {
-            val jumpCount = jumps.jumpsSince(player)
             if (!appliesTo(player)) {
                 var state = ResourceSystem.stateOf(player.uuid, config)
                 if (state.flashlightOn && !FlashlightHooks.available(player)) {
@@ -106,7 +101,7 @@ object ResourceHooks {
             val noSprint = NO_SPRINT_TAG in tags
             if (noSprint) player.isSprinting = false
             darkness(player, DEAD_BATTERY_TAG in tags, config)
-            val input = ResourceInput(player.isSprinting, jumpCount, safe)
+            val input = ResourceInput(player.isSprinting, safe)
             val step = ResourceSystem.tick(player.uuid, input, TICK_SECONDS, config)
             save.markDirty()
 

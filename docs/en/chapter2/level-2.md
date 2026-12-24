@@ -9,7 +9,7 @@ pumping station and the exit. It is built in phases (1 to 8; phase 8 is lighting
 `chapter-2/level-1`, pushed only to the remote `private`) until Levels 1 and 2 of the chapter are published. **Where it stands: phase 7,
 the integral review.** It is reached down Level 1's manhole and walked from the entry to the exit with the survival
 bars, dying brings the player back to the last checkpoint, and the menu's Chapter 2 continues it; the first stretch has its enemies,
-resources and documents, the pump room has its creature and its pump, the vestibule and maintenance room have the Guard and its traps, and the way on to the exit floods in three stages and ends at a heavy door that opens on Stone Maw's last stand (phase 6.1), the reunion with the coworker and worker B and "TO BE CONTINUED".
+resources and documents, the pump room has its creature and its pump, the vestibule and maintenance room have the Guard and its traps, and the way on to the exit floods in three stages and ends at a heavy door that opens on Stone Maw's last stand (phase 6.1), the reunion with the coworker and worker B and the service lift up into Level 3.
 
 Its code is under `daio7771.everytunnel.chapter2.level2` (`core`, plain Kotlin, and `platform`), apart from the base game, which never
 names it (see [Architecture](../common/architecture.md#chapters)). Its named places use Level 1's format (`level1.core.Ch2L1AnchorsParser`); its map
@@ -48,7 +48,7 @@ player on to its state, never back:
 | `MAW_ESCAPE` | The last pillar is down and Stone Maw crushed: the arena caves in (phase 9) | the third pillar breaking |
 | `MAW_DEAD` | The far door slammed behind the player: the way to the reunion room | leaving the arena by the far door (or `skip maw`) |
 | `REUNION` | The reunion with the coworker and worker B is playing, then the walk to the lift | the middle of the reunion room |
-| `DONE` | The gate shut and the motor ran: the card, then the menu | the lift's end |
+| `DONE` | The doors shut and the motor started: the lift's fall, then Level 3 | the lift's end |
 
 The six **encounters** (`Ch2L2Event`) are runs of states: `hunters` (`GALLERIES`), `creature` (`PUMP_ROOM`), `guard` (`GUARD_APPEARS` to
 `GUARD_FIGHT`), `flood` (`FLOOD_1` to `FLOOD_3`), `maw` (`MAW` to `MAW_ESCAPE`) and `reunion` (`REUNION`). The flood's stage is the state's (0 before it, 3 from the third on). Each later phase
@@ -72,7 +72,8 @@ keeps the way back to Chapter 1 (`Ch2Return`), and puts the player at the last c
 things, full of health and resources. Leaving the world anywhere in Level 2 gives Chapter 1 back as it was (place, things, health,
 stamina, thirst and battery) and keeps the saved game. Ctrl+Shift+D in Chapter 2's menu erases it (after asking), and NEW GAME is
 back; a NEW GAME of Chapter 2, or a new game of Chapter 1, forgets it too. Level 1 is still played in one go: there is nothing to continue
-until Level 2's first checkpoint.
+until Level 2's first checkpoint. With Level 3 saved (once the player is awake in its reception), CONTINUE goes to Level 3 instead;
+with Level 2 saved at `chapter_end`, it stands the player in the lift and the fall plays again (`Chapter2.continueGame`).
 
 ## Hunters, loot and documents
 
@@ -156,10 +157,20 @@ nothing lethal but vanilla drowning; the route always stays over each stage (the
   gates as they go. `/et ch2 l2 flood <0|1|2|3>` sets the water at once for testing.
 - **The exit door** is the gate `exit_hatch` (shut as built, on the exit room's west wall): from `STATION` on, walking into `zone_exit_door`
   (nested in `zone_level_exit`) plays `event.ch2l2.exit_door` and opens it for good (`Ch2L2Maw`, `maw.exit_door`); the corridor beyond leads to the arena.
-- **The ending** (`Ch2L2Ending`, `ending` in `level.json`) is no longer at the door: it starts in the lift (below). The client
-  (`Ch2L2EndingOverlay`) fades to black over `fade_seconds`, shows "TO BE CONTINUED" (`every_tunnel.ch2.l2.ending.continued`) for
-  `card_seconds` and leaves for the main menu. The first time it also sets `DONE` and saves the `chapter_end` checkpoint (anchor `chapter_end`,
-  in the lift, phase 9): CONTINUE stands there with the whole flood in place. `/et ch2 l2 ending` plays it for testing.
+- **The ending** (`Ch2L2Ending`, `ending` in `level.json`) is no longer at the door: it starts in the lift (below), when its motor
+  starts, as the lift's fall (`Ch2L2Scenes.FALL`, `chapter2.core.ElevatorFall`; Chapter 2 Level 3's elevator plan): a first-person
+  cinematic that can be skipped, black at its impact; in that black `Chapter2` takes the player on into Level 3, The Archives
+  (`Ch2L3.enter`), where they wake (`Ch2L3Wake`). If the client cannot play it, the screen only fades to black over `fade_seconds`. The
+  first time it also sets `DONE` and saves the `chapter_end` checkpoint (anchor `chapter_end`, in the lift, phase 9): with it saved and
+  Level 3 not saved, CONTINUE plays the fall again. The "TO BE CONTINUED" card (`card_seconds`, `text`, `Ch2L2EndingOverlay`) is unused until Level 3's
+  final card. `/et ch2 l2 ending` plays the ending for testing.
+  The fall (29.5 s of sound, `event.ch2l3.fall`): a calm ascent (no shake, the companions still, the indicator B4, B3, B2 and Chapter 1's
+  elevator song from the ceiling speaker); at 8 s the jolt (the song dies, the lamps flicker, string tension and a heartbeat begin, the
+  companions look at the player and tremble and speak: AI voices mixed into the track, subtitled); the creaking (eyes on the ceiling);
+  at 15 s the snap (the companions cower, `Ch2L1Pose.COWERING`; the indicator races down to floors that do not exist, `--`; sparks
+  past the gate); black at the impact (22 s), the ears ringing. The floor indicator is the block `lift_indicator` (`LiftIndicatorBlock`,
+  anchor `lift_indicator`); once the fall is over the cab is put back as built. The wake in Level 3 (14 s) opens on 4 s more of black,
+  then the eyes blink open lying on the floor, the head turns, the player sits up and stands, and the title "THE ARCHIVES" is typed.
 
 The generator reports the quiet walk from just inside the station's door (`station_door_in`) to the exit's door: 52 blocks, about 12 s (phase 7: the
 exit corridor is a dog-leg, west, south, west, north, west; both doors stayed where they were), and `checks.py` fails under 50.
@@ -204,7 +215,7 @@ stub Stone Maw comes out of, grated by the gate `maw_pipe_mouth`) and `reunion` 
   player's eyes to whoever speaks (`reunion.lines`: who, lang key under `reunion.text`, optional sound, seconds). The NPCs talk with their hands,
   listen, glance at the door now and then; the scene ends after the last line and the player has control again while the two set off (phase 9, `reunion.lead`): the coworker opens Level 3's door (`l3_door`)
   and they lead along the corridor (`lead_1..3`, at `lead.speed`, the player's own walking pace; the second worker walks the coworker's line a few steps behind, never beside them, a turn and a short flight up), stopping to look back when the player is more than `wait_distance` behind; they go into the
-  lift (`lift_room`, `lift_coworker`, `lift_worker_b`) and face its gate. When the player is in `zone_lift` the gate shuts (`event.ch2l2.lift_gate`), after `gate_pause_seconds` the motor runs
+  lift (`lift_room`, `lift_coworker`, `lift_worker_b`) and face its gate. When the player is in `zone_lift` the gate (two steel sheets, Chapter 1's `elevator_door`, shut) shuts (`event.ch2l2.lift_gate`), after `gate_pause_seconds` the motor runs
   (`event.ch2l2.lift_motor`, shaking) and the ending begins. The scene's skip is `Ch2L2Reunion.finish`: the same lead. The lines are the user's (ElevenLabs voices, `tools/sounds/chapter2/ch2_l2_voices.py`, `voice.reunion_*`): four so far (coworker, coworker, worker B,
   coworker), their subtitles in `tools/lang/src/chapter2`; with no lines the scene is a short silent one.
 - **Starts** (entering, a death, CONTINUE, `reset maw`): everything as the state wants it: the fight over, the gates, the pieces out of the pockets,
@@ -278,7 +289,7 @@ from two heights: from the galleries' balcony (M) and from the station's broken 
 |---|---|
 | `origin`, `dimension`, `seed` | Where plan cell 0, 0, 0 goes in the world (1024, 64, 1280, south of Level 1's), and the seed of every detail of the look |
 | `levels` | The four heights by name |
-| `styles` | The looks: `masonry` (the old catacombs: Chapter 2's own dark damp brick `catacomb_*`, cracked, saltpetre-stained and tide-lined at the foot of the walls, a brick vault, flagstones, empty niches, puddles), `drain` (the factory's drainage: Level 5's drain blocks, which the world's resource pack re-skins as stained concrete, puddles), `machine`. Each gives the shell's roles (wall, dado, floor, ceiling) one block or a weighted mix |
+| `styles` | The looks: `masonry` (the old catacombs: Chapter 2's own dark damp brick `catacomb_*`, cracked, saltpetre-stained and tide-lined at the foot of the walls, a brick vault, flagstones, empty niches, puddles), `drain` (the factory's drainage: Level 5's drain blocks, which the world's resource pack re-skins as stained concrete, puddles), `machine`, `service_lift` (the lift's own cab: Chapter 2's `service_lift_wall` dark olive freight steel with seams, rivets and rust, `service_lift_floor` worn checker plate, `service_lift_ceiling` dull ribbed sheet steel; it wins every shared wall, so the cab keeps its look; its fittings are Chapter 1's service-elevator ones as `passable` props: moving pads on the west wall, a handrail and the button panel on the east wall, plus Level 2's own floor indicator). Each gives the shell's roles (wall, dado, floor, ceiling) one block or a weighted mix |
 | `spaces` | Each space: its boxes, floor (a height or a number), air's height, style, lamps (`ceiling`; `cable`, work bulbs hung from a cable along the vault; `wall`, lamps on the walls over each standing surface; the `lamp_gaps` leave some bulbs out, flickering or dead, by seed, but never near an anchor); a `ramp` makes a flight of stairs of a whole space (the stairs down from the entry, the gallery up to the station) |
 | `links` | Spaces whose air simply meets (a balcony over the shaft, the stairs and the corridors) |
 | `openings` | Passages through a wall one block thick: arches, a window of bars, and the **gate** (`vestibule_gate`) with a block for each of its states |
@@ -376,7 +387,7 @@ anchors, and what is wrong is reported (`/et reload`).
 
 | Command | What it does |
 |---|---|
-| `/et ch2 l2 enter` | Begins the level as down Level 1's manhole: built if it is not, pockets emptied, `start`'s resources, at `sealed_entry`, its checkpoint taken. Without the way back to Chapter 1 (leaving the world keeps you there) |
+| `/et ch2 l2 enter` | Begins the level as down Level 1's manhole: built if it is not, pockets emptied, `start`'s resources, at `sealed_entry`, its checkpoint taken. If you were playing Level 1, you are out of it. Without the way back to Chapter 1 (leaving the world keeps you there) |
 | `/et ch2 l2 leave` | Out of the level: the rest of the game's rules apply again; the saved game stays |
 | `/et ch2 l2 state` | Your state, the last checkpoint and the state it saved, the flood's stage, each encounter (`ahead`, `now`, `past`), the counters |
 | `/et ch2 l2 state <state>` | Puts you in a state (every system of the level is told, as if you had got there by playing) |
@@ -389,13 +400,13 @@ anchors, and what is wrong is reported (`/et reload`).
 | `/et ch2 l2 creature state` / `pump` | The creature's brain (state, target, speed in blocks a second) or the pump's cycle (phase, tick, masking) in the action bar; again to turn it off |
 | `/et ch2 l2 guard` | The Guard's fight (phase, stuns, each trap: S spent, C charging, A armed) in the action bar; again to turn it off. `skip guard` runs its finish at once, `reset guard` puts the wall whole again |
 | `/et ch2 l2 flood <0\|1\|2\|3>` | The flood's water at once to that stage (0 drains it), whatever your state; `skip flood` fills all of it and shuts the station's door, `reset flood` drains it and opens the vestibule's gate again |
-| `/et ch2 l2 ending` | Plays the ending (fade, "TO BE CONTINUED", main menu); the level finishes only if you are in the reunion or past it |
+| `/et ch2 l2 ending` | Plays the ending (the lift's fall, then Level 3); Level 2 finishes only if you are in the reunion or past it |
 | `/et ch2 l2 maw` / `maw hit` / `maw kill` / `maw pillar <n>` | Stone Maw's fight in the chat (phase, pillars broken, mode) / counts a hit / breaks the remaining pillars at once (the collapse and the escape) / damages pillar n once. `skip maw` runs the end of the escape, `reset maw` puts the fight back at its start |
 | `/et ch2 l2 reunion` | You are put at the reunion room's spot and the reunion plays |
 | `/et ch2 l2 perf` | What the level costs in your world (phase 7): its entities by type (a second Guard, creature, Maw or reunion NPC is flagged `DUPLICATES`), the flood's water cells, the lamps by mode, and the mean and worst ms a server tick spends on the level's own handlers over the last 100 ticks, by handler |
 | `/et ch2 l2 anchors` | Every anchor and zone with its coordinates, the provisional ones marked |
 | `/et ch2 l2 goto <anchor>` | Builds the level if it is not, then takes you to a place (`sealed_entry` ... `level_exit`, `trap_1`...) or to the middle of a zone (`zone_<place>`) |
-| `/et reload` | Reads Level 1's and Level 2's data again and says what is wrong |
+| `/et reload` | Reads the data of Chapter 2's Levels 1 to 3 again and says what is wrong |
 
 ## Tests
 

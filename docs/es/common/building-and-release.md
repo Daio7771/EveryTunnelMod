@@ -15,6 +15,7 @@
 |---|---|
 | `./gradlew build` | Compila, ejecuta los tests unitarios, crea el jar en `build/libs/` |
 | `./gradlew test` | Solo los tests unitarios |
+| `./gradlew build -PtestBuild` | Un jar de pruebas (el que hace el CI): lleva activados los comandos de depuración (`/everytunnel ...`, `/et ...`) (`DevWorlds.commands`); sin trucos, Abrir en LAN con trucos activados para usarlos. Lleva también el menú de pruebas del Capítulo 2 (F8: botones para ir a un nivel, saltar adelante y dar objetos de supervivencia; `chapter2.client.Ch2HackMenuScreen`). Una release se compila sin él |
 | `./gradlew runClient` | El juego, en el menú principal |
 | `./gradlew runClientMapWorld` | Directo a `noname_complex` (quick play). Falla enseguida si falta el mundo o su datapack |
 | `./gradlew runClientDevWorld` | Directo a `dev_flat`, el mundo plano de pruebas |
@@ -53,7 +54,7 @@ con todo menos Fabric Loader, LambDynamicLights y Cardinal Components:
 |---|---|
 | El mod | `remapJar` |
 | Fabric API, Fabric Language Kotlin, GeckoLib | jar-in-jar (`include`); Fabric Loader usa una copia más nueva si el jugador tiene una |
-| El mundo del mapa | `packMapWorld` comprime `run/saves/noname_complex` en `every_tunnel/world/noname_complex.zip` |
+| El mundo del mapa | `packMapWorld` comprime `run/saves/noname_complex` en `every_tunnel/world/noname_complex.zip`. Sin ese mundo (el CI, un clon nuevo), `python3 tools/map/common/world_template.py` lo crea desde `tools/map/common/world_template/` (su `level.dat`: Superflat, sin jugador; `--from <level.dat>` lo rehace) y luego `map_generator.py` instala sus niveles; no lleva regiones, el mod construye los niveles al abrirlo. El CI (`.github/workflows/build.yml`) hace ambas cosas |
 | La guía del jugador | `copyGuide` copia `docs/<idioma>/guide/*.md` en `assets/every_tunnel/guide/<idioma>/` |
 | `LICENSE.txt`, `CREDITS.md` | Renombrados con el nombre del mod; el crédito CC BY tiene que viajar con el mod, y los créditos listan las librerías incluidas |
 
@@ -62,7 +63,7 @@ con todo menos Fabric Loader, LambDynamicLights y Cardinal Components:
 (`data/every_tunnel_*`), `data/chunks.dat` (chunks forzados), los mobs y objetos guardados
 (`entities/`: sin el registro del mod de que ya lo generó, un Observer empaquetado sería un
 segundo) y los archivos sueltos en `datapacks/`. Empaqueta el mundo tal como
-está **en ese momento**, así que construye el mapa antes (y vacía los dos niveles del Chapter 2 con `/et ch2 l1 unbuild` y `/et ch2 l2 unbuild`: sus archivos de región viajarían en el zip). Sin ese mundo (un clon nuevo del
+está **en ese momento**, así que construye el mapa antes (y vacía los Niveles 1 y 2 del Chapter 2 con `/et ch2 l1 unbuild` y `/et ch2 l2 unbuild`: sus archivos de región viajarían en el zip; el Nivel 3 aún no tiene `unbuild`, así que no entres en él en el mundo que vayas a empaquetar). Sin ese mundo (un clon nuevo del
 repositorio), el jar simplemente no lleva mapa.
 
 No van dentro, por licencias:
@@ -100,7 +101,7 @@ Al subir:
 
 | Campo | Valor |
 |---|---|
-| Summary (la línea bajo el nombre) | `You are the new night-shift security guard of the Noname Complex, an abandoned underground facility. Chapter 1 is complete; the Chapter 2 demo adds a factory and the catacombs below.` |
+| Summary (la línea bajo el nombre) | `You are the new night-shift security guard of the Noname Complex, an abandoned underground facility. Two complete chapters of psychological horror, where sound is the game.` |
 | Icono del proyecto | `docs/media/logo.png` (512×512) |
 | Versión del juego | 1.20.1 |
 | Mod loader | Fabric |
@@ -111,7 +112,7 @@ Al subir:
 | Licencia | All Rights Reserved. El crédito CC BY 4.0 de la música debe seguir en la descripción |
 | Source | https://github.com/Daio7771/EveryTunnelMod |
 | Issues | https://github.com/Daio7771/EveryTunnelMod/issues |
-| Archivo | El jar de release (`everytunnerBuild`), nombre visible `Every Tunnel <versión>` (p. ej. `Every Tunnel 2.0.0-demo`), tipo **Beta** o **Release**: se decide al publicar (ver abajo) |
+| Archivo | El jar de release (`everytunnerBuild`), nombre visible `Every Tunnel Beta v<número>` (p. ej. `Every Tunnel Beta v2.1`), tipo **Beta** (ver abajo) |
 | Changelog del archivo | Qué cambió en esta versión, para jugadores |
 
 El mismo jar va a las [Releases](https://github.com/Daio7771/EveryTunnelMod/releases) del
@@ -132,7 +133,7 @@ Todas en `gradle.properties`:
 | Cardinal Components | 5.2.3 |
 | Sound Physics Remastered (desarrollo) | fabric-1.20.1-1.5.1 |
 | Sodium / Iris / Indium (desarrollo) | 0.5.13 / 1.7.6 / 1.0.36 |
-| Versión del mod | `mod_version` (2.0.0-demo; el menú principal muestra "v2.0.0-demo": la línea es `menu.every_tunnel.version`, que recibe la versión) |
+| Versión del mod | `mod_version` (2.1-beta; el menú principal muestra "v2.1-beta": la línea es `menu.every_tunnel.version`, que recibe la versión) |
 
 ## Preguntas abiertas del release
 
@@ -140,8 +141,7 @@ Decidido: el registro `[playtest]` sigue activo (ayuda con los issues de GitHub)
 packs recomendados son Complementary Reimagined, Bliss Shaders y Photon Shaders (probados),
 aunque cualquier shader pack funciona.
 
-Por decidir: el tipo de release en CurseForge. La 2.0.0-demo (Capítulo 1 completo más la demo
-del Capítulo 2) es la primera **Beta**; pasar a **Release** cuando un jar haya pasado una prueba en instancia limpia (una instancia nueva
+Tipo de release en CurseForge: la 2.1-beta (los dos capítulos completos) es **Beta**; pasar a **Release** cuando un jar haya pasado una prueba en instancia limpia (una instancia nueva
 del launcher con solo LambDynamicLights y Cardinal Components) y hayan vuelto los logs de unos
 cuantos jugadores sin errores del mod. También abierto: el aviso del resource pack del mundo, y
 si el jar aún necesita las regiones preconstruidas (el mapa se reconstruye al abrir de todos

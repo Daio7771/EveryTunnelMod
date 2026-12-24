@@ -1,0 +1,4548 @@
+{
+ "_doc": "Chapter 2, Level 4 (the final level), phase F1: the prototype of the map from the user's drawing (SALIDA_DEL_GRAN_TESERACTO), in plan coordinates (x east, z south, y up, the dock's floor at y 0, the bunker's at y -10). A space's box is [x0, z0, x1, z1] with the far ends left out. Blocks are vanilla stand-ins: the level's own blocks come in F1 step 2 (decoration). Everything here is mutable: the bunker below the dock is a first proposal, not yet drawn.",
+ "origin": [
+  1024,
+  64,
+  1792
+ ],
+ "dimension": "minecraft:overworld",
+ "seed": 4,
+ "styles": {
+  "dock": {
+   "_doc": "The loading dock and the warehouse: poured concrete floor, painted dado, corrugated cladding, steel decking; the mod's own blocks (generate.py, dock_*).",
+   "floor": "every_tunnel:dock_floor",
+   "dado": "every_tunnel:dock_wall",
+   "trim": "every_tunnel:dock_wall",
+   "upper": "every_tunnel:dock_wall_upper",
+   "ceiling": "every_tunnel:dock_ceiling",
+   "light": {
+    "level": 4,
+    "spacing": 7
+   }
+  },
+  "office": {
+   "_doc": "The offices of 1997: dark carpet tiles, a green wainscot, cream walls, white ceiling tiles; the mod's own blocks (generate.py, office97_*). Fluorescent fixtures come from decor (level.py).",
+   "floor": "every_tunnel:office97_carpet",
+   "dado": "every_tunnel:office97_trim",
+   "trim": "every_tunnel:office97_wall",
+   "upper": "every_tunnel:office97_wall",
+   "ceiling": "every_tunnel:office97_ceiling",
+   "light": {
+    "level": 4,
+    "spacing": 4
+   }
+  },
+  "bunker": {
+   "_doc": "The military bunker under the dock (its stairs and hall): chequer plate, olive paint along the foot of the walls, stained concrete.",
+   "floor": "every_tunnel:bunker_floor",
+   "dado": "every_tunnel:bunker_dado",
+   "trim": "every_tunnel:bunker_trim",
+   "upper": "every_tunnel:bunker_concrete",
+   "ceiling": "every_tunnel:bunker_concrete",
+   "light": {
+    "level": 4,
+    "spacing": 4
+   }
+  },
+  "lab": {
+   "_doc": "The clinical rooms behind Rowan's house: survivors' corridor, conservation chamber and the doors to the studio (the arena's tiles and panels, cold light).",
+   "floor": "every_tunnel:arena_tile",
+   "dado": "every_tunnel:arena_wall",
+   "trim": "every_tunnel:metal_panel",
+   "upper": "every_tunnel:arena_wall",
+   "ceiling": "every_tunnel:arena_wall",
+   "light": {
+    "level": 4,
+    "spacing": 5
+   }
+  },
+  "house": {
+   "_doc": "Rowan's house (F5): a perfect home of 1997.",
+   "floor": "every_tunnel:house_parquet",
+   "dado": "every_tunnel:house_wallpaper",
+   "trim": "every_tunnel:house_wallpaper",
+   "upper": "every_tunnel:house_wallpaper",
+   "ceiling": "every_tunnel:house_ceiling",
+   "light": {
+    "level": 4,
+    "spacing": 4
+   }
+  },
+  "house_kitchen": {
+   "_doc": "Rowan's house (F5): a perfect home of 1997.",
+   "floor": "every_tunnel:house_tile",
+   "dado": "every_tunnel:house_wallpaper",
+   "trim": "every_tunnel:house_wallpaper",
+   "upper": "every_tunnel:house_wallpaper",
+   "ceiling": "every_tunnel:house_ceiling",
+   "light": {
+    "level": 4,
+    "spacing": 4
+   }
+  },
+  "house_bedroom": {
+   "_doc": "Rowan's house (F5): a perfect home of 1997.",
+   "floor": "every_tunnel:house_carpet",
+   "dado": "every_tunnel:house_wallpaper",
+   "trim": "every_tunnel:house_wallpaper",
+   "upper": "every_tunnel:house_wallpaper",
+   "ceiling": "every_tunnel:house_ceiling",
+   "light": {
+    "level": 4,
+    "spacing": 4
+   }
+  },
+  "pit": {
+   "_doc": "What lies under the living room's boards.",
+   "floor": "every_tunnel:pit_dirt",
+   "dado": "every_tunnel:pit_stone",
+   "trim": "every_tunnel:pit_stone",
+   "upper": "every_tunnel:pit_stone",
+   "ceiling": "every_tunnel:pit_stone",
+   "light": {
+    "level": 3,
+    "spacing": 5
+   }
+  },
+  "arena": {
+   "_doc": "The studio (Phase 8), a laboratory's arena: white tiles, padding along the foot of the walls, white panels above, cold light.",
+   "floor": "every_tunnel:arena_tile",
+   "dado": "every_tunnel:padded_panel",
+   "trim": "every_tunnel:hazard_steel",
+   "upper": "every_tunnel:arena_wall",
+   "ceiling": "every_tunnel:arena_wall",
+   "light": {
+    "level": 4,
+    "spacing": 5
+   }
+  }
+ },
+ "blocks": {
+  "platform": "minecraft:smooth_stone",
+  "shelf": "every_tunnel:dock_shelf",
+  "gate": "minecraft:iron_block",
+  "pillar": "every_tunnel:padded_panel",
+  "truck_body": "every_tunnel:container_yellow",
+  "truck_base": "minecraft:black_concrete",
+  "line": "every_tunnel:dock_floor_line",
+  "chain": "minecraft:chain[axis=y]",
+  "lantern": "minecraft:lantern[hanging=true]",
+  "fluorescent": "every_tunnel:fluorescent_light[facing=down,axis=x,lit=true]",
+  "window": "minecraft:gray_stained_glass",
+  "night": "minecraft:black_concrete",
+  "window_light": "minecraft:light[level=4]",
+  "text": "every_tunnel:wall_text[facing={facing}]",
+  "container_red": "every_tunnel:container_red",
+  "container_blue": "every_tunnel:container_blue",
+  "container_green": "every_tunnel:container_green",
+  "container_rust": "every_tunnel:container_rust",
+  "container_yellow": "every_tunnel:container_yellow",
+  "hazard_a": "minecraft:yellow_concrete",
+  "hazard_b": "minecraft:black_concrete",
+  "hook_block": "minecraft:iron_block",
+  "blast_door": "every_tunnel:blast_door[facing=north]",
+  "shutter": "every_tunnel:shutter[axis=x]",
+  "road": "minecraft:cyan_terracotta",
+  "road_line": "minecraft:white_concrete",
+  "paving": "minecraft:smooth_stone",
+  "grass": "minecraft:grass_block",
+  "dirt": "minecraft:coarse_dirt",
+  "lamp": "minecraft:ochre_froglight",
+  "cabin_glass": "minecraft:light_blue_stained_glass",
+  "cabin_frame": "minecraft:gray_concrete",
+  "cabin_roof": "minecraft:smooth_stone",
+  "house_door": "every_tunnel:house_door",
+  "creaky_board": "every_tunnel:creaky_board"
+ },
+ "spaces": [
+  {
+   "id": "corridor",
+   "box": [
+    4,
+    105,
+    44,
+    110
+   ],
+   "height": 4,
+   "style": "office",
+   "zone": "zone_offices"
+  },
+  {
+   "id": "branch",
+   "box": [
+    4,
+    80,
+    9,
+    105
+   ],
+   "height": 4,
+   "style": "office",
+   "zone": "zone_offices"
+  },
+  {
+   "id": "office_n1",
+   "box": [
+    12,
+    95,
+    22,
+    104
+   ],
+   "height": 4,
+   "style": "office",
+   "zone": "zone_offices"
+  },
+  {
+   "id": "office_n2",
+   "box": [
+    26,
+    95,
+    36,
+    104
+   ],
+   "height": 4,
+   "style": "office",
+   "zone": "zone_offices"
+  },
+  {
+   "id": "office_s1",
+   "box": [
+    12,
+    111,
+    22,
+    120
+   ],
+   "height": 4,
+   "style": "office",
+   "zone": "zone_offices"
+  },
+  {
+   "id": "office_s2",
+   "box": [
+    26,
+    111,
+    36,
+    120
+   ],
+   "height": 4,
+   "style": "office",
+   "zone": "zone_offices"
+  },
+  {
+   "id": "door_n1",
+   "box": [
+    16,
+    104,
+    18,
+    105
+   ],
+   "height": 3,
+   "style": "office",
+   "zone": "zone_offices"
+  },
+  {
+   "id": "door_n2",
+   "box": [
+    30,
+    104,
+    32,
+    105
+   ],
+   "height": 3,
+   "style": "office",
+   "zone": "zone_offices"
+  },
+  {
+   "id": "door_s1",
+   "box": [
+    16,
+    110,
+    18,
+    111
+   ],
+   "height": 3,
+   "style": "office",
+   "zone": "zone_offices"
+  },
+  {
+   "id": "door_s2",
+   "box": [
+    30,
+    110,
+    32,
+    111
+   ],
+   "height": 3,
+   "style": "office",
+   "zone": "zone_offices"
+  },
+  {
+   "id": "tesseract_door",
+   "box": [
+    44,
+    106,
+    45,
+    109
+   ],
+   "height": 4,
+   "style": "office",
+   "zone": "zone_offices",
+   "_doc": "The Tesseract's exit: a plain double leaf, 3 wide and 4 high, that slides open (F2 takes it from Level 3's Final Level door)."
+  },
+  {
+   "id": "dock1",
+   "box": [
+    2,
+    40,
+    47,
+    80
+   ],
+   "height": 14,
+   "style": "dock",
+   "zone": "zone_dock"
+  },
+  {
+   "id": "dock2",
+   "box": [
+    48,
+    40,
+    93,
+    80
+   ],
+   "height": 14,
+   "style": "dock",
+   "zone": "zone_dock"
+  },
+  {
+   "id": "dock_door",
+   "box": [
+    47,
+    54,
+    48,
+    64
+   ],
+   "height": 8,
+   "style": "dock",
+   "zone": "zone_dock",
+   "_doc": "The wall between the docks: a big industrial sliding door, two leaves (gates dock_door_a / dock_door_b)."
+  },
+  {
+   "id": "garage_door",
+   "box": [
+    30,
+    39,
+    42,
+    40
+   ],
+   "height": 7,
+   "style": "dock",
+   "zone": "zone_dock",
+   "_doc": "The garage door of the north wall of dock 1 (shut: a recess)."
+  },
+  {
+   "id": "manager",
+   "box": [
+    54,
+    81,
+    68,
+    97
+   ],
+   "height": 4,
+   "style": "office",
+   "zone": "zone_manager"
+  },
+  {
+   "id": "logistics",
+   "box": [
+    70,
+    81,
+    84,
+    97
+   ],
+   "height": 4,
+   "style": "office",
+   "zone": "zone_manager"
+  },
+  {
+   "id": "door_manager",
+   "box": [
+    58,
+    80,
+    61,
+    81
+   ],
+   "height": 4,
+   "style": "office",
+   "zone": "zone_manager"
+  },
+  {
+   "id": "door_logistics",
+   "box": [
+    74,
+    80,
+    77,
+    81
+   ],
+   "height": 4,
+   "style": "office",
+   "zone": "zone_manager"
+  },
+  {
+   "id": "door_between",
+   "box": [
+    68,
+    86,
+    70,
+    89
+   ],
+   "height": 3,
+   "style": "office",
+   "zone": "zone_manager"
+  },
+  {
+   "id": "door_stairs_office",
+   "box": [
+    52,
+    83,
+    54,
+    86
+   ],
+   "height": 3,
+   "style": "office",
+   "zone": "zone_manager"
+  },
+  {
+   "id": "stair_head",
+   "box": [
+    48,
+    81,
+    52,
+    86
+   ],
+   "height": 4,
+   "style": "office",
+   "zone": "zone_manager"
+  },
+  {
+   "id": "door_stairs_dock",
+   "box": [
+    49,
+    80,
+    52,
+    81
+   ],
+   "height": 4,
+   "style": "office",
+   "zone": "zone_manager"
+  },
+  {
+   "id": "warehouse",
+   "box": [
+    50,
+    2,
+    95,
+    32
+   ],
+   "height": 14,
+   "style": "dock",
+   "zone": "zone_warehouse"
+  },
+  {
+   "id": "passage",
+   "box": [
+    68,
+    32,
+    74,
+    40
+   ],
+   "height": 8,
+   "style": "dock",
+   "zone": "zone_warehouse"
+  },
+  {
+   "id": "bunker_hall",
+   "box": [
+    48,
+    96,
+    52,
+    106
+   ],
+   "height": 5,
+   "floor": -10,
+   "style": "bunker",
+   "zone": "zone_bunker",
+   "_doc": "A stub: the bottom of the stairs. The house, the chamber and the studio are not drawn yet."
+  },
+  {
+   "id": "house_hall",
+   "box": [
+    48,
+    106,
+    61,
+    114
+   ],
+   "height": 5,
+   "floor": -10,
+   "style": "house",
+   "zone": "zone_house_hall",
+   "_doc": "Rowan's house, the entrance hall: plain, calm; the stairs come in from the north."
+  },
+  {
+   "id": "house_salon",
+   "box": [
+    62,
+    106,
+    78,
+    122
+   ],
+   "height": 5,
+   "floor": -10,
+   "style": "house",
+   "zone": "zone_house_salon",
+   "_doc": "The living room: its floor gives way; the way goes round it on the furniture."
+  },
+  {
+   "id": "house_kitchen",
+   "box": [
+    48,
+    115,
+    61,
+    125
+   ],
+   "height": 5,
+   "floor": -10,
+   "style": "house_kitchen",
+   "zone": "zone_house_kitchen",
+   "_doc": "The kitchen: the gas trap."
+  },
+  {
+   "id": "house_dining",
+   "box": [
+    62,
+    123,
+    78,
+    131
+   ],
+   "height": 5,
+   "floor": -10,
+   "style": "house",
+   "zone": "zone_house_dining",
+   "_doc": "The dining room: the portraits' eyes (move while they are shut); the way goes round the table."
+  },
+  {
+   "id": "house_bedroom",
+   "box": [
+    79,
+    106,
+    92,
+    122
+   ],
+   "height": 5,
+   "floor": -10,
+   "style": "house_bedroom",
+   "zone": "zone_house_bedroom",
+   "_doc": "The bedroom: four radios, one higher than the rest; the house's exit is its east wall."
+  },
+  {
+   "id": "door_hall_salon",
+   "box": [
+    61,
+    109,
+    62,
+    112
+   ],
+   "height": 3,
+   "floor": -10,
+   "style": "house",
+   "zone": "zone_house_door"
+  },
+  {
+   "id": "door_hall_kitchen",
+   "box": [
+    52,
+    114,
+    55,
+    115
+   ],
+   "height": 3,
+   "floor": -10,
+   "style": "house",
+   "zone": "zone_house_door"
+  },
+  {
+   "id": "door_kitchen_dining",
+   "box": [
+    61,
+    123,
+    62,
+    125
+   ],
+   "height": 3,
+   "floor": -10,
+   "style": "house",
+   "zone": "zone_house_door"
+  },
+  {
+   "id": "door_salon_dining",
+   "box": [
+    68,
+    122,
+    71,
+    123
+   ],
+   "height": 3,
+   "floor": -10,
+   "style": "house",
+   "zone": "zone_house_door"
+  },
+  {
+   "id": "door_salon_bedroom",
+   "box": [
+    78,
+    112,
+    79,
+    115
+   ],
+   "height": 3,
+   "floor": -10,
+   "style": "house",
+   "zone": "zone_house_door"
+  },
+  {
+   "id": "door_house_exit",
+   "box": [
+    92,
+    112,
+    93,
+    115
+   ],
+   "height": 4,
+   "floor": -10,
+   "style": "lab",
+   "zone": "zone_survivors"
+  },
+  {
+   "id": "survivors",
+   "box": [
+    93,
+    110,
+    128,
+    117
+   ],
+   "height": 4,
+   "floor": -10,
+   "style": "lab",
+   "zone": "zone_survivors",
+   "_doc": "The survivors' corridor: black Pale Men watch from the side nooks (F6)."
+  },
+  {
+   "id": "nook_n1",
+   "box": [
+    98,
+    107,
+    102,
+    110
+   ],
+   "height": 4,
+   "floor": -10,
+   "style": "lab",
+   "zone": "zone_survivors"
+  },
+  {
+   "id": "nook_n2",
+   "box": [
+    110,
+    107,
+    114,
+    110
+   ],
+   "height": 4,
+   "floor": -10,
+   "style": "lab",
+   "zone": "zone_survivors"
+  },
+  {
+   "id": "nook_n3",
+   "box": [
+    120,
+    107,
+    124,
+    110
+   ],
+   "height": 4,
+   "floor": -10,
+   "style": "lab",
+   "zone": "zone_survivors",
+   "_doc": "Its survivor holds the 'Help us' sign."
+  },
+  {
+   "id": "nook_s1",
+   "box": [
+    102,
+    117,
+    106,
+    120
+   ],
+   "height": 4,
+   "floor": -10,
+   "style": "lab",
+   "zone": "zone_survivors"
+  },
+  {
+   "id": "nook_s2",
+   "box": [
+    114,
+    117,
+    118,
+    120
+   ],
+   "height": 4,
+   "floor": -10,
+   "style": "lab",
+   "zone": "zone_survivors"
+  },
+  {
+   "id": "door_chamber",
+   "box": [
+    128,
+    112,
+    129,
+    115
+   ],
+   "height": 4,
+   "floor": -10,
+   "style": "lab",
+   "zone": "zone_chamber"
+  },
+  {
+   "id": "chamber",
+   "box": [
+    129,
+    106,
+    149,
+    122
+   ],
+   "height": 6,
+   "floor": -10,
+   "style": "lab",
+   "zone": "zone_chamber",
+   "_doc": "The conservation chamber: keeps Pale Man 14 alive (F7)."
+  },
+  {
+   "id": "door_studio",
+   "box": [
+    149,
+    112,
+    150,
+    115
+   ],
+   "height": 4,
+   "floor": -10,
+   "style": "lab",
+   "zone": "zone_studio"
+  },
+  {
+   "id": "studio",
+   "box": [
+    150,
+    100,
+    180,
+    124
+   ],
+   "height": 10,
+   "floor": -10,
+   "style": "arena",
+   "zone": "zone_studio",
+   "_doc": "The studio: the boss arena, 30 x 24, ceiling 10 (F8)."
+  },
+  {
+   "id": "studio_exit",
+   "box": [
+    180,
+    110,
+    181,
+    114
+   ],
+   "height": 4,
+   "floor": -10,
+   "style": "lab",
+   "zone": "zone_studio",
+   "_doc": "Sealed recess: the hook for the final final (not implemented)."
+  },
+  {
+   "id": "rowan_booth",
+   "box": [
+    158,
+    95,
+    172,
+    99
+   ],
+   "height": 4,
+   "floor": -6,
+   "style": "lab",
+   "zone": "zone_studio",
+   "_doc": "Rowan's window: a booth over the studio's north wall, seen through glass (decoration), not walkable from the studio."
+  },
+  {
+   "id": "house_pit",
+   "box": [
+    62,
+    106,
+    78,
+    122
+   ],
+   "height": 2,
+   "floor": -13,
+   "style": "pit",
+   "zone": "zone_house_pit",
+   "_doc": "The pit under the living room's floor."
+  }
+ ],
+ "stairs": {
+  "x": [
+   48,
+   52
+  ],
+  "z0": 86,
+  "steps": 10,
+  "zone": "zone_bunker",
+  "style": "bunker",
+  "height": 5
+ },
+ "platform": {
+  "_doc": "The crane's control post, bottom centre of dock 1, open on all sides: a raised floor 6 high (so the cabin looks over the containers) with steps up its west side.",
+  "box": [
+   16,
+   66,
+   30,
+   78
+  ],
+  "height": 6,
+  "steps": "west"
+ },
+ "props": [
+  {
+   "id": "shelf_a1",
+   "box": [
+    54,
+    10,
+    64,
+    13
+   ],
+   "y": [
+    0,
+    8
+   ],
+   "block": "shelf"
+  },
+  {
+   "id": "shelf_a2",
+   "box": [
+    66,
+    10,
+    76,
+    13
+   ],
+   "y": [
+    0,
+    8
+   ],
+   "block": "shelf"
+  },
+  {
+   "id": "shelf_a3",
+   "box": [
+    78,
+    10,
+    88,
+    13
+   ],
+   "y": [
+    0,
+    8
+   ],
+   "block": "shelf"
+  },
+  {
+   "id": "shelf_b1",
+   "box": [
+    54,
+    20,
+    64,
+    23
+   ],
+   "y": [
+    0,
+    8
+   ],
+   "block": "shelf"
+  },
+  {
+   "id": "shelf_b2",
+   "box": [
+    66,
+    20,
+    76,
+    23
+   ],
+   "y": [
+    0,
+    8
+   ],
+   "block": "shelf"
+  },
+  {
+   "id": "shelf_b3",
+   "box": [
+    78,
+    20,
+    88,
+    23
+   ],
+   "y": [
+    0,
+    8
+   ],
+   "block": "shelf"
+  },
+  {
+   "id": "pillar_1",
+   "box": [
+    156,
+    104,
+    158,
+    106
+   ],
+   "y": [
+    -10,
+    -1
+   ],
+   "block": "pillar"
+  },
+  {
+   "id": "pillar_2",
+   "box": [
+    156,
+    118,
+    158,
+    120
+   ],
+   "y": [
+    -10,
+    -1
+   ],
+   "block": "pillar"
+  },
+  {
+   "id": "pillar_3",
+   "box": [
+    164,
+    107,
+    166,
+    109
+   ],
+   "y": [
+    -10,
+    -1
+   ],
+   "block": "pillar"
+  },
+  {
+   "id": "pillar_4",
+   "box": [
+    164,
+    116,
+    166,
+    118
+   ],
+   "y": [
+    -10,
+    -1
+   ],
+   "block": "pillar"
+  },
+  {
+   "id": "pillar_5",
+   "box": [
+    172,
+    104,
+    174,
+    106
+   ],
+   "y": [
+    -10,
+    -1
+   ],
+   "block": "pillar"
+  },
+  {
+   "id": "pillar_6",
+   "box": [
+    172,
+    118,
+    174,
+    120
+   ],
+   "y": [
+    -10,
+    -1
+   ],
+   "block": "pillar"
+  },
+  {
+   "id": "truck_1_base",
+   "box": [
+    4,
+    42,
+    10,
+    54
+   ],
+   "y": [
+    0,
+    1
+   ],
+   "block": "truck_base"
+  },
+  {
+   "id": "truck_1",
+   "box": [
+    4,
+    42,
+    10,
+    54
+   ],
+   "y": [
+    1,
+    4
+   ],
+   "block": "truck_body"
+  },
+  {
+   "id": "truck_2_base",
+   "box": [
+    12,
+    42,
+    18,
+    54
+   ],
+   "y": [
+    0,
+    1
+   ],
+   "block": "truck_base"
+  },
+  {
+   "id": "truck_2",
+   "box": [
+    12,
+    42,
+    18,
+    54
+   ],
+   "y": [
+    1,
+    4
+   ],
+   "block": "truck_body"
+  },
+  {
+   "id": "truck_3_base",
+   "box": [
+    20,
+    42,
+    26,
+    54
+   ],
+   "y": [
+    0,
+    1
+   ],
+   "block": "truck_base"
+  },
+  {
+   "id": "truck_3",
+   "box": [
+    20,
+    42,
+    26,
+    54
+   ],
+   "y": [
+    1,
+    4
+   ],
+   "block": "truck_body"
+  }
+ ],
+ "anchors": [
+  {
+   "id": "start",
+   "zone": "zone_offices",
+   "pos": [
+    42.5,
+    0,
+    107.5
+   ],
+   "yaw": 90,
+   "kind": "checkpoint",
+   "_doc": "Checkpoint 1: the Tesseract's exit, the east end of the corridor, facing west"
+  },
+  {
+   "id": "dock_enter",
+   "zone": "zone_dock",
+   "pos": [
+    6.5,
+    0,
+    77.5
+   ],
+   "yaw": 180,
+   "kind": "object",
+   "_doc": "Where the branch opens into dock 1"
+  },
+  {
+   "id": "crane_post",
+   "zone": "zone_dock",
+   "pos": [
+    24.5,
+    6,
+    68.5
+   ],
+   "yaw": 180,
+   "kind": "object",
+   "_doc": "The crane's control post (F3, F4)"
+  },
+  {
+   "id": "dock_door_front",
+   "zone": "zone_dock",
+   "pos": [
+    44.5,
+    0,
+    59.0
+   ],
+   "yaw": 270,
+   "kind": "object",
+   "_doc": "In front of the big sliding door, dock 1 side"
+  },
+  {
+   "id": "manager_desk",
+   "zone": "zone_manager",
+   "pos": [
+    60.5,
+    0,
+    90.5
+   ],
+   "yaw": 180,
+   "kind": "object",
+   "_doc": "The manager's desk (the cassette, F3)"
+  },
+  {
+   "id": "stairs_top",
+   "zone": "zone_manager",
+   "pos": [
+    50.0,
+    0,
+    82.5
+   ],
+   "yaw": 0,
+   "kind": "object",
+   "_doc": "The head of the stairs"
+  },
+  {
+   "id": "bunker_entry",
+   "zone": "zone_bunker",
+   "pos": [
+    50.0,
+    -10,
+    100.5
+   ],
+   "yaw": 0,
+   "kind": "checkpoint",
+   "_doc": "Checkpoint 3 (provisional): the bottom of the stairs"
+  },
+  {
+   "id": "warehouse_far",
+   "zone": "zone_warehouse",
+   "pos": [
+    72.5,
+    0,
+    6.5
+   ],
+   "yaw": 0,
+   "kind": "object",
+   "_doc": "The warehouse's far wall"
+  },
+  {
+   "id": "house_tarima",
+   "zone": "zone_house_salon",
+   "pos": [
+    71.5,
+    -10,
+    116.5
+   ],
+   "yaw": 0,
+   "kind": "object",
+   "_doc": "The platform trap (F5)"
+  },
+  {
+   "id": "house_gas",
+   "zone": "zone_house_kitchen",
+   "pos": [
+    54.5,
+    -10,
+    120.5
+   ],
+   "yaw": 0,
+   "kind": "object",
+   "_doc": "The kitchen gas trap (F5)"
+  },
+  {
+   "id": "house_paintings",
+   "zone": "zone_house_dining",
+   "pos": [
+    69.5,
+    -10,
+    124.5
+   ],
+   "yaw": 0,
+   "kind": "object",
+   "_doc": "The paintings trap (F5)"
+  },
+  {
+   "id": "skip_portraits",
+   "zone": "zone_house_dining",
+   "pos": [
+    63.5,
+    -10,
+    124.5
+   ],
+   "yaw": 270,
+   "kind": "object",
+   "_doc": "`/et ch2 l4 skip gas` stands the player here: just inside the dining room"
+  },
+  {
+   "id": "skip_floor",
+   "zone": "zone_house_door",
+   "pos": [
+    69.5,
+    -10,
+    122.5
+   ],
+   "yaw": 180,
+   "kind": "object",
+   "_doc": "`/et ch2 l4 skip portraits`: in the doorway to the living room, before its first board"
+  },
+  {
+   "id": "house_radio",
+   "zone": "zone_house_bedroom",
+   "pos": [
+    84.5,
+    -10,
+    109.5
+   ],
+   "yaw": 180,
+   "kind": "object",
+   "_doc": "The radio trap (F5)"
+  },
+  {
+   "id": "survivors_start",
+   "zone": "zone_survivors",
+   "pos": [
+    95.5,
+    -10,
+    113.5
+   ],
+   "yaw": 270,
+   "kind": "object",
+   "_doc": "The corridor's first step (F6)"
+  },
+  {
+   "id": "survivor_sign",
+   "zone": "zone_survivors",
+   "pos": [
+    122.0,
+    -10,
+    108.5
+   ],
+   "yaw": 0,
+   "kind": "object",
+   "_doc": "The survivor with the Help us sign (F6)"
+  },
+  {
+   "id": "chamber_enter",
+   "zone": "zone_chamber",
+   "pos": [
+    131.5,
+    -10,
+    113.5
+   ],
+   "yaw": 270,
+   "kind": "object",
+   "_doc": "The chamber's door (F7)"
+  },
+  {
+   "id": "cp_studio",
+   "zone": "zone_chamber",
+   "pos": [
+    146.5,
+    -10,
+    113.5
+   ],
+   "yaw": 270,
+   "kind": "checkpoint",
+   "_doc": "Checkpoint 4 (provisional): before the studio (F8)"
+  },
+  {
+   "id": "studio_enter",
+   "zone": "zone_studio",
+   "pos": [
+    152.5,
+    -10,
+    112.5
+   ],
+   "yaw": 270,
+   "kind": "object",
+   "_doc": "Where the player stands entering the studio"
+  },
+  {
+   "id": "boss_spawn",
+   "zone": "zone_studio",
+   "pos": [
+    176.5,
+    -10,
+    112.5
+   ],
+   "yaw": 90,
+   "kind": "object",
+   "_doc": "Pale Man 14 appears here"
+  },
+  {
+   "id": "rowan_window",
+   "zone": "zone_studio",
+   "pos": [
+    165.0,
+    -6,
+    98.3
+   ],
+   "yaw": 0,
+   "kind": "rowan",
+   "_doc": "Rowan watches from the booth over the studio (a mark: not reachable on foot)"
+  },
+  {
+   "id": "final_hook",
+   "zone": "zone_studio",
+   "pos": [
+    180.0,
+    -10,
+    112.5
+   ],
+   "yaw": 90,
+   "kind": "object",
+   "_doc": "The hook for the final final (not implemented)"
+  },
+  {
+   "id": "task_fuse_1",
+   "zone": "zone_dock",
+   "pos": [
+    2.5,
+    0,
+    70.5
+   ],
+   "yaw": 270,
+   "kind": "task",
+   "_doc": "Fuse box 1 (F3): dock 1, west wall"
+  },
+  {
+   "id": "task_fuse_2",
+   "zone": "zone_dock",
+   "pos": [
+    92.5,
+    0,
+    52.5
+   ],
+   "yaw": 90,
+   "kind": "task",
+   "_doc": "Fuse box 2 (F3): dock 2, east wall"
+  },
+  {
+   "id": "task_fuse_3",
+   "zone": "zone_warehouse",
+   "pos": [
+    94.5,
+    0,
+    16.5
+   ],
+   "yaw": 90,
+   "kind": "task",
+   "_doc": "Fuse box 3 (F3): the warehouse's east wall"
+  },
+  {
+   "id": "task_container_1",
+   "zone": "zone_dock",
+   "pos": [
+    76.5,
+    0,
+    43.5
+   ],
+   "yaw": 0,
+   "kind": "task",
+   "_doc": "Crane task (F3): container 1, in front of its stack"
+  },
+  {
+   "id": "task_container_2",
+   "zone": "zone_dock",
+   "pos": [
+    76.5,
+    0,
+    49.5
+   ],
+   "yaw": 0,
+   "kind": "task",
+   "_doc": "Crane task (F3): container 2"
+  },
+  {
+   "id": "task_container_3",
+   "zone": "zone_dock",
+   "pos": [
+    76.5,
+    0,
+    57.5
+   ],
+   "yaw": 0,
+   "kind": "task",
+   "_doc": "Crane task (F3): container 3"
+  },
+  {
+   "id": "task_leak_1",
+   "zone": "zone_dock",
+   "pos": [
+    60.5,
+    0,
+    52.5
+   ],
+   "yaw": 0,
+   "kind": "task",
+   "_doc": "Chemical leak 1 (F3)"
+  },
+  {
+   "id": "task_leak_2",
+   "zone": "zone_dock",
+   "pos": [
+    64.5,
+    0,
+    66.5
+   ],
+   "yaw": 0,
+   "kind": "task",
+   "_doc": "Chemical leak 2 (F3)"
+  },
+  {
+   "id": "task_leak_3",
+   "zone": "zone_dock",
+   "pos": [
+    84.5,
+    0,
+    65.5
+   ],
+   "yaw": 0,
+   "kind": "task",
+   "_doc": "Chemical leak 3 (F3)"
+  },
+  {
+   "id": "task_guard_spawn",
+   "zone": "zone_dock",
+   "pos": [
+    66.5,
+    0,
+    50.5
+   ],
+   "yaw": 180,
+   "kind": "task",
+   "_doc": "Where the Observant Guard appears after the call (F3)"
+  },
+  {
+   "id": "task_fuse_box",
+   "zone": "zone_dock",
+   "pos": [
+    3.5,
+    0,
+    75.5
+   ],
+   "yaw": 270,
+   "kind": "task",
+   "_doc": "In front of the fuse box (F3): dock 1, west wall, by the way in"
+  },
+  {
+   "id": "crane_hook",
+   "zone": "zone_dock",
+   "pos": [
+    36.5,
+    0,
+    60.5
+   ],
+   "yaw": 0,
+   "kind": "object",
+   "_doc": "The middle of the crane hook's square on the floor (Phase 4): where a container falls on the director"
+  },
+  {
+   "id": "director_door",
+   "zone": "zone_dock",
+   "pos": [
+    52.5,
+    0,
+    59.0
+   ],
+   "yaw": 90,
+   "kind": "object",
+   "_doc": "Where the director stands in dock 2 behind the big door, before he comes in (Phase 4)"
+  },
+  {
+   "id": "dir_patrol_1",
+   "zone": "zone_dock",
+   "pos": [
+    40.5,
+    0,
+    50.5
+   ],
+   "yaw": 0,
+   "kind": "object",
+   "_doc": "One of the points the director walks his rounds through (patrol 1 of 6, Level 4 Phase 14): in an open aisle of the docks, away from the crane's hook"
+  },
+  {
+   "id": "dir_patrol_2",
+   "zone": "zone_dock",
+   "pos": [
+    42.5,
+    0,
+    66.5
+   ],
+   "yaw": 0,
+   "kind": "object",
+   "_doc": "One of the points the director walks his rounds through (patrol 2 of 6, Level 4 Phase 14): in an open aisle of the docks, away from the crane's hook"
+  },
+  {
+   "id": "dir_patrol_3",
+   "zone": "zone_dock",
+   "pos": [
+    10.5,
+    0,
+    58.5
+   ],
+   "yaw": 0,
+   "kind": "object",
+   "_doc": "One of the points the director walks his rounds through (patrol 3 of 6, Level 4 Phase 14): in an open aisle of the docks, away from the crane's hook"
+  },
+  {
+   "id": "dir_patrol_4",
+   "zone": "zone_dock",
+   "pos": [
+    56.5,
+    0,
+    48.5
+   ],
+   "yaw": 0,
+   "kind": "object",
+   "_doc": "One of the points the director walks his rounds through (patrol 4 of 6, Level 4 Phase 14): in an open aisle of the docks, away from the crane's hook"
+  },
+  {
+   "id": "dir_patrol_5",
+   "zone": "zone_dock",
+   "pos": [
+    68.5,
+    0,
+    60.5
+   ],
+   "yaw": 0,
+   "kind": "object",
+   "_doc": "One of the points the director walks his rounds through (patrol 5 of 6, Level 4 Phase 14): in an open aisle of the docks, away from the crane's hook"
+  },
+  {
+   "id": "dir_patrol_6",
+   "zone": "zone_dock",
+   "pos": [
+    60.5,
+    0,
+    70.5
+   ],
+   "yaw": 0,
+   "kind": "object",
+   "_doc": "One of the points the director walks his rounds through (patrol 6 of 6, Level 4 Phase 14): in an open aisle of the docks, away from the crane's hook"
+  },
+  {
+   "id": "meet_player",
+   "zone": "zone_manager",
+   "pos": [
+    59.5,
+    0,
+    86.5
+   ],
+   "yaw": 0,
+   "kind": "object",
+   "_doc": "Where the player stands for the director's scene in the manager's office, facing south over the desk"
+  },
+  {
+   "id": "meet_director",
+   "zone": "zone_manager",
+   "pos": [
+    64.5,
+    0,
+    88.5
+   ],
+   "yaw": 112,
+   "kind": "object",
+   "_doc": "Where the director stands beside the manager's desk, facing the player: the end of his walk in from the logistics office"
+  },
+  {
+   "id": "cam_boss",
+   "zone": "zone_studio",
+   "pos": [
+    171.0,
+    -8.3,
+    110.4
+   ],
+   "yaw": 0,
+   "kind": "camera",
+   "_doc": "The camera of guard 14's transformation, between the columns"
+  },
+  {
+   "id": "boss_guard",
+   "zone": "zone_studio",
+   "pos": [
+    180.5,
+    -10,
+    112.5
+   ],
+   "yaw": 90,
+   "kind": "object",
+   "_doc": "Guard 14 walks in from here"
+  },
+  {
+   "id": "meet_path_1",
+   "zone": "zone_manager",
+   "pos": [
+    72.5,
+    0,
+    87.5
+   ],
+   "yaw": 0,
+   "kind": "object",
+   "_doc": "Where the director starts his walk into the manager's office (scene of the fourth task): the logistics office, in the aisle at the door between the offices"
+  },
+  {
+   "id": "meet_path_2",
+   "zone": "zone_manager",
+   "pos": [
+    66.5,
+    0,
+    87.5
+   ],
+   "yaw": 0,
+   "kind": "object",
+   "_doc": "The director's walk into the manager's office (2 of 3): inside the door between the offices, past the end of the desk"
+  },
+  {
+   "id": "meet_path_3",
+   "zone": "zone_manager",
+   "pos": [
+    66.0,
+    0,
+    87.7
+   ],
+   "yaw": 0,
+   "kind": "object",
+   "_doc": "The director's walk into the manager's office (3 of 3): past the end of the desk, then to meet_director"
+  },
+  {
+   "id": "house_hall_door",
+   "zone": "zone_house_door",
+   "pos": [
+    61.5,
+    -10,
+    110.5
+   ],
+   "yaw": 0,
+   "kind": "object",
+   "_doc": "The hall's door to the living room, stuck for good (F5)"
+  },
+  {
+   "id": "house_exit_door",
+   "zone": "zone_survivors",
+   "pos": [
+    92.5,
+    -10,
+    113.5
+   ],
+   "yaw": 0,
+   "kind": "object",
+   "_doc": "The house's way out, locked until the right radio is chosen (F5)"
+  },
+  {
+   "id": "scare_door",
+   "zone": "zone_manager",
+   "pos": [
+    53.5,
+    0,
+    84.5
+   ],
+   "yaw": 90,
+   "kind": "object"
+  },
+  {
+   "id": "rematch_player",
+   "zone": "zone_dock",
+   "pos": [
+    51.5,
+    0,
+    77.5
+   ],
+   "yaw": -128,
+   "kind": "object"
+  },
+  {
+   "id": "rematch_director",
+   "zone": "zone_dock",
+   "pos": [
+    60.5,
+    0,
+    70.5
+   ],
+   "yaw": 52,
+   "kind": "object"
+  },
+  {
+   "id": "rematch_pipe",
+   "zone": "zone_dock",
+   "pos": [
+    55.5,
+    0,
+    77.5
+   ],
+   "yaw": 0,
+   "kind": "object"
+  },
+  {
+   "id": "survivors_end",
+   "zone": "zone_survivors",
+   "pos": [
+    126.5,
+    -10,
+    113.5
+   ],
+   "yaw": 90,
+   "kind": "object"
+  },
+  {
+   "id": "survivors_nook_1",
+   "zone": "zone_survivors",
+   "pos": [
+    100,
+    -10,
+    108.5
+   ],
+   "yaw": 0,
+   "kind": "object"
+  },
+  {
+   "id": "survivors_nook_2",
+   "zone": "zone_survivors",
+   "pos": [
+    104,
+    -10,
+    118.5
+   ],
+   "yaw": 180,
+   "kind": "object"
+  },
+  {
+   "id": "survivors_nook_3",
+   "zone": "zone_survivors",
+   "pos": [
+    112,
+    -10,
+    108.5
+   ],
+   "yaw": 0,
+   "kind": "object"
+  },
+  {
+   "id": "survivors_nook_4",
+   "zone": "zone_survivors",
+   "pos": [
+    116,
+    -10,
+    118.5
+   ],
+   "yaw": 180,
+   "kind": "object"
+  },
+  {
+   "id": "survivors_nook_5",
+   "zone": "zone_survivors",
+   "pos": [
+    122,
+    -10,
+    108.5
+   ],
+   "yaw": 0,
+   "kind": "object"
+  },
+  {
+   "id": "capsule",
+   "zone": "zone_chamber",
+   "pos": [
+    139,
+    -9,
+    114
+   ],
+   "yaw": 0,
+   "kind": "object"
+  },
+  {
+   "id": "studio_door",
+   "zone": "zone_studio",
+   "pos": [
+    149,
+    -10,
+    113
+   ],
+   "yaw": 270,
+   "kind": "object"
+  },
+  {
+   "id": "studio_shell_1",
+   "zone": "zone_studio",
+   "pos": [
+    153.5,
+    -10,
+    102.5
+   ],
+   "yaw": 0,
+   "kind": "object"
+  },
+  {
+   "id": "studio_shell_2",
+   "zone": "zone_studio",
+   "pos": [
+    153.5,
+    -10,
+    121.5
+   ],
+   "yaw": 0,
+   "kind": "object"
+  },
+  {
+   "id": "studio_shell_3",
+   "zone": "zone_studio",
+   "pos": [
+    161.5,
+    -10,
+    106.5
+   ],
+   "yaw": 0,
+   "kind": "object"
+  },
+  {
+   "id": "studio_shell_4",
+   "zone": "zone_studio",
+   "pos": [
+    161.5,
+    -10,
+    118.5
+   ],
+   "yaw": 0,
+   "kind": "object"
+  },
+  {
+   "id": "studio_shell_5",
+   "zone": "zone_studio",
+   "pos": [
+    168.5,
+    -10,
+    102.5
+   ],
+   "yaw": 0,
+   "kind": "object"
+  },
+  {
+   "id": "studio_shell_6",
+   "zone": "zone_studio",
+   "pos": [
+    168.5,
+    -10,
+    121.5
+   ],
+   "yaw": 0,
+   "kind": "object"
+  },
+  {
+   "id": "studio_shell_7",
+   "zone": "zone_studio",
+   "pos": [
+    177.5,
+    -10,
+    106.5
+   ],
+   "yaw": 0,
+   "kind": "object"
+  },
+  {
+   "id": "studio_shell_8",
+   "zone": "zone_studio",
+   "pos": [
+    177.5,
+    -10,
+    118.5
+   ],
+   "yaw": 0,
+   "kind": "object"
+  },
+  {"id": "exit_start", "zone": "zone_dock", "pos": [36.0, 0, 46.5], "yaw": 180, "kind": "object", "_doc": "The ending: where the player stands, facing the garage door, as its scene begins"},
+  {"id": "exit_yard", "zone": "zone_dock", "pos": [35.5, 0, 29.5], "yaw": 180, "kind": "outside", "_doc": "The ending: where the scene leaves the player, out in the yard (no zone box holds it)"}
+ ],
+ "containers": [
+  {
+   "id": "d2_a",
+   "box": [
+    78,
+    42,
+    86,
+    45
+   ],
+   "tiers": [
+    "red",
+    "blue"
+   ]
+  },
+  {
+   "id": "d2_b",
+   "box": [
+    86,
+    42,
+    92,
+    45
+   ],
+   "tiers": [
+    "rust"
+   ]
+  },
+  {
+   "id": "d2_c",
+   "box": [
+    78,
+    48,
+    86,
+    51
+   ],
+   "tiers": [
+    "green",
+    "rust"
+   ]
+  },
+  {
+   "id": "d2_d",
+   "box": [
+    86,
+    48,
+    92,
+    51
+   ],
+   "tiers": [
+    "yellow"
+   ]
+  },
+  {
+   "id": "d2_e",
+   "box": [
+    78,
+    56,
+    85,
+    59
+   ],
+   "tiers": [
+    "blue"
+   ]
+  },
+  {
+   "id": "d2_f",
+   "box": [
+    78,
+    70,
+    85,
+    73
+   ],
+   "tiers": [
+    "red",
+    "green",
+    "blue"
+   ]
+  },
+  {
+   "id": "d2_g",
+   "box": [
+    85,
+    70,
+    92,
+    73
+   ],
+   "tiers": [
+    "rust",
+    "yellow"
+   ]
+  },
+  {
+   "id": "d2_h",
+   "box": [
+    80,
+    75,
+    92,
+    78
+   ],
+   "tiers": [
+    "green"
+   ]
+  },
+  {
+   "id": "d1_a",
+   "box": [
+    34,
+    70,
+    44,
+    73
+   ],
+   "tiers": [
+    "rust",
+    "green"
+   ]
+  },
+  {
+   "id": "d1_b",
+   "box": [
+    6,
+    62,
+    14,
+    65
+   ],
+   "tiers": [
+    "red"
+   ]
+  }
+ ],
+ "lines": [
+  [
+   3,
+   46,
+   62
+  ],
+  [
+   49,
+   92,
+   48
+  ],
+  [
+   49,
+   92,
+   72
+  ],
+  [
+   16,
+   30,
+   64
+  ],
+  [
+   16,
+   30,
+   78
+  ]
+ ],
+ "signs": [
+  {
+   "id": "sign_loading_dock",
+   "at": [
+    4,
+    2,
+    107
+   ],
+   "facing": "east",
+   "style": "poster"
+  },
+  {
+   "id": "sign_dock_1",
+   "at": [
+    48,
+    9,
+    60
+   ],
+   "facing": "east",
+   "style": "poster"
+  },
+  {
+   "id": "sign_dock_2",
+   "at": [
+    46,
+    9,
+    60
+   ],
+   "facing": "west",
+   "style": "poster"
+  },
+  {
+   "id": "sign_manager",
+   "at": [
+    59,
+    4,
+    79
+   ],
+   "facing": "north",
+   "style": "poster"
+  },
+  {
+   "id": "sign_logistics",
+   "at": [
+    75,
+    4,
+    79
+   ],
+   "facing": "north",
+   "style": "poster"
+  },
+  {
+   "id": "sign_stairs",
+   "at": [
+    50,
+    4,
+    79
+   ],
+   "facing": "north",
+   "style": "poster"
+  },
+  {
+   "id": "sign_garage",
+   "at": [
+    36,
+    8,
+    40
+   ],
+   "facing": "south",
+   "style": "poster"
+  },
+  {
+   "id": "sign_bunker",
+   "at": [
+    48,
+    2,
+    84
+   ],
+   "facing": "east",
+   "style": "poster"
+  }
+ ],
+ "task_props": [
+  {
+   "id": "prop_fuse_1",
+   "at": [
+    3,
+    0,
+    70
+   ],
+   "block": "every_tunnel:loot_fuse_10a[facing=east]",
+   "_doc": "The 10 A fuse (F3), next to task_fuse_1"
+  },
+  {
+   "id": "prop_fuse_2",
+   "at": [
+    91,
+    0,
+    52
+   ],
+   "block": "every_tunnel:loot_fuse_15a[facing=west]",
+   "_doc": "The 15 A fuse (F3), next to task_fuse_2"
+  },
+  {
+   "id": "prop_fuse_3",
+   "at": [
+    93,
+    0,
+    16
+   ],
+   "block": "every_tunnel:loot_fuse_20a[facing=west]",
+   "_doc": "The 20 A fuse (F3), next to task_fuse_3"
+  },
+  {
+   "id": "prop_fuse_box_1",
+   "at": [
+    2,
+    1,
+    74
+   ],
+   "block": "every_tunnel:fuse_holder[facing=east,amps=1,filled=false,lit=false]",
+   "_doc": "Slot of the 10 A fuse in the fuse box (F3)"
+  },
+  {
+   "id": "prop_fuse_box_2",
+   "at": [
+    2,
+    1,
+    75
+   ],
+   "block": "every_tunnel:fuse_holder[facing=east,amps=2,filled=false,lit=false]",
+   "_doc": "Slot of the 15 A fuse"
+  },
+  {
+   "id": "prop_fuse_box_3",
+   "at": [
+    2,
+    1,
+    76
+   ],
+   "block": "every_tunnel:fuse_holder[facing=east,amps=3,filled=false,lit=false]",
+   "_doc": "Slot of the 20 A fuse"
+  },
+  {
+   "id": "prop_cassette",
+   "at": [
+    60,
+    1,
+    88
+   ],
+   "block": "every_tunnel:voice_recorder[facing=south]",
+   "_doc": "The cassette recorder on the manager's desk (F3)"
+  },
+  {
+   "id": "prop_crane_panel",
+   "at": [
+    23,
+    7,
+    67
+   ],
+   "block": "every_tunnel:noname_terminal[facing=south]",
+   "_doc": "The crane's panel at its control post (F3)"
+  },
+  {
+   "id": "prop_container_1",
+   "at": [
+    78,
+    0,
+    43
+   ],
+   "_doc": "A block of container 1 (F3: click it to hook it to the crane)"
+  },
+  {
+   "id": "prop_container_2",
+   "at": [
+    78,
+    0,
+    49
+   ],
+   "_doc": "A block of container 2"
+  },
+  {
+   "id": "prop_container_3",
+   "at": [
+    78,
+    0,
+    57
+   ],
+   "_doc": "A block of container 3"
+  },
+  {
+   "id": "prop_leak_1",
+   "at": [
+    61,
+    0,
+    52
+   ],
+   "block": "every_tunnel:oil_drum[facing=south]",
+   "_doc": "The leaking drum 1 (F3: click it to seal it)"
+  },
+  {
+   "id": "prop_leak_2",
+   "at": [
+    65,
+    0,
+    66
+   ],
+   "block": "every_tunnel:oil_drum[facing=south]",
+   "_doc": "The leaking drum 2"
+  },
+  {
+   "id": "prop_leak_3",
+   "at": [
+    85,
+    0,
+    65
+   ],
+   "block": "every_tunnel:oil_drum[facing=south]",
+   "_doc": "The leaking drum 3"
+  },
+  {
+   "id": "prop_puddle_1",
+   "at": [
+    62,
+    0,
+    52
+   ],
+   "block": "every_tunnel:puddle[pattern=1]",
+   "_doc": "The puddle of leak 1 (there while the leak runs)"
+  },
+  {
+   "id": "prop_puddle_2",
+   "at": [
+    66,
+    0,
+    66
+   ],
+   "block": "every_tunnel:puddle[pattern=2]",
+   "_doc": "The puddle of leak 2"
+  },
+  {
+   "id": "prop_puddle_3",
+   "at": [
+    86,
+    0,
+    65
+   ],
+   "block": "every_tunnel:puddle[pattern=3]",
+   "_doc": "The puddle of leak 3"
+  },
+  {
+   "id": "prop_door_button_1",
+   "at": [
+    46,
+    1,
+    53
+   ],
+   "block": "every_tunnel:breaker_button[facing=west]",
+   "_doc": "The button that opens the industrial door, on dock 1's side (F3)"
+  },
+  {
+   "id": "prop_door_button_2",
+   "at": [
+    48,
+    1,
+    53
+   ],
+   "block": "every_tunnel:breaker_button[facing=east]",
+   "_doc": "The same button on dock 2's side"
+  },
+  {
+   "id": "prop_crane_horn",
+   "at": [
+    24,
+    7,
+    67
+   ],
+   "block": "every_tunnel:breaker_button[facing=south]",
+   "_doc": "The crane's horn button (Phase 4): next to the panel, it sounds the horn over the hook, which the director comes to"
+  },
+  {
+   "id": "prop_garage_button",
+   "at": [
+    25,
+    7,
+    67
+   ],
+   "block": "every_tunnel:breaker_button[facing=south]",
+   "_doc": "The button of the garage shutter, in the control cabin (on the desk, between the panel and the right-hand monitor)"
+  },
+  {
+   "id": "prop_note",
+   "at": [
+    59,
+    1,
+    88
+   ],
+   "block": "every_tunnel:note_paper[facing=south]",
+   "_doc": "Rowan's email, on the manager's desk next to the recorder (readable on click)"
+  },
+  {
+   "id": "prop_tasklist",
+   "at": [
+    61,
+    1,
+    88
+   ],
+   "block": "every_tunnel:noname_terminal[facing=north]",
+   "_doc": "The manager's terminal with his task list (the fourth task; faces north, so the player stands at the visitors' side of the desk)"
+  },
+  {
+   "id": "prop_valve",
+   "at": [
+    48,
+    -9,
+    122
+   ],
+   "block": "every_tunnel:house_valve[facing=east,wheel=false]",
+   "_doc": "The gas valve (F5)"
+  },
+  {
+   "id": "prop_vent",
+   "at": [
+    60,
+    -9,
+    117
+   ],
+   "block": "minecraft:lever[face=wall,facing=west,powered=false]",
+   "_doc": "The ventilation's switch (F5)"
+  },
+  {
+   "id": "prop_house_note_1",
+   "at": [
+    58,
+    -9,
+    106
+   ],
+   "block": "every_tunnel:note_paper[facing=south]",
+   "_doc": "Rowan's first note, in the hall (F5)"
+  },
+  {
+   "id": "prop_house_note_2",
+   "at": [
+    62,
+    -9,
+    130
+   ],
+   "block": "every_tunnel:note_paper[facing=east]",
+   "_doc": "Rowan's second note, in the dining room (F5)"
+  },
+  {
+   "id": "prop_house_note_3",
+   "at": [
+    70,
+    -9,
+    107
+   ],
+   "block": "every_tunnel:note_paper[facing=south]",
+   "_doc": "Rowan's third note, in the living room (F5)"
+  },
+  {
+   "id": "prop_cabinet_1",
+   "at": [
+    49,
+    -9,
+    115
+   ],
+   "block": "every_tunnel:house_cabinet[facing=south,open=false]",
+   "_doc": "A kitchen cupboard: one holds the valve's handwheel (F5)"
+  },
+  {
+   "id": "prop_cabinet_2",
+   "at": [
+    58,
+    -9,
+    115
+   ],
+   "block": "every_tunnel:house_cabinet[facing=south,open=false]",
+   "_doc": "A kitchen cupboard: one holds the valve's handwheel (F5)"
+  },
+  {
+   "id": "prop_cabinet_3",
+   "at": [
+    50,
+    -9,
+    124
+   ],
+   "block": "every_tunnel:house_cabinet[facing=north,open=false]",
+   "_doc": "A kitchen cupboard: one holds the valve's handwheel (F5)"
+  },
+  {
+   "id": "prop_cabinet_4",
+   "at": [
+    56,
+    -9,
+    124
+   ],
+   "block": "every_tunnel:house_cabinet[facing=north,open=false]",
+   "_doc": "A kitchen cupboard: one holds the valve's handwheel (F5)"
+  },
+  {
+   "id": "prop_cabinet_5",
+   "at": [
+    48,
+    -9,
+    119
+   ],
+   "block": "every_tunnel:house_cabinet[facing=east,open=false]",
+   "_doc": "A kitchen cupboard: one holds the valve's handwheel (F5)"
+  },
+  {
+   "id": "prop_portrait_1",
+   "at": [
+    68,
+    -8,
+    130
+   ],
+   "block": "every_tunnel:house_portrait[eyes=0,facing=north]",
+   "_doc": "A portrait of the dining room (F5)"
+  },
+  {
+   "id": "prop_portrait_2",
+   "at": [
+    72,
+    -8,
+    130
+   ],
+   "block": "every_tunnel:house_portrait[eyes=0,facing=north]",
+   "_doc": "A portrait of the dining room (F5)"
+  },
+  {
+   "id": "prop_portrait_3",
+   "at": [
+    76,
+    -8,
+    130
+   ],
+   "block": "every_tunnel:house_portrait[eyes=0,facing=north]",
+   "_doc": "A portrait of the dining room (F5)"
+  },
+  {
+   "id": "prop_portrait_4",
+   "at": [
+    64,
+    -8,
+    130
+   ],
+   "block": "every_tunnel:house_portrait[eyes=0,facing=north]",
+   "_doc": "A portrait of the dining room (F5)"
+  },
+  {
+   "id": "prop_portrait_5",
+   "at": [
+    72,
+    -8,
+    123
+   ],
+   "block": "every_tunnel:house_portrait[eyes=0,facing=south]",
+   "_doc": "A portrait of the dining room (F5)"
+  },
+  {
+   "id": "prop_portrait_6",
+   "at": [
+    75,
+    -8,
+    123
+   ],
+   "block": "every_tunnel:house_portrait[eyes=0,facing=south]",
+   "_doc": "A portrait of the dining room (F5)"
+  },
+  {
+   "id": "prop_portrait_7",
+   "at": [
+    62,
+    -8,
+    127
+   ],
+   "block": "every_tunnel:house_portrait[eyes=0,facing=east]",
+   "_doc": "A portrait of the dining room (F5)"
+  },
+  {
+   "id": "prop_portrait_8",
+   "at": [
+    77,
+    -8,
+    126
+   ],
+   "block": "every_tunnel:house_portrait[eyes=0,facing=west]",
+   "_doc": "A portrait of the dining room (F5)"
+  },
+  {
+   "id": "prop_radio_1",
+   "at": [
+    80,
+    -9,
+    107
+   ],
+   "block": "every_tunnel:house_radio[facing=east]",
+   "_doc": "One of the bedroom's four radios, one near each corner (F5)"
+  },
+  {
+   "id": "prop_radio_2",
+   "at": [
+    90,
+    -9,
+    107
+   ],
+   "block": "every_tunnel:house_radio[facing=west]",
+   "_doc": "One of the bedroom's four radios, one near each corner (F5)"
+  },
+  {
+   "id": "prop_radio_3",
+   "at": [
+    91,
+    -9,
+    118
+   ],
+   "block": "every_tunnel:house_radio[facing=west]",
+   "_doc": "One of the bedroom's four radios, one near each corner (F5)"
+  },
+  {
+   "id": "prop_radio_4",
+   "at": [
+    81,
+    -9,
+    121
+   ],
+   "block": "every_tunnel:house_radio[facing=north]",
+   "_doc": "One of the bedroom's four radios, one near each corner (F5)"
+  },
+  {
+   "id": "prop_trail_1",
+   "at": [
+    37,
+    0,
+    61
+   ],
+   "block": "every_tunnel:drag_trail[pattern=1]"
+  },
+  {
+   "id": "prop_trail_2",
+   "at": [
+    40,
+    0,
+    61
+   ],
+   "block": "every_tunnel:drag_trail[pattern=2]"
+  },
+  {
+   "id": "prop_trail_3",
+   "at": [
+    43,
+    0,
+    60
+   ],
+   "block": "every_tunnel:drag_trail[pattern=0]"
+  },
+  {
+   "id": "prop_trail_4",
+   "at": [
+    46,
+    0,
+    59
+   ],
+   "block": "every_tunnel:drag_trail[pattern=1]"
+  },
+  {
+   "id": "prop_trail_5",
+   "at": [
+    49,
+    0,
+    60
+   ],
+   "block": "every_tunnel:drag_trail[pattern=2]"
+  },
+  {
+   "id": "prop_trail_6",
+   "at": [
+    52,
+    0,
+    63
+   ],
+   "block": "every_tunnel:drag_trail[pattern=0]"
+  },
+  {
+   "id": "prop_trail_7",
+   "at": [
+    55,
+    0,
+    67
+   ],
+   "block": "every_tunnel:drag_trail[pattern=1]"
+  },
+  {
+   "id": "prop_trail_8",
+   "at": [
+    57,
+    0,
+    72
+   ],
+   "block": "every_tunnel:drag_trail[pattern=2]"
+  },
+  {
+   "id": "prop_trail_9",
+   "at": [
+    59,
+    0,
+    76
+   ],
+   "block": "every_tunnel:drag_trail[pattern=0]"
+  },
+  {
+   "id": "prop_trail_10",
+   "at": [
+    59,
+    0,
+    79
+   ],
+   "block": "every_tunnel:drag_trail[pattern=1]"
+  },
+  {
+   "id": "prop_chamber_note_1",
+   "at": [
+    132,
+    -9,
+    106
+   ],
+   "block": "every_tunnel:note_paper[facing=south]"
+  },
+  {
+   "id": "prop_chamber_note_2",
+   "at": [
+    134,
+    -10,
+    115
+   ],
+   "block": "every_tunnel:note_paper[facing=east]"
+  },
+  {
+   "id": "prop_chamber_note_3",
+   "at": [
+    145,
+    -9,
+    121
+   ],
+   "block": "every_tunnel:note_paper[facing=north]"
+  },
+  {
+   "id": "prop_chamber_note_4",
+   "at": [
+    147,
+    -10,
+    111
+   ],
+   "block": "every_tunnel:note_paper[facing=west]"
+  },
+  {
+   "id": "prop_extinguisher_1",
+   "at": [
+    54,
+    1,
+    79
+   ],
+   "block": "every_tunnel:fire_extinguisher[facing=north]",
+   "_doc": "One of Dock 2's three wall extinguishers: there from the start, taken only in the director's return"
+  },
+  {
+   "id": "prop_extinguisher_2",
+   "at": [
+    48,
+    1,
+    68
+   ],
+   "block": "every_tunnel:fire_extinguisher[facing=east]",
+   "_doc": "One of Dock 2's three wall extinguishers: there from the start, taken only in the director's return"
+  },
+  {
+   "id": "prop_extinguisher_3",
+   "at": [
+    72,
+    1,
+    79
+   ],
+   "block": "every_tunnel:fire_extinguisher[facing=north]",
+   "_doc": "One of Dock 2's three wall extinguishers: there from the start, taken only in the director's return"
+  }
+ ],
+ "hook": {
+  "_doc": "The crane's hook (Phase 4): a chain from the ceiling over the floor cell [x, z] with a hazard-striped square of side 2*radius+1 round it on the floor, in front of the big door so that the director walks over it on his way to the crane. The container falls on this square; the anchor crane_hook is its middle.",
+  "at": [
+   36,
+   60
+  ],
+  "radius": 2,
+  "hook_y": 11
+ },
+ "gates": {
+  "_doc": "Gates the plan builds shut that the game opens (the dock door's two leaves are made from the space dock_door in level.py).",
+  "bunker_door": {
+   "box": [
+    48,
+    85,
+    52,
+    86
+   ],
+   "height": 4,
+   "block": "blast_door",
+   "_doc": "The armoured door at the foot of the stairs' head: one layer at z 85, so the manager's office door (x 52) cannot go round it."
+  },
+  "garage_door": {
+   "space": "garage_door",
+   "block": "shutter",
+   "night_depth": 0,
+   "_doc": "The rolling shutter of dock 1's north wall: opened from the control cabin. Behind it, the night (black)."
+  }
+ },
+ "fixtures": [
+  {
+   "at": [
+    48,
+    1,
+    84
+   ],
+   "block": "every_tunnel:keypad[facing=east,unlocked=false]",
+   "_doc": "The bunker door's keypad, on the wall at its side"
+  },
+  {
+   "at": [
+    48,
+    3,
+    84
+   ],
+   "block": "every_tunnel:alarm_light[facing=east,on=false]",
+   "_doc": "The bunker door's alarm light"
+  },
+  {
+   "at": [
+    48,
+    -1,
+    84
+   ],
+   "block": "hazard_a",
+   "palette": true,
+   "_doc": "Hazard stripes in front of the bunker door"
+  },
+  {
+   "at": [
+    49,
+    -1,
+    84
+   ],
+   "block": "hazard_b",
+   "palette": true,
+   "_doc": "Hazard stripes in front of the bunker door"
+  },
+  {
+   "at": [
+    50,
+    -1,
+    84
+   ],
+   "block": "hazard_a",
+   "palette": true,
+   "_doc": "Hazard stripes in front of the bunker door"
+  },
+  {
+   "at": [
+    51,
+    -1,
+    84
+   ],
+   "block": "hazard_b",
+   "palette": true,
+   "_doc": "Hazard stripes in front of the bunker door"
+  },
+  {
+   "at": [
+    57,
+    -10,
+    106
+   ],
+   "block": "every_tunnel:house_dresser[facing=south]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    57,
+    -9,
+    106
+   ],
+   "block": "every_tunnel:photo_frame[facing=south]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    59,
+    -10,
+    106
+   ],
+   "block": "every_tunnel:house_clock[facing=south]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    60,
+    -10,
+    108
+   ],
+   "block": "every_tunnel:house_chair[facing=west]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    60,
+    -10,
+    113
+   ],
+   "block": "every_tunnel:house_floor_lamp[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    48,
+    -10,
+    113
+   ],
+   "block": "every_tunnel:house_floor_lamp[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    49,
+    -10,
+    113
+   ],
+   "block": "every_tunnel:potted_plant",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    48,
+    -9,
+    110
+   ],
+   "block": "every_tunnel:wall_clock[facing=east]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    52,
+    -10,
+    109
+   ],
+   "block": "every_tunnel:house_rug[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    52,
+    -10,
+    110
+   ],
+   "block": "every_tunnel:house_rug[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    53,
+    -10,
+    109
+   ],
+   "block": "every_tunnel:house_rug[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    53,
+    -10,
+    110
+   ],
+   "block": "every_tunnel:house_rug[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    54,
+    -10,
+    109
+   ],
+   "block": "every_tunnel:house_rug[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    54,
+    -10,
+    110
+   ],
+   "block": "every_tunnel:house_rug[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    55,
+    -10,
+    109
+   ],
+   "block": "every_tunnel:house_rug[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    55,
+    -10,
+    110
+   ],
+   "block": "every_tunnel:house_rug[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    56,
+    -10,
+    109
+   ],
+   "block": "every_tunnel:house_rug[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    56,
+    -10,
+    110
+   ],
+   "block": "every_tunnel:house_rug[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    54,
+    -8,
+    106
+   ],
+   "block": "every_tunnel:house_window[facing=south]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    48,
+    -8,
+    108
+   ],
+   "block": "every_tunnel:house_window[facing=east]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    54,
+    -6,
+    110
+   ],
+   "block": "every_tunnel:house_pendant[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    49,
+    -10,
+    124
+   ],
+   "block": "every_tunnel:house_kitchen_unit[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    50,
+    -10,
+    124
+   ],
+   "block": "every_tunnel:house_kitchen_unit[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    51,
+    -10,
+    124
+   ],
+   "block": "every_tunnel:house_kitchen_unit[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    52,
+    -10,
+    124
+   ],
+   "block": "every_tunnel:house_kitchen_unit[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    54,
+    -10,
+    124
+   ],
+   "block": "every_tunnel:house_kitchen_unit[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    55,
+    -10,
+    124
+   ],
+   "block": "every_tunnel:house_kitchen_unit[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    56,
+    -10,
+    124
+   ],
+   "block": "every_tunnel:house_kitchen_unit[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    53,
+    -10,
+    124
+   ],
+   "block": "every_tunnel:house_stove[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    58,
+    -10,
+    124
+   ],
+   "block": "every_tunnel:house_fridge[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    58,
+    -9,
+    124
+   ],
+   "block": "every_tunnel:house_fridge[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    49,
+    -10,
+    115
+   ],
+   "block": "every_tunnel:house_kitchen_unit[facing=south]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    58,
+    -10,
+    115
+   ],
+   "block": "every_tunnel:house_kitchen_unit[facing=south]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    48,
+    -10,
+    119
+   ],
+   "block": "every_tunnel:house_kitchen_unit[facing=east]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    53,
+    -10,
+    119
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    54,
+    -10,
+    119
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    52,
+    -10,
+    119
+   ],
+   "block": "every_tunnel:house_chair[facing=east]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    55,
+    -10,
+    119
+   ],
+   "block": "every_tunnel:house_chair[facing=west]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    54,
+    -8,
+    124
+   ],
+   "block": "every_tunnel:house_window[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    55,
+    -8,
+    124
+   ],
+   "block": "every_tunnel:house_window[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    53,
+    -6,
+    119
+   ],
+   "block": "every_tunnel:house_pendant[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    51,
+    -6,
+    122
+   ],
+   "block": "every_tunnel:house_pendant[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    57,
+    -6,
+    117
+   ],
+   "block": "every_tunnel:house_pendant[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    64,
+    -10,
+    125
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    64,
+    -10,
+    126
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    64,
+    -10,
+    127
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    64,
+    -10,
+    128
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    65,
+    -10,
+    125
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    65,
+    -10,
+    126
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    65,
+    -10,
+    127
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    65,
+    -10,
+    128
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    66,
+    -10,
+    125
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    66,
+    -10,
+    126
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    66,
+    -10,
+    127
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    66,
+    -10,
+    128
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    67,
+    -10,
+    125
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    67,
+    -10,
+    126
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    67,
+    -10,
+    127
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    67,
+    -10,
+    128
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    68,
+    -10,
+    125
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    68,
+    -10,
+    126
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    68,
+    -10,
+    127
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    68,
+    -10,
+    128
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    69,
+    -10,
+    125
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    69,
+    -10,
+    126
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    69,
+    -10,
+    127
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    69,
+    -10,
+    128
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    70,
+    -10,
+    125
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    70,
+    -10,
+    126
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    70,
+    -10,
+    127
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    70,
+    -10,
+    128
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    71,
+    -10,
+    125
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    71,
+    -10,
+    126
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    71,
+    -10,
+    127
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    71,
+    -10,
+    128
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    72,
+    -10,
+    125
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    72,
+    -10,
+    126
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    72,
+    -10,
+    127
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    72,
+    -10,
+    128
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    73,
+    -10,
+    125
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    73,
+    -10,
+    126
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    73,
+    -10,
+    127
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    73,
+    -10,
+    128
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    74,
+    -10,
+    125
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    74,
+    -10,
+    126
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    74,
+    -10,
+    127
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    74,
+    -10,
+    128
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    75,
+    -10,
+    125
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    75,
+    -10,
+    126
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    75,
+    -10,
+    127
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    75,
+    -10,
+    128
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    65,
+    -10,
+    123
+   ],
+   "block": "every_tunnel:house_wardrobe[facing=east]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    65,
+    -9,
+    123
+   ],
+   "block": "every_tunnel:house_wardrobe[facing=east]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    65,
+    -8,
+    123
+   ],
+   "block": "every_tunnel:house_wardrobe[facing=east]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    65,
+    -10,
+    124
+   ],
+   "block": "every_tunnel:house_wardrobe[facing=east]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    65,
+    -9,
+    124
+   ],
+   "block": "every_tunnel:house_wardrobe[facing=east]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    65,
+    -8,
+    124
+   ],
+   "block": "every_tunnel:house_wardrobe[facing=east]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    66,
+    -10,
+    123
+   ],
+   "block": "every_tunnel:house_wardrobe[facing=east]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    66,
+    -9,
+    123
+   ],
+   "block": "every_tunnel:house_wardrobe[facing=east]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    66,
+    -8,
+    123
+   ],
+   "block": "every_tunnel:house_wardrobe[facing=east]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    66,
+    -10,
+    124
+   ],
+   "block": "every_tunnel:house_wardrobe[facing=east]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    66,
+    -9,
+    124
+   ],
+   "block": "every_tunnel:house_wardrobe[facing=east]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    66,
+    -8,
+    124
+   ],
+   "block": "every_tunnel:house_wardrobe[facing=east]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    70,
+    -10,
+    124
+   ],
+   "block": "every_tunnel:house_chair[facing=south]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    74,
+    -10,
+    124
+   ],
+   "block": "every_tunnel:house_chair[facing=south]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    68,
+    -10,
+    129
+   ],
+   "block": "every_tunnel:house_chair[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    72,
+    -10,
+    129
+   ],
+   "block": "every_tunnel:house_chair[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    77,
+    -8,
+    129
+   ],
+   "block": "every_tunnel:house_window[facing=west]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    67,
+    -6,
+    127
+   ],
+   "block": "every_tunnel:house_pendant[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    72,
+    -6,
+    127
+   ],
+   "block": "every_tunnel:house_pendant[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    69,
+    -10,
+    121
+   ],
+   "block": "every_tunnel:house_ottoman[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    67,
+    -10,
+    120
+   ],
+   "block": "every_tunnel:house_coffee_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    66,
+    -10,
+    120
+   ],
+   "block": "every_tunnel:house_coffee_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    64,
+    -10,
+    120
+   ],
+   "block": "every_tunnel:house_ottoman[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    62,
+    -10,
+    118
+   ],
+   "block": "every_tunnel:house_sofa[facing=east]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    62,
+    -10,
+    117
+   ],
+   "block": "every_tunnel:house_sofa[facing=east]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    62,
+    -10,
+    115
+   ],
+   "block": "every_tunnel:house_dresser[facing=east]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    62,
+    -10,
+    113
+   ],
+   "block": "every_tunnel:house_bookcase[facing=east]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    63,
+    -10,
+    110
+   ],
+   "block": "every_tunnel:house_coffee_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    62,
+    -10,
+    108
+   ],
+   "block": "every_tunnel:house_ottoman[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    64,
+    -10,
+    106
+   ],
+   "block": "every_tunnel:house_sofa[facing=south]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    65,
+    -10,
+    106
+   ],
+   "block": "every_tunnel:house_sofa[facing=south]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    68,
+    -10,
+    106
+   ],
+   "block": "every_tunnel:house_coffee_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    70,
+    -10,
+    107
+   ],
+   "block": "every_tunnel:house_dresser[facing=south]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    73,
+    -10,
+    106
+   ],
+   "block": "every_tunnel:house_ottoman[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    75,
+    -10,
+    106
+   ],
+   "block": "every_tunnel:house_sofa[facing=south]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    76,
+    -10,
+    106
+   ],
+   "block": "every_tunnel:house_sofa[facing=south]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    77,
+    -10,
+    108
+   ],
+   "block": "every_tunnel:house_coffee_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    76,
+    -10,
+    110
+   ],
+   "block": "every_tunnel:house_dresser[facing=west]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    77,
+    -10,
+    112
+   ],
+   "block": "every_tunnel:house_ottoman[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    77,
+    -10,
+    121
+   ],
+   "block": "every_tunnel:house_clock[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    69,
+    -10,
+    114
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    70,
+    -10,
+    114
+   ],
+   "block": "every_tunnel:house_table[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    62,
+    -9,
+    115
+   ],
+   "block": "every_tunnel:photo_frame[facing=east]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    67,
+    -8,
+    106
+   ],
+   "block": "every_tunnel:house_window[facing=south]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    72,
+    -8,
+    106
+   ],
+   "block": "every_tunnel:house_window[facing=south]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    62,
+    -8,
+    114
+   ],
+   "block": "every_tunnel:house_window[facing=east]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    62,
+    -8,
+    120
+   ],
+   "block": "every_tunnel:house_window[facing=east]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    77,
+    -8,
+    117
+   ],
+   "block": "every_tunnel:house_window[facing=west]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    66,
+    -6,
+    112
+   ],
+   "block": "every_tunnel:house_pendant[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    73,
+    -6,
+    112
+   ],
+   "block": "every_tunnel:house_pendant[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    70,
+    -6,
+    118
+   ],
+   "block": "every_tunnel:house_pendant[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    80,
+    -10,
+    107
+   ],
+   "block": "every_tunnel:house_dresser[facing=east]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    85,
+    -10,
+    106
+   ],
+   "block": "every_tunnel:house_dresser[facing=south]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    90,
+    -10,
+    107
+   ],
+   "block": "every_tunnel:house_dresser[facing=west]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    91,
+    -10,
+    118
+   ],
+   "block": "every_tunnel:house_dresser[facing=west]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    86,
+    -10,
+    121
+   ],
+   "block": "every_tunnel:house_dresser[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    81,
+    -10,
+    121
+   ],
+   "block": "every_tunnel:house_dresser[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    83,
+    -10,
+    111
+   ],
+   "block": "every_tunnel:house_dresser[facing=south]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    87,
+    -10,
+    115
+   ],
+   "block": "every_tunnel:house_dresser[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    90,
+    -10,
+    120
+   ],
+   "block": "every_tunnel:suite_bed[facing=east,head=true]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    89,
+    -10,
+    120
+   ],
+   "block": "every_tunnel:suite_bed[facing=east,head=false]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    88,
+    -10,
+    106
+   ],
+   "block": "every_tunnel:house_wardrobe[facing=south]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    88,
+    -9,
+    106
+   ],
+   "block": "every_tunnel:house_wardrobe[facing=south]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    89,
+    -10,
+    106
+   ],
+   "block": "every_tunnel:house_wardrobe[facing=south]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    89,
+    -9,
+    106
+   ],
+   "block": "every_tunnel:house_wardrobe[facing=south]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    88,
+    -10,
+    119
+   ],
+   "block": "every_tunnel:house_ottoman[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    79,
+    -10,
+    106
+   ],
+   "block": "every_tunnel:house_floor_lamp[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    91,
+    -10,
+    106
+   ],
+   "block": "every_tunnel:house_floor_lamp[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    79,
+    -10,
+    121
+   ],
+   "block": "every_tunnel:potted_plant",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    84,
+    -10,
+    112
+   ],
+   "block": "every_tunnel:house_rug[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    84,
+    -10,
+    113
+   ],
+   "block": "every_tunnel:house_rug[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    84,
+    -10,
+    114
+   ],
+   "block": "every_tunnel:house_rug[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    85,
+    -10,
+    112
+   ],
+   "block": "every_tunnel:house_rug[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    85,
+    -10,
+    113
+   ],
+   "block": "every_tunnel:house_rug[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    85,
+    -10,
+    114
+   ],
+   "block": "every_tunnel:house_rug[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    86,
+    -10,
+    112
+   ],
+   "block": "every_tunnel:house_rug[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    86,
+    -10,
+    113
+   ],
+   "block": "every_tunnel:house_rug[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    86,
+    -10,
+    114
+   ],
+   "block": "every_tunnel:house_rug[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    82,
+    -8,
+    106
+   ],
+   "block": "every_tunnel:house_window[facing=south]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    87,
+    -8,
+    106
+   ],
+   "block": "every_tunnel:house_window[facing=south]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    84,
+    -8,
+    121
+   ],
+   "block": "every_tunnel:house_window[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    89,
+    -8,
+    121
+   ],
+   "block": "every_tunnel:house_window[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    85,
+    -6,
+    113
+   ],
+   "block": "every_tunnel:house_pendant[facing=north]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    58,
+    -10,
+    106
+   ],
+   "block": "every_tunnel:house_dresser[facing=south]",
+   "_doc": "Rowan's house"
+  },
+  {
+   "at": [
+    62,
+    -10,
+    130
+   ],
+   "block": "every_tunnel:house_dresser[facing=north]",
+   "_doc": "Rowan's house"
+  }
+ ],
+ "cabin": {
+  "_doc": "The crane's control cabin on the platform's north edge, the side that looks at the hook (Phase 14 feedback): a glazed booth, walls y 6..9, a roof at y 10, the door in the west wall. The north wall is glass down to the floor (no dado), and one desk runs along it with the crane's panel, horn and garage button on it between a monitor at each end: the middle is low, so the view of the hook is clear. A rack of servers on the east side and a chair.",
+  "box": [
+   19,
+   66,
+   29,
+   73
+  ],
+  "y": 6,
+  "wall_height": 4,
+  "door": {
+   "x": 19,
+   "z": [
+    69,
+    70
+   ]
+  },
+  "desk": {
+   "z": 67,
+   "x": [
+    21,
+    27
+   ],
+   "facing": "south",
+   "on": {
+    "21": "every_tunnel:monitor_bank[cam=1,facing=south]",
+    "22": "every_tunnel:crt_screen[facing=south]",
+    "26": "every_tunnel:crt_screen[facing=south]",
+    "27": "every_tunnel:monitor_bank[cam=2,facing=south]"
+   }
+  },
+  "racks": {
+   "x": 27,
+   "z": [
+    69,
+    70,
+    71
+   ],
+   "facing": "west"
+  },
+  "chair": {
+   "at": [
+    22,
+    6,
+    69
+   ],
+   "block": "every_tunnel:office_chair[facing=north]"
+  },
+  "lamps": [
+   [
+    22,
+    69
+   ],
+   [
+    25,
+    69
+   ]
+  ]
+ },
+ "house_gates": {
+  "_doc": "Rowan's house (F5): its doors are full blocks in the doorways, opened and shut by the game. box is x0, z0, x1, z1 (ends out), y is from, to (to out).",
+  "house_hall_salon": {
+   "box": [
+    61,
+    109,
+    62,
+    112
+   ],
+   "y": [
+    -10,
+    -7
+   ],
+   "initial": "shut"
+  },
+  "house_kitchen_in": {
+   "box": [
+    52,
+    114,
+    55,
+    115
+   ],
+   "y": [
+    -10,
+    -7
+   ],
+   "initial": "open"
+  },
+  "house_kitchen_out": {
+   "box": [
+    61,
+    123,
+    62,
+    125
+   ],
+   "y": [
+    -10,
+    -7
+   ],
+   "initial": "shut"
+  },
+  "house_exit": {
+   "box": [
+    92,
+    112,
+    93,
+    115
+   ],
+   "y": [
+    -10,
+    -6
+   ],
+   "initial": "shut"
+  }
+ },
+ "boards": {
+  "_doc": "The living room's floor, all of it worn boards (F5): x0, z0, x1, z1 (ends out), over the pit.",
+  "floor": -11,
+  "rects": [
+   [
+    62,
+    106,
+    78,
+    122
+   ]
+  ]
+ },
+ "yard": {"_doc": "The game's ending (Ch2L4Exit): the ground laid outside dock 1's north wall, the fenced yard, the road out (x range) to its junction (cross_road: x0, z0, x1, z1), the belt of wood round it all (rectangles, the same), lamp posts and spruces (x, z, height).", "ground": [-6, -19, 49, 39], "fence": [18, 18, 48, 39], "road": [31, 41], "lamps": [[22, 24], [45, 24], [22, 35], [45, 35]], "trees": [[3, 24, 6], [6, 33, 5], [2, 12, 7], [10, 17, 6], [13, 28, 5], [12, 5, 7], [24, 8, 6], [44, 6, 6], [29, 3, 5], [45, 14, 5], [10, -10, 6], [24, -10, 7], [35, -10, 8], [41, -10, 6], [4, -1, 7], [27, 0, 5]], "cross_road": [0, -8, 41, -3], "woods": [[-6, -19, 49, -11], [-6, -11, 0, 40], [43, -11, 49, 1], [48, 28, 52, 39]]},
+ "chamber": {
+  "capsule": [
+   139,
+   114
+  ]
+ }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "every_tunnel:block/office_desk_edge",
+    "top": "every_tunnel:block/office_desk_laminate",
+    "side": "every_tunnel:block/office_desk_edge"
+  }
+}

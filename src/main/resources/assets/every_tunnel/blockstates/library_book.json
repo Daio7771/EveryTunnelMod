@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "every_tunnel:block/library_book"
+    },
+    "facing=east": {
+      "model": "every_tunnel:block/library_book",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "every_tunnel:block/library_book",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "every_tunnel:block/library_book",
+      "y": 270
+    }
+  }
+}

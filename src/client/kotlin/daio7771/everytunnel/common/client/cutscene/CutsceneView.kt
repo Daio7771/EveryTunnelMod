@@ -2,8 +2,10 @@ package daio7771.everytunnel.common.client.cutscene
 
 import daio7771.everytunnel.common.EveryTunnel
 import daio7771.everytunnel.common.client.effects.ScreenFade
+import daio7771.everytunnel.common.client.effects.WorldHush
 import daio7771.everytunnel.common.core.cutscene.CameraPose
 import daio7771.everytunnel.common.core.cutscene.DirectorScene
+import daio7771.everytunnel.common.core.cutscene.HoldSkip
 import daio7771.everytunnel.common.core.cutscene.SceneFrame
 import daio7771.everytunnel.common.core.cutscene.SkipPrompt
 import daio7771.everytunnel.common.core.cutscene.Timeline
@@ -15,6 +17,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents
 import net.fabricmc.fabric.api.networking.v1.PacketByteBufs
 import net.minecraft.client.MinecraftClient
+import net.minecraft.client.gui.DrawContext
 import net.minecraft.client.gui.screen.MessageScreen
 import net.minecraft.client.gui.screen.TitleScreen
 import net.minecraft.client.resource.language.I18n
@@ -67,6 +70,21 @@ object CutsceneView {
     ) {
         open val endsOnBlack: Boolean = false
 
+        /** Skipped by holding the jump key ([HoldSkip], the game's ending) instead of pressing it twice. */
+        open val holdToSkip: Boolean = false
+
+        /** Shown between the cinema's black bands (not for a picture that is a screen of its own, such as a television's). */
+        open val framed: Boolean = true
+
+        /** Another scene follows it: the screen stays black until that one begins ([SceneCurtain]). */
+        open val leadsOn: Boolean = false
+
+        /** The world is silent while it plays ([WorldHush]): a picture over the screen, with its own sounds. */
+        open val hushesWorld: Boolean = false
+
+        /** A picture over the whole screen at tick [t], under the bands and the subtitles (a scene drawn flat, not filmed). */
+        open fun draw(context: DrawContext, width: Int, height: Int, t: Double) {}
+
         open fun started(client: MinecraftClient, at: SceneFrame) {}
 
         open fun ticked(client: MinecraftClient, tick: Int) {}
@@ -118,25 +136,49 @@ object CutsceneView {
 
     val skip = SkipPrompt()
 
+    val hold = HoldSkip()
+
+    /** The notice of a scene skipped by holding shows until then (`Util.getMeasuringTimeMs`). */
+    var holdNoticeUntil = 0L
+        private set
+
+    private const val NOTICE_MS = 3000L
+
+    /** The scene playing is skipped by holding the key. */
+    fun holdsToSkip(): Boolean = kind.holdToSkip
+
+    /** A key went down on the [CutsceneScreen] of a scene skipped by holding: the notice, and the hold if it is the jump key. */
+    fun holdKey(jump: Boolean) {
+        holdNoticeUntil = Util.getMeasuringTimeMs() + NOTICE_MS
+        if (jump) hold.press(Util.getMeasuringTimeMs())
+    }
+
+    fun releaseHold() = hold.release()
+
     @JvmStatic
     fun active(): Boolean = frame != null
 
     fun register() {
+        SceneCurtain.register()
         ClientTickEvents.END_CLIENT_TICK.register(::tick)
         WorldRenderEvents.AFTER_ENTITIES.register(::drawPlayer)
-        ClientPlayConnectionEvents.DISCONNECT.register { _, client -> client.execute { stop(client, false) } }
+        ClientPlayConnectionEvents.DISCONNECT.register { _, client -> client.execute { stop(client, false, leaving = true) } }
     }
 
     /** Plays [scene] from [at] (a chapter's client calls this when its server says the scene begins). */
     fun start(client: MinecraftClient, scene: Kind, at: SceneFrame) {
         val player = client.player ?: return
         val world = client.world ?: return
-        if (active()) stop(client, false)
+        if (active()) stop(client, false, leaving = true)
+        SceneCurtain.taken()
+        WorldHush.set(client, scene.hushesWorld)
         kind = scene
         frame = at
         eyes = CameraPose(player.x, player.eyeY, player.z, player.yaw.toDouble(), player.pitch.toDouble())
         tick = 0
         skippedAt = 0L
+        hold.release()
+        holdNoticeUntil = 0L
         camera = CameraEntity(world).also { place(it, 0) }
         hudWasHidden = client.options.hudHidden
         perspective = client.options.perspective
@@ -155,8 +197,11 @@ object CutsceneView {
         client.setScreen(TitleScreen())
     }
 
-    /** The view back to the player, out of black if [skipped]. Safe to call when nothing plays. */
-    fun stop(client: MinecraftClient, skipped: Boolean) {
+    /**
+     * The view back to the player, out of black if [skipped]; or, if another scene follows, black until it begins. [leaving]: the view is going
+     * elsewhere at once (another scene over this one, or out of the world). Safe to call when nothing plays.
+     */
+    fun stop(client: MinecraftClient, skipped: Boolean, leaving: Boolean = false) {
         if (!active()) return
         val scene = kind
         frame = null
@@ -167,9 +212,14 @@ object CutsceneView {
         client.options.hudHidden = hudWasHidden
         client.options.perspective = perspective
         client.player?.let { client.setCameraEntity(it) }
+        if (scene.leadsOn && !leaving) {
+            SceneCurtain.raise(client)
+            return
+        }
         if (client.currentScreen is CutsceneScreen) client.setScreen(null)
+        WorldHush.set(client, false)
         // A skip, and the end of a scene that ends on black, give the view back out of black.
-        if (skipped || scene.endsOnBlack) {
+        if (!leaving && (skipped || scene.endsOnBlack)) {
             ScreenFade.fadeTo(1f, 0f)
             ScreenFade.fadeTo(0f, SKIP_FADE_OUT_S)
         }
@@ -178,12 +228,21 @@ object CutsceneView {
     /** The jump key, pressed on the [CutsceneScreen]: the first time a notice, the second a skip. */
     fun skipPressed() {
         if (skippedAt != 0L || !skip.press(Util.getMeasuringTimeMs())) return
+        skipNow()
+    }
+
+    private fun skipNow() {
         skippedAt = Util.getMeasuringTimeMs()
         ClientPlayNetworking.send(kind.skipPacket, PacketByteBufs.empty())
     }
 
+    /** The scene's own picture at this frame, if it has one. */
+    fun draw(context: DrawContext, width: Int, height: Int, tickDelta: Float) = kind.draw(context, width, height, tick + tickDelta.toDouble())
+
     /** How far the bands are in, at this frame. */
-    fun bands(tickDelta: Float): Double = kind.timeline().cutscene.bands(tick + tickDelta.toDouble())
+    fun bands(tickDelta: Float): Double = if (kind.framed) kind.timeline().cutscene.bands(tick + tickDelta.toDouble()) else 0.0
+
+    fun framed(): Boolean = kind.framed
 
     /** The subtitle on screen at this frame (translated), or null. */
     fun subtitle(tickDelta: Float): String? {
@@ -242,6 +301,7 @@ object CutsceneView {
     private fun tick(client: MinecraftClient) {
         val cam = camera ?: return
         client.player?.let(::standStill)
+        if (kind.holdToSkip && skippedAt == 0L && hold.complete(Util.getMeasuringTimeMs())) skipNow()
         val timeline = kind.timeline()
         if (tick < timeline.cutscene.totalTicks) tick++
         place(cam, tick)

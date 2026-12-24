@@ -1,0 +1,109 @@
+{
+  "variants": {
+    "facing=north,object=blueprint": {
+      "model": "every_tunnel:block/archive_prop_blueprint"
+    },
+    "facing=north,object=hard_hat": {
+      "model": "every_tunnel:block/archive_prop_hard_hat"
+    },
+    "facing=north,object=flask": {
+      "model": "every_tunnel:block/archive_prop_flask"
+    },
+    "facing=north,object=geiger": {
+      "model": "every_tunnel:block/archive_prop_geiger"
+    },
+    "facing=north,object=guard_light": {
+      "model": "every_tunnel:block/archive_prop_guard_light"
+    },
+    "facing=north,object=wire_cube": {
+      "model": "every_tunnel:block/archive_prop_wire_cube"
+    },
+    "facing=north,object=loot": {
+      "model": "every_tunnel:block/archive_prop_loot"
+    },
+    "facing=east,object=blueprint": {
+      "model": "every_tunnel:block/archive_prop_blueprint",
+      "y": 90
+    },
+    "facing=east,object=hard_hat": {
+      "model": "every_tunnel:block/archive_prop_hard_hat",
+      "y": 90
+    },
+    "facing=east,object=flask": {
+      "model": "every_tunnel:block/archive_prop_flask",
+      "y": 90
+    },
+    "facing=east,object=geiger": {
+      "model": "every_tunnel:block/archive_prop_geiger",
+      "y": 90
+    },
+    "facing=east,object=guard_light": {
+      "model": "every_tunnel:block/archive_prop_guard_light",
+      "y": 90
+    },
+    "facing=east,object=wire_cube": {
+      "model": "every_tunnel:block/archive_prop_wire_cube",
+      "y": 90
+    },
+    "facing=east,object=loot": {
+      "model": "every_tunnel:block/archive_prop_loot",
+      "y": 90
+    },
+    "facing=south,object=blueprint": {
+      "model": "every_tunnel:block/archive_prop_blueprint",
+      "y": 180
+    },
+    "facing=south,object=hard_hat": {
+      "model": "every_tunnel:block/archive_prop_hard_hat",
+      "y": 180
+    },
+    "facing=south,object=flask": {
+      "model": "every_tunnel:block/archive_prop_flask",
+      "y": 180
+    },
+    "facing=south,object=geiger": {
+      "model": "every_tunnel:block/archive_prop_geiger",
+      "y": 180
+    },
+    "facing=south,object=guard_light": {
+      "model": "every_tunnel:block/archive_prop_guard_light",
+      "y": 180
+    },
+    "facing=south,object=wire_cube": {
+      "model": "every_tunnel:block/archive_prop_wire_cube",
+      "y": 180
+    },
+    "facing=south,object=loot": {
+      "model": "every_tunnel:block/archive_prop_loot",
+      "y": 180
+    },
+    "facing=west,object=blueprint": {
+      "model": "every_tunnel:block/archive_prop_blueprint",
+      "y": 270
+    },
+    "facing=west,object=hard_hat": {
+      "model": "every_tunnel:block/archive_prop_hard_hat",
+      "y": 270
+    },
+    "facing=west,object=flask": {
+      "model": "every_tunnel:block/archive_prop_flask",
+      "y": 270
+    },
+    "facing=west,object=geiger": {
+      "model": "every_tunnel:block/archive_prop_geiger",
+      "y": 270
+    },
+    "facing=west,object=guard_light": {
+      "model": "every_tunnel:block/archive_prop_guard_light",
+      "y": 270
+    },
+    "facing=west,object=wire_cube": {
+      "model": "every_tunnel:block/archive_prop_wire_cube",
+      "y": 270
+    },
+    "facing=west,object=loot": {
+      "model": "every_tunnel:block/archive_prop_loot",
+      "y": 270
+    }
+  }
+}

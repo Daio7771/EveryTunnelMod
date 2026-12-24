@@ -1,0 +1,201 @@
+{
+ "_doc": [
+  "Chapter 2, Level 3: The Archives. Everything the map is made of, as data: tools/map/chapter2/ch2l3/generate.py reads this file and writes",
+  "the plan the mod builds. Change this file and run the tool again; never edit what it writes.",
+  "Plan coordinates: x east, z south, y up; every floor is at y 0 (a space's floor is the y of its first cell of air, its floor's blocks lie one under).",
+  "A space's box is [x0, z0, x1, z1] with the far ends left out. A space with `mirror` also gets a copy turned over the line x = mirror_axis / 2",
+  "(id and zone as `mirror` says). Spaces with a `zone` make that zone (the box round all of them). The maze's spaces come from `maze`.",
+  "Anchors: pos [x, y, z] (y over the floor), yaw (0 south, 90 west, 180 north, 270 east), kind (only for the picture): checkpoint, crt, hunter, hide,",
+  "redwall, teleport, object, pillar, cloud. F1 is geometry only: nothing here does anything yet but the Big Door's gates."
+ ],
+ "origin": [1024, 64, 1536],
+ "dimension": "minecraft:overworld",
+ "mirror_axis": 64,
+ "seed": 3,
+
+ "styles": {
+  "_doc": "Each role is a block or a weighted mix [[block, weight]...] (the mod picks one for each cell, as Level 2's). dado: the wall up to waist height, trim: the row over it, upper: over that.",
+  "wood": {
+   "_doc": "F10A: the neglected 1970s office, the mod's own blocks (generate.py, office_*): strip parquet worn in places, dark panelling, the chair rail, striped wallpaper with the odd stain, acoustic ceiling tiles",
+   "floor": [["every_tunnel:office_parquet", 5], ["every_tunnel:office_parquet_worn", 3]],
+   "dado": "every_tunnel:office_panel",
+   "trim": "every_tunnel:office_trim",
+   "upper": [["every_tunnel:office_wallpaper", 6], ["every_tunnel:office_wallpaper_stained", 2]],
+   "ceiling": "every_tunnel:office_ceiling",
+   "light": {"level": 7, "spacing": 4}
+  },
+  "archive": {
+   "_doc": "F10B: the maze's own shell, the archive (generate.py, archive_*): grey linoleum, filing cabinets for the dado with their tops for the row over it, shelving of files and boxes above, a low grey ceiling tile. level.py gives it to the maze's spaces",
+   "floor": [["every_tunnel:archive_linoleum", 5], ["every_tunnel:archive_linoleum_worn", 3]],
+   "dado": [["every_tunnel:archive_cabinet", 6], ["every_tunnel:archive_cabinet_scuffed", 2]],
+   "trim": "every_tunnel:archive_trim",
+   "upper": [["every_tunnel:archive_shelf", 5], ["every_tunnel:archive_shelf_boxes", 3]],
+   "ceiling": "every_tunnel:archive_ceiling",
+   "light": {"level": 7, "spacing": 4}
+  },
+  "lift": {
+   "floor": "minecraft:smooth_stone", "dado": "every_tunnel:lift_cab", "trim": "every_tunnel:lift_cab", "upper": "every_tunnel:lift_cab",
+   "ceiling": "every_tunnel:lift_cab", "light": {"level": 14, "spacing": 4}
+  },
+  "chase": {
+   "_doc": "F9: the last corridor's bleached paper (every_tunnel:chase_wall / chase_floor), as bright as the white void; its blocks glow at 15 themselves, so the space has no fill light (nolight)",
+   "floor": "every_tunnel:chase_floor", "dado": "every_tunnel:chase_wall", "trim": "every_tunnel:chase_wall", "upper": "every_tunnel:chase_wall",
+   "ceiling": "every_tunnel:chase_wall", "light": {"level": 15, "spacing": 3}
+  },
+  "vent": {
+   "floor": "minecraft:polished_andesite", "dado": "minecraft:smooth_stone", "trim": "minecraft:stone_bricks", "upper": "minecraft:smooth_stone",
+   "ceiling": "minecraft:stone_bricks", "light": {"level": 12, "spacing": 4}
+  },
+  "garage": {
+   "_doc": "F7.5: what the seven halls' shell is where Chapter 1's generator sets nothing (garages.py); the stand-ins its world pack re-skins",
+   "floor": "minecraft:gray_concrete", "dado": "minecraft:light_gray_concrete", "trim": "minecraft:light_gray_concrete", "upper": "minecraft:light_gray_concrete",
+   "ceiling": "minecraft:smooth_stone", "light": {"level": 0, "spacing": 99}
+  },
+  "stone_hall": {
+    "_doc": "F13: the hall behind the library's north wall, where the Final Level door stands: bare rock and stone bricks, a plain door in its far wall, lit low by two lanterns (decor.py, library_gate)",
+    "floor": [["minecraft:stone_bricks", 4], ["minecraft:cracked_stone_bricks", 2], ["minecraft:polished_andesite", 2]],
+    "dado": [["minecraft:stone", 5], ["minecraft:andesite", 3], ["minecraft:cobblestone", 1]],
+    "trim": [["minecraft:stone", 5], ["minecraft:andesite", 3], ["minecraft:cobblestone", 1]],
+    "upper": [["minecraft:stone", 5], ["minecraft:andesite", 3], ["minecraft:cobblestone", 1]],
+    "ceiling": [["minecraft:stone", 5], ["minecraft:andesite", 3]],
+    "light": {"level": 9, "spacing": 4}
+  },
+  "white": {
+   "floor": "every_tunnel:white_void", "dado": "every_tunnel:white_void", "trim": "every_tunnel:white_void", "upper": "every_tunnel:white_void",
+   "ceiling": "every_tunnel:white_void", "light": {"level": 15, "spacing": 3}
+  },
+  "lab": {
+   "_doc": "F12A: the prologue's laboratory (tools/prologue/chapter2/room.py), seen through the cut wall of the Past hall: white concrete walls, a grey first course (decor.py past), a light grey floor; its lamps are the plan's own blocks, so the space has no fill light (nolight)",
+   "floor": "minecraft:light_gray_concrete", "dado": "minecraft:gray_concrete", "trim": "minecraft:white_concrete", "upper": "minecraft:white_concrete",
+   "ceiling": "minecraft:white_concrete", "light": {"level": 0, "spacing": 99}
+  }
+ },
+
+ "blocks": {
+  "lamp": "minecraft:lantern[hanging=true]",
+  "pipe": "every_tunnel:ceiling_pipe[type=top]",
+  "crt": "every_tunnel:crt_screen[facing={facing}]",
+    "archive_prop": "every_tunnel:archive_prop[facing={facing},object={kind}]",
+  "chalk_frame": "every_tunnel:chalk_frame[facing={facing},object={kind}]",
+  "shelf": "every_tunnel:office_shelf",
+  "desk": "every_tunnel:office_desk_wood",
+  "desk_top": "every_tunnel:office_desk_top[type=bottom]",
+  "brass": "every_tunnel:big_door_frame",
+  "rug": "minecraft:red_carpet",
+  "redwall": "minecraft:iron_bars",
+  "hide_cover": "every_tunnel:archive_boxes",
+  "hide_marker": "minecraft:soul_lantern[hanging=true]"
+ },
+
+ "spaces": [
+  {"id": "reception", "box": [20, 161, 44, 177], "height": 4, "zone": "zone_reception"},
+  {"id": "lift", "box": [29, 177, 35, 180], "height": 4, "style": "lift", "zone": "zone_reception"},
+
+  {"id": "corridor", "box": [30, 124, 33, 161], "height": 4, "zone": "zone_corridor"},
+  {"id": "office_hard_hat", "box": [21, 152, 29, 160], "zone": "zone_hard_hat"},
+  {"id": "door_hard_hat", "box": [29, 154, 30, 157]},
+  {"id": "office_flask", "box": [34, 143, 42, 151], "zone": "zone_flask"},
+  {"id": "door_flask", "box": [33, 145, 34, 148]},
+  {"id": "office_blueprint", "box": [21, 134, 29, 142], "zone": "zone_blueprint"},
+  {"id": "door_blueprint", "box": [29, 136, 30, 139]},
+  {"id": "office_loot_a", "box": [34, 125, 42, 133], "zone": "zone_loot_a"},
+  {"id": "door_loot_a", "box": [33, 127, 34, 130]},
+
+  {"id": "junction", "box": [28, 116, 36, 124], "zone": "zone_junction"},
+  {"id": "arm_w0", "box": [26, 113, 30, 117], "zone": "zone_junction", "mirror": {"id": "arm_e0", "zone": "zone_junction"}},
+  {"id": "arm_w1", "box": [24, 111, 28, 115], "zone": "zone_junction", "mirror": {"id": "arm_e1", "zone": "zone_junction"}},
+  {"id": "arm_w2", "box": [22, 109, 26, 113], "zone": "zone_junction", "mirror": {"id": "arm_e2", "zone": "zone_junction"}},
+  {"id": "arm_w3", "box": [20, 107, 24, 111], "zone": "zone_junction", "mirror": {"id": "arm_e3", "zone": "zone_junction"}},
+  {"id": "arm_w4", "box": [18, 105, 22, 109], "zone": "zone_junction", "mirror": {"id": "arm_e4", "zone": "zone_junction"}},
+  {"id": "arm_w5", "box": [16, 105, 20, 109], "zone": "zone_junction", "mirror": {"id": "arm_e5", "zone": "zone_junction"}},
+
+  {"id": "hall_w", "box": [16, 73, 19, 112], "zone": "zone_halls", "mirror": {"id": "hall_e", "zone": "zone_halls"}},
+  {"id": "hall_n", "box": [16, 73, 48, 76], "zone": "zone_halls"},
+  {"id": "office_loot_b", "box": [7, 100, 15, 108], "zone": "zone_loot_b", "mirror": {"id": "office_wire_cube", "zone": "zone_wire_cube"}},
+  {"id": "door_loot_b", "box": [15, 102, 16, 105], "mirror": {"id": "door_wire_cube"}},
+  {"id": "office_geiger", "box": [7, 91, 15, 99], "zone": "zone_geiger", "mirror": {"id": "office_guard_light", "zone": "zone_guard_light"}},
+  {"id": "door_geiger", "box": [15, 93, 16, 96], "mirror": {"id": "door_guard_light"}},
+
+  {"id": "theater", "box": [20, 77, 44, 104], "height": 8, "zone": "zone_theater"},
+  {"id": "door_theater_w", "box": [19, 82, 20, 85], "mirror": {"id": "door_theater_e"}},
+
+  {"id": "pillars", "box": [20, 52, 44, 72], "height": 8, "zone": "zone_pillars"},
+  {"id": "door_pillars", "box": [29, 72, 32, 73]},
+  {"id": "bigdoor_hall", "box": [29, 48, 32, 52], "zone": "zone_pillars"},
+
+  {"id": "vent", "box": [62, 1, 78, 10], "height": 3, "style": "vent", "zone": "zone_ventilation"},
+  {"id": "vent_door", "box": [60, 1, 62, 4], "height": 3, "style": "vent"},
+  {"id": "duct", "box": [78, 3, 92, 6], "height": 3, "style": "vent", "zone": "zone_ventilation"},
+  {"id": "exit_pit", "box": [85, 3, 92, 6], "floor": -14, "height": 14, "style": "white", "nolight": true, "zone": "zone_exit_pit",
+   "_doc": "F9a: the white pit under the duct's last seven blocks (right up to the EXIT door's wall): the floor over it (the plan gate exit_floor) breaks when the player nears the door"},
+
+  {"id": "white_room", "box": [100, 16, 112, 28], "height": 5, "style": "white", "zone": "zone_white_room"},
+  {"id": "horizon_hall", "box": [70, 14, 99, 30], "height": 8, "style": "white", "nolight": true, "_doc": "F9B: the hall behind the White Room's west window (decor.py, horizon): nobody walks in it, a wall of barrier blocks closes the window and its far wall is plain black. In the free ground west of the White Room (x 70..98, z 14..29: the maze ends at x 60 and the Ventilation at z 10), its east wall the White Room's own"},
+  {"id": "door_white_start", "box": [112, 21, 113, 23], "height": 3, "style": "white"},
+  {"id": "white_door_hall", "box": [113, 21, 119, 23], "height": 3, "style": "white", "zone": "zone_white_room"},
+  {"id": "final_room", "box": [100, 84, 112, 96], "height": 5, "style": "white", "zone": "zone_final"},
+  {"id": "door_white_final", "box": [112, 89, 113, 91], "height": 3, "style": "white"},
+  {"id": "final_door_hall", "box": [113, 89, 119, 91], "height": 3, "style": "white", "zone": "zone_final"},
+  {"id": "chase", "box": [100, 2, 250, 7], "height": 5, "style": "chase", "zone": "zone_chase", "nolight": true,
+   "_doc": "F8c: the chase corridor, in the free strip north of the first garage (z 2..6: its walls at z 1 and 7 touch no other space; the garages start at z 10). Its z is checked: no space of the plan may overlap another (checks.py), the first version of this corridor ran through the second garage's corridor"},
+  {"id": "end_room", "box": [250, 2, 255, 7], "height": 5, "style": "lift", "zone": "zone_end"},
+  {"id": "past_lab", "box": [130, 40, 150, 49], "height": 5, "style": "lab", "zone": "zone_past_lab", "nolight": true,
+   "_doc": "F12A: the prologue's room (20 x 9 x 5 of air, the bench along its north wall), nobody walks in it: its south wall is cut away (decor.py, past) and a barrier closes the cut. In the free ground between the maze and the garages (x 126..154, z 40..64: nothing else of the plan lies there; the garages start at x 177)"},
+  {"id": "past_hall", "box": [126, 50, 154, 64], "height": 5, "style": "white", "zone": "zone_past",
+   "_doc": "F12A: the white hall the player is brought to, south of the lab, its north wall the lab's south wall (the player looks north through the cut)"},
+  {"id": "library_gate", "box": [284, 48, 300, 59], "height": 15, "style": "stone_hall", "zone": "zone_library_gate",
+   "_doc": "F13: the hall north of the library's north wall (shared: the wall's 6 x 4 gap is a plug, plan gates library_gate_plug_*), 16 x 11 and 15 high; the Final Level door stands in its far wall (decor.py, library_gate)"},
+  {"id": "library_gate_beyond", "box": [291, 45, 294, 47], "floor": 0, "height": 4, "style": "white", "zone": "zone_library_gate",
+   "_doc": "F13: behind the Final Level door (its leaf is the shell between this slit and the hall): white, 3 wide and 4 high, on the hall's floor"},
+  {"id": "library", "box": [272, 60, 312, 100], "height": 6, "style": "wood", "zone": "zone_library",
+   "_doc": "F12B-1: the library of the fourth dimension, a reduced copy (40 x 40) of Chapter 1 Level 3's library, an island outside the plan to the east (the plan reaches x 255): decor.py, library"}
+ ],
+
+ "maze": {
+  "_doc": "Cells of 3 x 3 air with walls of 1, grid from x = 0, z = 0; depth first from the entrance with the seed, plus a few loops. The entrance is where the Big Door's hall meets it, the goal where the ventilation does.",
+  "cols": 15, "rows": 12, "entrance": [7, 11], "goal": [14, 0], "loops": 7, "seed": 11,
+  "crts": 9, "hunters": 6, "redwalls": 3, "hides": 10, "clouds": 2
+ },
+
+ "offices": [
+  {"id": "hard_hat", "door": "east", "object": "Hard Hat"},
+  {"id": "flask", "door": "west", "object": "Flask"},
+  {"id": "blueprint", "door": "east", "object": "Blueprint"},
+  {"id": "loot_a", "door": "west", "object": "Loot"},
+  {"id": "loot_b", "door": "east", "object": "Loot"},
+  {"id": "geiger", "door": "east", "object": "Geiger counter"},
+  {"id": "wire_cube", "door": "west", "object": "Wire Cube"},
+  {"id": "guard_light", "door": "west", "object": "Guard Light"}
+ ],
+
+ "pillars": ["blueprint", "hard_hat", "flask", "geiger", "guard_light", "wire_cube"],
+ "_pillars_doc": "F3: the object each of the six pillars takes, pillar 1 first (the plan's order): the chalk frame on a pillar shows its object. level.json's 'pillars' says the same to the game.",
+
+ "crt": [
+  {"id": "crt_reception", "zone": "zone_reception", "at": [38, 161], "y": 0, "facing": "south"},
+  {"id": "crt_theater", "zone": "zone_theater", "at": [22, 79], "y": 1, "facing": "south"}
+ ],
+
+ "anchors": [
+  {"id": "reception_wake", "zone": "zone_reception", "pos": [32.0, 0, 174.5], "yaw": 180, "kind": "checkpoint", "_doc": "Checkpoint 1: where the player stands on entering the level"},
+  {"id": "cp2_pillars", "zone": "zone_pillars", "pos": [30.5, 0, 68.5], "yaw": 180, "kind": "checkpoint", "_doc": "Checkpoint 2"},
+  {"id": "big_door", "zone": "zone_pillars", "pos": [30.5, 0, 50.5], "yaw": 180, "kind": "object", "_doc": "In front of the Big Door, inside the hall"},
+  {"id": "cp3_ventilation", "zone": "zone_ventilation", "pos": [66.5, 0, 5.5], "yaw": 270, "kind": "checkpoint", "_doc": "Checkpoint 3"},
+  {"id": "tp_escape", "zone": "zone_exit_pit", "pos": [88.5, -3, 4.5], "yaw": 270, "kind": "pit", "_doc": "The fall: the white takes the player here, in the pit under the duct's last stretch (its hop has a wide radius: the pit is 7 x 3)"},
+  {"id": "exit_door", "zone": "zone_ventilation", "pos": [91.5, 0, 4.5], "yaw": 270, "kind": "exit", "_doc": "The EXIT door's front: the floor starts to crack when the player is near it"},
+  {"id": "cp4_white_room", "zone": "zone_white_room", "pos": [103.5, 0, 22.0], "yaw": 270, "kind": "checkpoint", "_doc": "Checkpoint 4, where the teleport from the Ventilation arrives: facing the door, straight ahead", "island": "white_room"},
+  {"id": "tp_white_door", "zone": "zone_white_room", "pos": [117.5, 0, 22.0], "yaw": 270, "kind": "teleport", "_doc": "Through the White Room's door: on to the first garage", "island": "white_room"},
+  {"id": "final_door_in", "zone": "zone_final", "pos": [104.5, 0, 90.0], "yaw": 270, "kind": "teleport", "_doc": "Where the fall ends: before the final door", "island": "final"},
+  {"id": "tp_final_door", "zone": "zone_final", "pos": [117.5, 0, 90.0], "yaw": 270, "kind": "teleport", "_doc": "Through the final door: on to the chase", "island": "final"},
+  {"id": "cp5_chase", "zone": "zone_chase", "pos": [102.5, 0, 4.5], "yaw": 270, "kind": "checkpoint", "island": "chase", "_doc": "Checkpoint 5: the chase starts here and the hall collapses behind"},
+  {"id": "chase_end", "zone": "zone_chase", "pos": [247.5, 0, 4.5], "yaw": 270, "kind": "teleport", "island": "chase", "_doc": "The end of the chase, into the End room"},
+  {"id": "lift_door", "zone": "zone_chase", "pos": [248.5, 0, 4.5], "yaw": 270, "kind": "object", "island": "chase", "_doc": "In front of the lift's door at the corridor's end: it opens when a player is near (F8d)"},
+  {"id": "end", "zone": "zone_end", "pos": [252.5, 0, 4.5], "yaw": 270, "kind": "object", "island": "end", "_doc": "The middle of the lift cab: standing here ends the level"},
+  {"id": "past_arrival", "zone": "zone_past", "pos": [140.5, 0, 57.0], "yaw": 180, "kind": "teleport", "island": "past", "_doc": "F12A: where the lift's ending brings the player: in the Past hall, facing north, the cut wall ahead"},
+  {"id": "past_scientist", "zone": "zone_past_lab", "pos": [144.5, 0, 42.5], "yaw": 180, "kind": "object", "island": "past_lab", "_doc": "F12A: where the scientist stands (the prologue's own place, room.py SCIENTIST, shifted by the lab's corner 130, 40), his back to the cut wall, at his bench"},
+  {"id": "library_arrival", "zone": "zone_library", "pos": [292.5, 0, 86.5], "yaw": 180, "kind": "teleport", "island": "library", "_doc": "F12B-1: where the player appears in the library (the Past's cut to white, 12B-4) and where a death brings them back: in the clearing, facing the desk"},
+  {"id": "library_pale_home", "zone": "zone_library", "pos": [277.5, 0, 97.5], "yaw": 270, "kind": "object", "island": "library", "_doc": "F12B-1: where the Pale man (the corrupted scientist) starts, in the far south-west corner between the last row and the wall's shelves"}
+  ,
+  {"id": "library_gate_door", "zone": "zone_library_gate", "pos": [292.0, 0, 55.5], "yaw": 0, "kind": "object", "island": "library_gate", "_doc": "F13: in the hall, facing the Final Level door in its far wall (the door opens when a player is near this place)"}
+ ]
+}

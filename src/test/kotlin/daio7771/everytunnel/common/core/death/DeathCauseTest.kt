@@ -12,6 +12,7 @@ class DeathCauseTest {
         assertEquals(DeathCause.OBSERVER, DeathCause.of(3, "every_tunnel:observer", "minecraft:mob_attack"))
         assertEquals(DeathCause.HUNTERS, DeathCause.of(5, "every_tunnel:hunter", "minecraft:mob_attack"))
         assertEquals(DeathCause.CLOUD, DeathCause.of(5, "every_tunnel:distortion_cloud", "minecraft:indirect_magic"))
+        assertEquals(DeathCause.ARCHIVIST, DeathCause.of(false, "every_tunnel:archive_hunter", "minecraft:mob_attack"))
     }
 
     @Test

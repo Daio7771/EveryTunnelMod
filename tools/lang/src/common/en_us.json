@@ -58,6 +58,10 @@
   "menu.every_tunnel.spoiler.line2": "Playing it first gives away how Chapter 1 ends.",
   "menu.every_tunnel.spoiler.play": "PLAY ANYWAY",
   "menu.every_tunnel.spoiler.back": "BACK",
+  "menu.every_tunnel.notice.title": "WARNING",
+  "menu.every_tunnel.notice.flashing": "This game has flashing lights, sudden loud noises and jumpscares. If you have epilepsy or are sensitive to flashing lights, play with caution or do not play.",
+  "menu.every_tunnel.notice.development": "Every Tunnel is a product in development: not all of the game has been polished yet.",
+  "menu.every_tunnel.notice.prompt": "Press any key to continue",
   "menu.every_tunnel.continue": "CONTINUE",
   "menu.every_tunnel.options": "OPTIONS",
   "menu.every_tunnel.guide": "GUIDE",
@@ -398,5 +402,6 @@
   "achievement.every_tunnel.guard_note": "Salary Review",
   "achievement.every_tunnel.guard_note.description": "You read a note from a room that was not there before.",
   "achievement.every_tunnel.every_final": "Every Final",
-  "achievement.every_tunnel.every_final.description": "You left before the Director's office. The title remembered."
+  "achievement.every_tunnel.every_final.description": "You left before the Director's office. The title remembered.",
+  "message.every_tunnel.skip_scene_hold": "Hold %s to skip"
 }

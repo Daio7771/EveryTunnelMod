@@ -10724,6 +10724,66 @@
           }
         }
       }
+    },
+    "animation.observant_guard.still": {
+      "loop": true,
+      "animation_length": 1.0,
+      "bones": {
+        "body": {
+          "rotation": {
+            "0": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "head": {
+          "rotation": {
+            "0": [
+              0,
+              -2,
+              -4
+            ]
+          }
+        },
+        "pupil": {
+          "position": {
+            "0": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "left_arm": {
+          "rotation": {
+            "0": [
+              1,
+              0,
+              1
+            ]
+          }
+        },
+        "right_arm": {
+          "rotation": {
+            "0": [
+              0,
+              0,
+              -1
+            ]
+          }
+        },
+        "sleeve_thread": {
+          "rotation": {
+            "0": [
+              0,
+              0,
+              -2
+            ]
+          }
+        }
+      }
     }
   },
   "geckolib_format_version": 2

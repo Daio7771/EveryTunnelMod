@@ -14,6 +14,7 @@ import net.minecraft.client.render.entity.model.EntityModelLayers
 import net.minecraft.client.model.ModelPart
 import net.minecraft.client.util.math.MatrixStack
 import net.minecraft.util.Identifier
+import net.minecraft.util.math.Vec3d
 import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.sin
@@ -35,6 +36,10 @@ class FactoryNpcRenderer(context: EntityRendererFactory.Context) :
     ) {
 
     override fun getTexture(entity: FactoryNpcEntity): Identifier = TEXTURES.getValue(Ch2L1Skins.orDefault(entity.skin))
+
+    /** Cowering uses the sneak's bend, which (as for a sneaking player) sits the model an eighth of a block lower. */
+    override fun getPositionOffset(entity: FactoryNpcEntity, tickDelta: Float): Vec3d =
+        if (entity.npcPose == Ch2L1Pose.COWERING) Vec3d(0.0, -0.125, 0.0) else super.getPositionOffset(entity, tickDelta)
 
     override fun render(entity: FactoryNpcEntity, yaw: Float, tickDelta: Float, matrices: MatrixStack, vertexConsumers: VertexConsumerProvider, light: Int) {
         super.render(entity, yaw, tickDelta, matrices, vertexConsumers, light)
@@ -67,6 +72,7 @@ class FactoryNpcRenderer(context: EntityRendererFactory.Context) :
     /** The player's model, with the arms and head of what the entity is doing. */
     private class FactoryNpcModel(root: ModelPart) : BipedEntityModel<FactoryNpcEntity>(root) {
         override fun setAngles(entity: FactoryNpcEntity, limbAngle: Float, limbDistance: Float, animationProgress: Float, headYaw: Float, headPitch: Float) {
+            sneaking = entity.npcPose == Ch2L1Pose.COWERING
             super.setAngles(entity, limbAngle, limbDistance, animationProgress, headYaw, headPitch)
             val t = animationProgress
             val phase = (entity.id % 17) * 0.37f
@@ -167,6 +173,41 @@ class FactoryNpcRenderer(context: EntityRendererFactory.Context) :
                     leftArm.pitch = -1.05f
                     rightArm.yaw = -0.05f - apart
                     leftArm.yaw = 0.05f + apart
+                }
+                Ch2L1Pose.COWERING -> {
+                    // Crouched (the sneak's bend), both forearms over the head, the head down, the whole body shaking.
+                    val shake = sin(t * 3.4f + phase) * 0.06f
+                    rightArm.pitch = -2.7f + shake
+                    leftArm.pitch = -2.7f - shake
+                    rightArm.yaw = -0.55f
+                    leftArm.yaw = 0.55f
+                    rightArm.roll = 0.35f
+                    leftArm.roll = -0.35f
+                    head.pitch = 0.7f + sin(t * 2.9f + phase) * 0.04f
+                    head.yaw = sin(t * 2.3f + phase) * 0.04f
+                    body.roll = sin(t * 3.1f + phase) * 0.02f
+                }
+                Ch2L1Pose.HANDS_UP -> {
+                    rightArm.pitch = -2.85f
+                    leftArm.pitch = -2.85f
+                    rightArm.roll = 0.28f
+                    leftArm.roll = -0.28f
+                }
+                Ch2L1Pose.CUFFED -> {
+                    // The wrists together at the small of the back, the head hanging; nothing makes him look up.
+                    rightArm.pitch = 0.6f
+                    leftArm.pitch = 0.6f
+                    rightArm.roll = -0.3f
+                    leftArm.roll = 0.3f
+                    head.pitch = 0.62f + sin(t * 0.05f + phase) * 0.02f
+                    head.yaw = 0f
+                }
+                Ch2L1Pose.CUFFING -> {
+                    rightArm.pitch = -0.85f + sin(t * 0.5f + phase) * 0.05f
+                    leftArm.pitch = -0.85f - sin(t * 0.5f + phase) * 0.05f
+                    rightArm.yaw = -0.2f
+                    leftArm.yaw = 0.2f
+                    head.pitch += 0.25f
                 }
                 Ch2L1Pose.NONE -> {}
             }

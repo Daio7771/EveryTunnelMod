@@ -27,7 +27,7 @@ import org.lwjgl.glfw.GLFW
  *
  * Texts: `death.every_tunnel.<cause>`, `.<cause>.tip` and `death.every_tunnel.try_again` in the lang file.
  */
-class DeathScreen private constructor(private val cause: DeathCause) : Screen(Text.translatable("death.every_tunnel.you_died")) {
+class DeathScreen private constructor(private val causeId: String) : Screen(Text.translatable("death.every_tunnel.you_died")) {
 
     private val openedMs = Util.getMeasuringTimeMs()
     private var answered = false
@@ -42,18 +42,30 @@ class DeathScreen private constructor(private val cause: DeathCause) : Screen(Te
         if (alpha < 5) return
         val colour = (alpha shl 24) or COLOUR
         var y: Float
-        if (cause == DeathCause.OTHER) {
+        if (causeId == DeathCause.OTHER.id) {
             y = height / 2f - 9 * NAME_SCALE
             drawCentered(context, Text.translatable("death.every_tunnel.you_died"), NAME_SCALE, y, colour)
             y += 9 * NAME_SCALE + 20
         } else {
-            val tip = textRenderer.wrapLines(Text.translatable("death.every_tunnel.${cause.id}.tip"), TIP_WIDTH)
-            val block = 9 * KILLED_BY_SCALE + 4 + 9 * NAME_SCALE + 12 + tip.size * 11 + 20 + 9
+            val tip = textRenderer.wrapLines(Text.translatable("death.every_tunnel.$causeId.tip"), TIP_WIDTH)
+            val trap = causeId.startsWith(DeathHooks.TRAP_PREFIX)
+            // A trap's line is a sentence: it is wrapped, at the smaller size.
+            val what = textRenderer.wrapLines(Text.translatable("death.every_tunnel.$causeId"), TIP_WIDTH)
+            val named = if (trap) what.size * 11f else 9 * NAME_SCALE
+            val block = 9 * KILLED_BY_SCALE + 4 + named + 12 + tip.size * 11 + 20 + 9
             y = height / 2f - block / 2
-            drawCentered(context, Text.translatable("death.every_tunnel.killed_by"), KILLED_BY_SCALE, y, colour)
+            drawCentered(context, Text.translatable(if (trap) "death.every_tunnel.you_died" else "death.every_tunnel.killed_by"), KILLED_BY_SCALE, y, colour)
             y += 9 * KILLED_BY_SCALE + 4
-            drawCentered(context, Text.translatable("death.every_tunnel.${cause.id}"), NAME_SCALE, y, colour)
-            y += 9 * NAME_SCALE + 12
+            if (trap) {
+                for (line in what) {
+                    context.drawText(textRenderer, line, (width - textRenderer.getWidth(line)) / 2, y.toInt(), (alpha shl 24) or 0xEEEEEE, false)
+                    y += 11
+                }
+                y += 12
+            } else {
+                drawCentered(context, Text.translatable("death.every_tunnel.$causeId"), NAME_SCALE, y, colour)
+                y += 9 * NAME_SCALE + 12
+            }
             for (line in tip) {
                 context.drawText(textRenderer, line, (width - textRenderer.getWidth(line)) / 2, y.toInt(), colour, false)
                 y += 11
@@ -127,14 +139,14 @@ class DeathScreen private constructor(private val cause: DeathCause) : Screen(Te
         private const val NAME_SCALE = 3f
         private const val KILLED_BY_SCALE = 1.5f
 
-        private var pending: DeathCause? = null
+        private var pending: String? = null
         private var receivedMs = 0L
 
         fun register() {
             ClientPlayNetworking.registerGlobalReceiver(DeathHooks.CAUSE_PACKET_ID) { client, _, buf, _ ->
                 val id = buf.readString()
                 client.execute {
-                    pending = DeathCause.byId(id)
+                    pending = id
                     receivedMs = Util.getMeasuringTimeMs()
                 }
             }
@@ -148,8 +160,8 @@ class DeathScreen private constructor(private val cause: DeathCause) : Screen(Te
             }
         }
 
-        private fun open(client: MinecraftClient, cause: DeathCause) {
-            client.setScreen(DeathScreen(cause))
+        private fun open(client: MinecraftClient, causeId: String) {
+            client.setScreen(DeathScreen(causeId))
             client.soundManager.play(
                 PositionedSoundInstance(
                     ModSounds.DEATH_REVEAL.id, SoundCategory.PLAYERS, 1f, 1f, SoundInstance.createRandom(),

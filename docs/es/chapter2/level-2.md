@@ -9,7 +9,7 @@ etapas camino de la estación de bombeo y la salida. Se construye por fases (de 
 `chapter-2/level-2` (sale de `chapter-2/level-1` y solo se sube al remoto `private`) hasta que se publiquen los Niveles 1 y 2 del capítulo.
 **En qué punto está: fase 7, la revisión integral.** Se llega bajando por la alcantarilla del Nivel 1 y se
 recorre de la entrada a la salida con las barras de supervivencia; morir devuelve al último checkpoint, y el Capítulo 2 del menú lo
-continúa; el primer tramo ya tiene sus enemigos, recursos y documentos, la sala de bombas tiene su criatura y su bomba, el vestíbulo y la sala de mantenimiento tienen el Guard y sus trampas, y el camino a la salida se inunda en tres etapas y acaba en una puerta pesada que se abre a la última batalla de Stone Maw (fase 6.1), el reencuentro con el compañero y el trabajador B y "CONTINUARÁ".
+continúa; el primer tramo ya tiene sus enemigos, recursos y documentos, la sala de bombas tiene su criatura y su bomba, el vestíbulo y la sala de mantenimiento tienen el Guard y sus trampas, y el camino a la salida se inunda en tres etapas y acaba en una puerta pesada que se abre a la última batalla de Stone Maw (fase 6.1), el reencuentro con el compañero y el trabajador B y el ascensor de servicio que sube al Nivel 3.
 
 Su código está en `daio7771.everytunnel.chapter2.level2` (`core`, Kotlin puro, y `platform`), aparte del juego base, que nunca lo nombra
 (véase [Arquitectura](../common/architecture.md#capítulos)). Sus lugares con nombre usan el formato del Nivel 1 (`level1.core.Ch2L1AnchorsParser`); su
@@ -48,7 +48,7 @@ jugador a su estado, nunca hacia atrás:
 | `MAW_ESCAPE` | Cae el último pilar y Stone Maw queda aplastada: la arena se derrumba (fase 9) | romperse el tercer pilar |
 | `MAW_DEAD` | La puerta del fondo se cerró tras el jugador: el camino a la sala del reencuentro | salir de la arena por la puerta del fondo (o `skip maw`) |
 | `REUNION` | Suena el reencuentro con el compañero y el trabajador B, y luego el paseo hasta el ascensor | el centro de la sala del reencuentro |
-| `DONE` | La reja cerrada y el motor en marcha: el cartel y el menú | el final del ascensor |
+| `DONE` | La puerta cerrada y el motor arrancado: la caída del ascensor y el Nivel 3 | el final del ascensor |
 
 Los seis **encuentros** (`Ch2L2Event`) son tramos de estados: `hunters` (`GALLERIES`), `creature` (`PUMP_ROOM`), `guard` (de
 `GUARD_APPEARS` a `GUARD_FIGHT`), `flood` (de `FLOOD_1` a `FLOOD_3`), `maw` (de `MAW` a `MAW_ESCAPE`) y `reunion` (`REUNION`). La etapa de la inundación es la del estado (0 antes, 3 desde la
@@ -73,7 +73,8 @@ la vuelta al Capítulo 1 (`Ch2Return`) y pone al jugador en el último checkpoin
 checkpoint, con la vida y los recursos llenos. Salir del mundo en cualquier punto del Nivel 2 devuelve el Capítulo 1 como estaba (sitio,
 cosas, vida, aguante, sed y batería) y conserva la partida guardada. Ctrl+Shift+D en el menú del Capítulo 2 la borra (tras preguntar) y
 vuelve NUEVA PARTIDA; un NUEVA PARTIDA del Capítulo 2, o una partida nueva del Capítulo 1, también la olvida. El Nivel 1 se sigue jugando del tirón:
-no hay nada que continuar hasta el primer checkpoint del Nivel 2.
+no hay nada que continuar hasta el primer checkpoint del Nivel 2. Con el Nivel 3 guardado (cuando el jugador ya despertó en su recepción),
+CONTINUAR va al Nivel 3; con el Nivel 2 guardado en `chapter_end`, pone al jugador en el ascensor y la caída se repite (`Chapter2.continueGame`).
 
 ## Hunters, botín y documentos
 
@@ -161,10 +162,21 @@ generador) y las escaleras suben de nuevo a quien caiga.
 - **La puerta de salida** es la compuerta `exit_hatch` (cerrada al construir, en la pared oeste de la sala de salida): desde `STATION`, entrar en
   `zone_exit_door` (anidada en `zone_level_exit`) suena `event.ch2l2.exit_door` y se abre para siempre (`Ch2L2Maw`, `maw.exit_door`); el pasillo de
   detrás lleva a la arena.
-- **El final** (`Ch2L2Ending`, `ending` en `level.json`) ya no está en la puerta: empieza en el ascensor (abajo). El cliente
-  (`Ch2L2EndingOverlay`) funde a negro en `fade_seconds`, muestra "CONTINUARÁ" (`every_tunnel.ch2.l2.ending.continued`) durante `card_seconds` y
-  sale al menú principal. La primera vez también fija `DONE` y guarda el checkpoint `chapter_end` (ancla `chapter_end`, en el ascensor,
-  fase 9): CONTINUAR deja ahí, con toda la inundación puesta. `/et ch2 l2 ending` lo reproduce, para probar.
+- **El final** (`Ch2L2Ending`, `ending` en `level.json`) ya no está en la puerta: empieza en el ascensor (abajo), al arrancar su motor,
+  como la caída del ascensor (`Ch2L2Scenes.FALL`, `chapter2.core.ElevatorFall`; plan del ascensor del Nivel 3 del Capítulo 2): una
+  cinemática en primera persona que se puede saltar, en negro desde el impacto; en ese negro `Chapter2` lleva al jugador al Nivel 3, Los
+  Archivos (`Ch2L3.enter`), donde despierta (`Ch2L3Wake`). Si el cliente no puede reproducirla, la pantalla solo funde a negro en
+  `fade_seconds`. La primera vez también fija `DONE` y guarda el checkpoint `chapter_end` (ancla `chapter_end`, en el ascensor, fase 9): con
+  él guardado y el Nivel 3 sin guardar, CONTINUAR repite la caída. La tarjeta "CONTINUARÁ" (`card_seconds`, `text`, `Ch2L2EndingOverlay`) queda sin uso hasta la
+  tarjeta final del Nivel 3. `/et ch2 l2 ending` reproduce el final, para probar.
+  La caída (29,5 s de sonido, `event.ch2l3.fall`): una subida en calma (sin temblor, los compañeros quietos, el indicador B4, B3, B2 y la
+  canción del ascensor del Capítulo 1 por el altavoz del techo); a los 8 s la sacudida (la canción muere, las lámparas parpadean, empiezan
+  la tensión de cuerdas y un latido, los compañeros miran al jugador, tiemblan y hablan: voces IA mezcladas en la pista, con subtítulos);
+  los crujidos (la vista al techo); a los 15 s la rotura (los compañeros se agachan, `Ch2L1Pose.COWERING`; el indicador baja a toda
+  velocidad a plantas que no existen, `--`; chispas tras la puerta); negro en el impacto (22 s), con el pitido de oídos. El indicador de
+  plantas es el bloque `lift_indicator` (`LiftIndicatorBlock`, ancla `lift_indicator`); al acabar la caída la cabina vuelve a quedar como
+  se construyó. El despertar del Nivel 3 (14 s) empieza con 4 s más de negro; luego los ojos se abren parpadeando, tumbado en el suelo, la
+  cabeza gira, el jugador se incorpora y se levanta, y se teclea el título "LOS ARCHIVOS".
 
 El generador informa del paseo tranquilo desde justo dentro de la puerta de la estación (`station_door_in`) hasta la puerta de salida: 52
 bloques, unos 12 s (fase 7: el pasillo de salida es un zigzag, oeste, sur, oeste, norte, oeste; las dos puertas siguen donde estaban), y
@@ -210,7 +222,7 @@ con la puerta cerrada del Nivel 3 en el muro del fondo). Las compuertas `maw_ent
   persona gira los ojos del jugador hacia quien habla (`reunion.lines`: quién, clave de lang bajo `reunion.text`, sonido opcional, segundos). Los
   NPC hablan con las manos, escuchan y miran la puerta de vez en cuando; la escena acaba tras la última línea y el jugador recupera el control mientras los dos se ponen en marcha (fase 9, `reunion.lead`): el compañero abre la puerta del Nivel 3 (`l3_door`)
   y los guían por el pasillo (`lead_1..3`, a `lead.speed`, el paso del jugador; el segundo trabajador sigue la línea del compañero unos pasos detrás, nunca a su lado, un giro y una escalera corta), parándose a mirar atrás si el jugador queda a más de `wait_distance`; entran en el
-  ascensor (`lift_room`, `lift_coworker`, `lift_worker_b`) y miran su reja. Con el jugador en `zone_lift` la reja se cierra (`event.ch2l2.lift_gate`), tras `gate_pause_seconds` arranca el motor
+  ascensor (`lift_room`, `lift_coworker`, `lift_worker_b`) y miran su puerta. Con el jugador en `zone_lift` la puerta (dos hojas de acero, la `elevator_door` del Capítulo 1, cerrada) se cierra (`event.ch2l2.lift_gate`), tras `gate_pause_seconds` arranca el motor
   (`event.ch2l2.lift_motor`, con temblor) y empieza el final. El salto de la escena es `Ch2L2Reunion.finish`: el mismo paseo. Las líneas son del usuario (voces de ElevenLabs, `tools/sounds/chapter2/ch2_l2_voices.py`, `voice.reunion_*`): cuatro por ahora (compañero, compañero,
   trabajador B, compañero), con sus subtítulos en `tools/lang/src/chapter2`; sin líneas la escena es una corta y muda.
 - **Arranques** (entrar, una muerte, CONTINUAR, `reset maw`): todo como el estado quiere: la pelea terminada, las compuertas, los trozos fuera de
@@ -288,7 +300,7 @@ de H que se ve desde dos alturas: desde el balcón de las galerías (M) y desde 
 |---|---|
 | `origin`, `dimension`, `seed` | Dónde va la celda 0, 0, 0 del plan en el mundo (1024, 64, 1280, al sur de la del Nivel 1) y la semilla de cada detalle del aspecto |
 | `levels` | Las cuatro alturas por nombre |
-| `styles` | Los aspectos: `masonry` (las catacumbas antiguas: ladrillo oscuro y húmedo propio del Capítulo 2, `catacomb_*`, agrietado, con salitre y con marca de agua al pie de las paredes, bóveda de ladrillo, losas, nichos vacíos, charcos), `drain` (el drenaje de la fábrica: los bloques del desagüe del Nivel 5, que el paquete de recursos del mundo pinta como hormigón manchado, charcos), `machine`. Cada uno da a cada papel de la cáscara (pared, zócalo, suelo, techo) un bloque o una mezcla con pesos |
+| `styles` | Los aspectos: `masonry` (las catacumbas antiguas: ladrillo oscuro y húmedo propio del Capítulo 2, `catacomb_*`, agrietado, con salitre y con marca de agua al pie de las paredes, bóveda de ladrillo, losas, nichos vacíos, charcos), `drain` (el drenaje de la fábrica: los bloques del desagüe del Nivel 5, que el paquete de recursos del mundo pinta como hormigón manchado, charcos), `machine`, `service_lift` (la cabina propia del montacargas: `service_lift_wall` de acero industrial verde oliva oscuro con costuras, remaches y óxido, `service_lift_floor` chapa de huella desgastada y `service_lift_ceiling` chapa lisa con nervios; gana en toda pared compartida, así la cabina conserva su aspecto; sus accesorios son los del montacargas del Capítulo 1 como props `passable`: pads móviles en la pared oeste, pasamanos y botonera en la este, y el indicador de planta propio del Nivel 2). Cada uno da a cada papel de la cáscara (pared, zócalo, suelo, techo) un bloque o una mezcla con pesos |
 | `spaces` | Cada espacio: sus cajas, su suelo (una altura o un número), la altura de su aire, su estilo, sus lámparas (`ceiling`; `cable`, bombillas de obra colgadas de un cable por la bóveda; `wall`, lámparas en las paredes sobre cada superficie; los `lamp_gaps` dejan algunas bombillas fuera, parpadeando o muertas, según la semilla, nunca junto a un ancla); un `ramp` hace de un espacio entero un tramo de escaleras (las de bajada desde la entrada, la galería que sube a la estación) |
 | `links` | Espacios cuyo aire se junta sin más (un balcón sobre el pozo, las escaleras y los pasillos) |
 | `openings` | Pasos a través de una pared de un bloque: arcos, una ventana de barrotes y la **reja** (`vestibule_gate`) con un bloque para cada uno de sus estados |
@@ -391,7 +403,7 @@ las anclas, y lo que está mal se avisa (`/et reload`).
 
 | Comando | Qué hace |
 |---|---|
-| `/et ch2 l2 enter` | Empieza el nivel como al bajar por la alcantarilla del Nivel 1: se construye si no lo está, bolsillos vacíos, los recursos de `start`, en `sealed_entry`, tomado su checkpoint. Sin vuelta al Capítulo 1 (al salir del mundo sigues allí) |
+| `/et ch2 l2 enter` | Empieza el nivel como al bajar por la alcantarilla del Nivel 1: se construye si no lo está, bolsillos vacíos, los recursos de `start`, en `sealed_entry`, tomado su checkpoint. Si estabas jugando el Nivel 1, sales de él. Sin vuelta al Capítulo 1 (al salir del mundo sigues allí) |
 | `/et ch2 l2 leave` | Fuera del nivel: vuelven las reglas del resto del juego; la partida guardada se queda |
 | `/et ch2 l2 state` | Tu estado, el último checkpoint y el estado que guardó, la etapa de la inundación, cada encuentro (`ahead`, `now`, `past`), los contadores |
 | `/et ch2 l2 state <estado>` | Te pone en un estado (se avisa a todos los sistemas del nivel, como si hubieras llegado jugando) |
@@ -404,13 +416,13 @@ las anclas, y lo que está mal se avisa (`/et reload`).
 | `/et ch2 l2 creature state` / `pump` | El cerebro de la criatura (estado, objetivo, velocidad en bloques por segundo) o el ciclo de la bomba (fase, tick, enmascarado) en la barra de acción; otra vez para apagarlo |
 | `/et ch2 l2 guard` | El combate del Guard (fase, aturdimientos, cada trampa: S gastada, C cargando, A armada) en la barra de acción; otra vez para apagarlo. `skip guard` ejecuta su final al instante, `reset guard` vuelve a poner la pared entera |
 | `/et ch2 l2 flood <0\|1\|2\|3>` | El agua de la inundación al instante en esa etapa (0 la vacía), sea cual sea tu estado; `skip flood` la llena toda y cierra la puerta de la estación, `reset flood` la vacía y reabre la compuerta del vestíbulo |
-| `/et ch2 l2 ending` | Reproduce el final (fundido, "CONTINUARÁ", menú principal); el nivel solo se termina si estás en el reencuentro o más allá |
+| `/et ch2 l2 ending` | Reproduce el final (la caída del ascensor y el Nivel 3); el Nivel 2 solo se termina si estás en el reencuentro o más allá |
 | `/et ch2 l2 maw` / `maw hit` / `maw kill` / `maw pillar <n>` | La pelea de Stone Maw en el chat (fase, pilares rotos, modo) / cuenta un golpe / rompe a la vez los pilares que quedan (el derrumbe y la huida) / daña una vez el pilar n. `skip maw` ejecuta el final de la huida, `reset maw` devuelve la pelea a su inicio |
 | `/et ch2 l2 reunion` | Te pone en el punto de la sala del reencuentro y suena el reencuentro |
 | `/et ch2 l2 perf` | Lo que cuesta el nivel en tu mundo (fase 7): sus entidades por tipo (un segundo Guardia, criatura, Maw o PNJ del reencuentro sale marcado `DUPLICATES`), las celdas de agua de la inundación, las lámparas por modo, y los ms medios y peores que un tick del servidor gasta en los manejadores del nivel en los últimos 100 ticks, por manejador |
 | `/et ch2 l2 anchors` | Cada ancla y zona con sus coordenadas, marcadas las provisionales |
 | `/et ch2 l2 goto <ancla>` | Construye el nivel si no lo está y te lleva a un lugar (`sealed_entry` ... `level_exit`, `trap_1`...) o al centro de una zona (`zone_<lugar>`) |
-| `/et reload` | Vuelve a leer los datos de los Niveles 1 y 2 y dice qué está mal |
+| `/et reload` | Vuelve a leer los datos de los Niveles 1 a 3 del Chapter 2 y dice qué está mal |
 
 ## Tests
 

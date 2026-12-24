@@ -172,7 +172,8 @@ class FactoryNpcEntity(type: EntityType<out MobEntity>, world: World) : MobEntit
                 val step = gait.walk(yaw, dx, dz, if (d.stopThere) distance else null)
                 velocity = Vec3d(step.vx, velocity.y, step.vz)
                 yaw = step.yaw
-                npcPose = Ch2L1Pose.NONE
+                // Cuffed hands stay behind the back on the way, and the hands that hold them; every other pose is for standing.
+                npcPose = if (d.pose == Ch2L1Pose.CUFFED || d.pose == Ch2L1Pose.CUFFING) d.pose else Ch2L1Pose.NONE
                 if (age % 5 == 0) Ch2L1Doors.openNear(this)
                 return Ch2L1Gaze.Mode.WALKING
             }

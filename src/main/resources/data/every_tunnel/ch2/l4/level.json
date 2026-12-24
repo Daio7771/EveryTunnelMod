@@ -1,0 +1,149 @@
+{
+  "rules": {
+    "flashlight": true,
+    "noise": true
+  },
+  "start": {
+    "battery": 1.0,
+    "thirst": 1.0,
+    "stamina": 1.0
+  },
+  "lights": {},
+  "cargo": {
+    "weights": [
+      4,
+      7,
+      9
+    ],
+    "target": 11
+  },
+  "checkpoints": [
+    {
+      "id": "start",
+      "anchor": "start",
+      "zone": "zone_offices",
+      "state": "offices"
+    },
+    {
+      "id": "before_director",
+      "anchor": "meet_player",
+      "state": "director"
+    },
+    {
+      "id": "cabin",
+      "anchor": "crane_post",
+      "state": "director"
+    },
+    {
+      "id": "director_down",
+      "anchor": "crane_post",
+      "state": "director"
+    },
+    {
+      "id": "rematch",
+      "anchor": "rematch_player",
+      "state": "director"
+    },
+    {
+      "id": "director_dead",
+      "anchor": "rematch_player",
+      "state": "director"
+    },
+    {
+      "id": "bunker_entry",
+      "anchor": "bunker_entry",
+      "zone": "zone_bunker",
+      "state": "bunker"
+    },
+    {
+      "id": "cp_studio",
+      "anchor": "cp_studio",
+      "zone": "zone_studio",
+      "state": "studio"
+    },
+    {
+      "id": "cp_exit",
+      "anchor": "exit_yard",
+      "state": "studio"
+    }
+  ],
+  "house": {
+    "gas_seconds": 45,
+    "eyes_shut_min": 2.5,
+    "eyes_shut_max": 4.5,
+    "eyes_warn_seconds": 0.8,
+    "eyes_open_seconds": 2.5,
+    "eyes_grace_seconds": 0.4,
+    "radio_high_pitch": 1.8,
+    "radio_low_pitch": 0.5,
+    "radio_next_pitch": 0.85
+  },
+  "boss": {
+    "walk_speed": 3.0,
+    "charge_speed": 10.0,
+    "enrage_factor": 1.3,
+    "hits": 8,
+    "enrage_at": 4,
+    "charge_cooldown_seconds": 4.0,
+    "windup_seconds": 1.2,
+    "charge_seconds": 2.5,
+    "stun_seconds": 4.0,
+    "recover_seconds": 1.0,
+    "swipe_range": 2.4,
+    "swipe_seconds": 0.7,
+    "swipe_recover_seconds": 1.6,
+    "grace_seconds": 3.0,
+    "gem_angle": 65,
+    "shot_range": 24,
+    "reload_seconds": 1.2,
+    "shells_shown": 3,
+    "shell_seconds": 6.0
+  },
+  "rematch": {
+    "chase_speed": 3.4,
+    "attack_range": 2.2,
+    "hit_range": 2.9,
+    "windup_seconds": 0.9,
+    "recover_seconds": 1.8,
+    "grace_seconds": 2.5,
+    "blind_seconds": 2.5,
+    "hits": 6,
+    "hit_cooldown_seconds": 1.3,
+    "back_angle": 65,
+    "spray_range": 5.5,
+    "spray_angle": 35,
+    "charges": 4
+  },
+  "director": {
+    "hearing": 1.6,
+    "wall_muffle": 0.6,
+    "chase_loudness": 0.5,
+    "sight_range": 3.5,
+    "fov_degrees": 140,
+    "attack_range": 2.6,
+    "hit_range": 3.2,
+    "windup_seconds": 0.8,
+    "enter_speed": 2.4,
+    "investigate_speed": 3.4,
+    "chase_speed": 4.6,
+    "lost_seconds": 4.0,
+    "search_seconds": 5.0,
+    "stun_seconds": 4.0,
+    "horn_radius": 70,
+    "horn_cooldown_seconds": 8.0,
+    "drop_warning_seconds": 2.0,
+    "drop_cooldown_seconds": 10.0,
+    "entrance_seconds": 5.0,
+    "enter_pause_seconds": 2.0,
+    "grace_seconds": 3.0,
+    "patrol_pause_seconds": 3.0,
+    "escalate_speed": 0.3,
+    "escalate_loudness": 0.1,
+    "run_grace_seconds": 3.0,
+    "safe_x0": 1043,
+    "safe_z0": 1858,
+    "safe_x1": 1053,
+    "safe_z1": 1865,
+    "safe_y0": 69.5
+  }
+}

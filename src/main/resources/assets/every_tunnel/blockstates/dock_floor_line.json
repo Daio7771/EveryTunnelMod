@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "every_tunnel:block/dock_floor_line"
+    }
+  }
+}

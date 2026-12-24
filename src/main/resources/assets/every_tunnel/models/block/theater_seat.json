@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "every_tunnel:block/theater_seat",
+    "top": "every_tunnel:block/theater_seat",
+    "side": "every_tunnel:block/theater_seat"
+  }
+}

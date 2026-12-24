@@ -69,6 +69,7 @@ object EveryTunnelClient : ClientModInitializer {
         ShaderSettings.apply()
         ClientResources.register()
         FlashlightControls.register()
+        VanillaTutorial.register()
         FlashlightEffect.register()
         BreathingEffect.register()
         DetectorEffect.register()

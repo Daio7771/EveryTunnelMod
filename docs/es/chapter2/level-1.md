@@ -8,7 +8,7 @@ fases (de la 0 a la 11), de una en una, en la rama **privada** `chapter-2/level-
 nunca a `origin`) hasta que se publiquen los Niveles 1 y 2 del capítulo. **Dónde está: fase 11, la pasada de QA, hecha: el nivel está
 terminado.** Se llega desde el menú principal (Capítulo 2, NUEVA PARTIDA: el prólogo y luego la fábrica) y se juega desde el reloj hasta
 su final, el sótano barrido, el encierro y la bajada por la alcantarilla de emergencia, con todas las salas amuebladas y con gente.
-Bajando por la alcantarilla, sin corte, está el [Nivel 2](level-2.md), las catacumbas; los dos se publican juntos como demo.
+Bajando por la alcantarilla, sin corte, está el [Nivel 2](level-2.md), las catacumbas.
 
 **Cómo se llega.** NUEVA PARTIDA del Capítulo 2 en el menú principal: el prólogo (se puede saltar) y luego la fábrica. La
 pantalla está en negro desde la carga del mundo hasta que empieza el prólogo, y el negro de su final se mantiene hasta que el jugador

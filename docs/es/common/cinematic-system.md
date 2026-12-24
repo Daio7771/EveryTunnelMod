@@ -251,6 +251,18 @@ misma cámara, bandas, subtítulos y salto, pero no está en un nivel. Por ahora
   partida guardada nunca queda dentro de la sala.
 - **Todavía no:** el enlace con el nivel 1 del Chapter 2 (la escena acaba y devuelve al jugador).
 
+## El final del juego
+
+El final ([Capítulo 2, Nivel 4](../chapter2/level-4.md)) añadió esto a `CutsceneView.Kind`; las escenas anteriores siguen con los valores de antes.
+
+- `holdToSkip`: se salta manteniendo la tecla de salto 1,5 s (`core.cutscene.HoldSkip`), con un aviso que se llena, en vez de pulsarla dos veces.
+- `framed = false`: sin bandas de cine (la imagen del televisor); los subtítulos van donde estaría la banda de abajo, con sombra.
+- `draw`: una imagen sobre toda la pantalla (los periódicos, la emisión), bajo las bandas y los subtítulos.
+- `leadsOn`: le sigue otra escena, así que la pantalla se queda en negro hasta que empieza (`SceneCurtain`, que devuelve la vista a los 5 s si no llega).
+- `hushesWorld`: se baja todo sonido salvo los de la escena (`MASTER`) y las voces (`WorldHush`, a través de `SoundSystemMixin`).
+
+Un plano además puede caminar (`Shot.bob`) y seguir con la mirada algo que se mueve (`Look.Moving`).
+
 ## Añadir otra cinemática
 
 `CutsceneView` juega un `Kind` (el del director, el del prólogo): cada uno nombra su `Timeline`, el paquete

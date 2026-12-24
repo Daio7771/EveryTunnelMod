@@ -10,6 +10,7 @@ import daio7771.everytunnel.common.core.level.RandomSound
 import daio7771.everytunnel.common.world.LevelTriggers
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents
 import net.fabricmc.fabric.api.networking.v1.PacketByteBufs
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking
 import net.minecraft.network.PacketByteBuf
 import net.minecraft.server.MinecraftServer
@@ -23,7 +24,8 @@ import java.util.UUID
  * Sent whenever it changes as they move (including joining), and after `/reload`, since that
  * can change the level files. Outside every level they get [Ambience.NONE]. The client plays it
  * (`common.client.effects.AmbiencePlayer`), because looping and random positioned sounds are
- * per player and need no server work.
+ * per player and need no server work. A level that does not come from the level files sends its
+ * own through [offer].
  */
 object AmbienceHooks {
 
@@ -37,6 +39,8 @@ object AmbienceHooks {
 
     fun register() {
         ServerLifecycleEvents.SERVER_STARTED.register { server = it }
+        // A player who comes back starts in silence on their side, so what was last sent no longer counts.
+        ServerPlayConnectionEvents.DISCONNECT.register { handler, _ -> sent.remove(handler.player.uuid) }
         ServerLifecycleEvents.SERVER_STOPPED.register {
             server = null
             sent.clear()
@@ -53,6 +57,11 @@ object AmbienceHooks {
                 }
             }
         }
+    }
+
+    /** Sends [ambience] to [player] unless it is already what they were last sent: for a level with ambiences of its own. */
+    fun offer(player: ServerPlayerEntity, ambience: Ambience) {
+        if (sent[player.uuid] != ambience) send(player, ambience)
     }
 
     private fun ambienceAt(location: PlayerLocation): Ambience {

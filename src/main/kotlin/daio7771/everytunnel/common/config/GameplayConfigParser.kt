@@ -70,14 +70,17 @@ object GameplayConfigParser {
         return Result(config, fields.problems.toList(), fields.missingKeys.toList())
     }
 
-    private fun stamina(f: JsonFields, d: StaminaConfig) = StaminaConfig(
+    private fun stamina(f: JsonFields, d: StaminaConfig): StaminaConfig = StaminaConfig(
         max = f.double("max", d.max, min = 1.0),
         sprintDrainPerSecond = f.double("sprint_drain_per_second", d.sprintDrainPerSecond, min = 0.0),
-        jumpCost = f.double("jump_cost", d.jumpCost, min = 0.0),
         regenPerSecond = f.double("regen_per_second", d.regenPerSecond, min = 0.0),
         regenDelaySeconds = f.double("regen_delay_seconds", d.regenDelaySeconds, min = 0.0),
         exhaustedRecoverPercent = f.double("exhausted_recover_percent", d.exhaustedRecoverPercent, min = 0.0, max = 100.0),
-    ).also { f.reportUnknownKeys() }
+    ).also {
+        // Jumping no longer costs stamina: an old file's `jump_cost` is ignored without a warning.
+        f.ignoreLegacy("jump_cost")
+        f.reportUnknownKeys()
+    }
 
     private fun food(f: JsonFields, d: FoodConfig) = FoodConfig(
         heal = f.double("heal", d.heal, min = 0.0),

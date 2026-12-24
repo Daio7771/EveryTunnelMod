@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "every_tunnel:block/office_desk_top"
+    },
+    "type=top": {
+      "model": "every_tunnel:block/office_desk_top_top"
+    },
+    "type=double": {
+      "model": "every_tunnel:block/office_desk_top_double"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,wheel=false": {
+      "model": "every_tunnel:block/house_valve"
+    },
+    "facing=north,wheel=true": {
+      "model": "every_tunnel:block/house_valve_wheel"
+    },
+    "facing=east,wheel=false": {
+      "model": "every_tunnel:block/house_valve",
+      "y": 90
+    },
+    "facing=east,wheel=true": {
+      "model": "every_tunnel:block/house_valve_wheel",
+      "y": 90
+    },
+    "facing=south,wheel=false": {
+      "model": "every_tunnel:block/house_valve",
+      "y": 180
+    },
+    "facing=south,wheel=true": {
+      "model": "every_tunnel:block/house_valve_wheel",
+      "y": 180
+    },
+    "facing=west,wheel=false": {
+      "model": "every_tunnel:block/house_valve",
+      "y": 270
+    },
+    "facing=west,wheel=true": {
+      "model": "every_tunnel:block/house_valve_wheel",
+      "y": 270
+    }
+  }
+}

@@ -41,6 +41,13 @@
    "floor_scatter": [["every_tunnel:puddle[pattern=0]", 1], ["every_tunnel:puddle[pattern=1]", 1], ["every_tunnel:puddle[pattern=2]", 1], ["every_tunnel:puddle[pattern=3]", 1]],
    "floor_scatter_share": 0.03
   },
+  "service_lift": {
+   "_doc": "Phase 11: the service lift's cab: dirty freight-lift sheet steel, worn checker plate, a stamped ceiling.",
+   "wall": [["every_tunnel:service_lift_wall", 1]],
+   "dado": [["every_tunnel:service_lift_wall", 1]],
+   "floor": [["every_tunnel:service_lift_floor", 1]],
+   "ceiling": [["every_tunnel:service_lift_ceiling", 1]]
+  },
   "machine": {
    "_doc": "Machinery standing in a room (the pump's housing): steel panels, a checker plate on top.",
    "wall": [["every_tunnel:metal_panel", 1]],
@@ -191,7 +198,7 @@
    "ramp": {"axis": "z", "start": 73, "step": 1, "from": 20, "to": 24},
    "_doc": "Phase 9: a short flight up (4 blocks) to the lift's landing.",
    "lamps": {"kind": "ceiling", "block": "tinted", "spacing": 5, "gaps": {"dark": 0, "flicker": 0, "dead": 0}}},
-  {"id": "lift_room", "decor": false, "name": "", "style": "machine", "boxes": [[-60, 80, -56, 84]], "floor": 24, "height": 4,
+  {"id": "lift_room", "decor": false, "name": "", "style": "service_lift", "boxes": [[-60, 80, -56, 84]], "floor": 24, "height": 4,
    "_doc": "Phase 9: the service lift's cab, 4 x 4 in steel; its gate (lift_gate) shuts when the player is in.",
    "lamps": {"kind": "ceiling", "block": "tinted", "spacing": 4, "gaps": {"dark": 0, "flicker": 0, "dead": 0}}}
  ],
@@ -256,8 +263,8 @@
    "_doc": "Level 3's door (phase 9), on the reunion room's west wall: shut as built; the coworker opens it when the three set off for the lift",
    "states": {"shut": "every_tunnel:sluice_gate[facing=east]", "open": "minecraft:air"}, "built": "shut"},
   {"id": "lift_gate", "wall": "z", "line": 79, "span": [-60, -57], "y": [24, 27], "kind": "gate",
-   "_doc": "The lift's gate (phase 9): open as built; it shuts when the player is in the cab",
-   "states": {"open": "minecraft:air", "shut": "minecraft:iron_bars[east=true,west=true,north=false,south=false,waterlogged=false]"}, "built": "open"}
+   "_doc": "The lift's gate (phase 9; phase 11: Chapter 1's two steel sheets): open as built; it shuts when the player is in the cab",
+   "states": {"open": "minecraft:air", "shut": "every_tunnel:elevator_door[axis=x,positive=true,stage=0]"}, "built": "open"}
  ],
 
  "features": [
@@ -296,6 +303,24 @@
   {"type": "patch", "space": "maintenance", "box": [109, 88, 115, 94], "block": "every_tunnel:checker_plate", "_doc": "trap 3"},
   {"type": "patch", "space": "maintenance", "box": [133, 88, 139, 94], "block": "every_tunnel:checker_plate", "_doc": "trap 4"},
 
+  {"type": "prop", "space": "lift_room", "at": [-60, 80], "dy": 0, "passable": true, "block": "every_tunnel:moving_pad[facing=east]"},
+  {"type": "prop", "space": "lift_room", "at": [-60, 80], "dy": 1, "passable": true, "block": "every_tunnel:moving_pad[facing=east]"},
+  {"type": "prop", "space": "lift_room", "at": [-60, 80], "dy": 2, "passable": true, "block": "every_tunnel:moving_pad[facing=east]"},
+  {"type": "prop", "space": "lift_room", "at": [-57, 80], "dy": 0, "passable": true, "block": "every_tunnel:handrail[facing=west]"},
+  {"type": "prop", "space": "lift_room", "at": [-60, 81], "dy": 0, "passable": true, "block": "every_tunnel:moving_pad[facing=east]"},
+  {"type": "prop", "space": "lift_room", "at": [-60, 81], "dy": 1, "passable": true, "block": "every_tunnel:moving_pad[facing=east]"},
+  {"type": "prop", "space": "lift_room", "at": [-60, 81], "dy": 2, "passable": true, "block": "every_tunnel:moving_pad[facing=east]"},
+  {"type": "prop", "space": "lift_room", "at": [-57, 81], "dy": 0, "passable": true, "block": "every_tunnel:handrail[facing=west]"},
+  {"type": "prop", "space": "lift_room", "at": [-60, 82], "dy": 0, "passable": true, "block": "every_tunnel:moving_pad[facing=east]"},
+  {"type": "prop", "space": "lift_room", "at": [-60, 82], "dy": 1, "passable": true, "block": "every_tunnel:moving_pad[facing=east]"},
+  {"type": "prop", "space": "lift_room", "at": [-60, 82], "dy": 2, "passable": true, "block": "every_tunnel:moving_pad[facing=east]"},
+  {"type": "prop", "space": "lift_room", "at": [-57, 82], "dy": 0, "passable": true, "block": "every_tunnel:handrail[facing=west]"},
+  {"type": "prop", "space": "lift_room", "at": [-60, 83], "dy": 0, "passable": true, "block": "every_tunnel:moving_pad[facing=east]"},
+  {"type": "prop", "space": "lift_room", "at": [-60, 83], "dy": 1, "passable": true, "block": "every_tunnel:moving_pad[facing=east]"},
+  {"type": "prop", "space": "lift_room", "at": [-60, 83], "dy": 2, "passable": true, "block": "every_tunnel:moving_pad[facing=east]"},
+  {"type": "prop", "space": "lift_room", "at": [-57, 83], "dy": 0, "passable": true, "block": "every_tunnel:handrail[facing=west]"},
+  {"type": "prop", "space": "lift_room", "at": [-57, 80], "dy": 1, "passable": true, "block": "every_tunnel:elevator_buttons[facing=west]", "_doc": "Phase 11: the cabin as Chapter 1's service elevator has it: blankets on the west wall, a handrail and the button panel on the east one"},
+  {"type": "prop", "space": "lift_room", "at": [-57, 80], "dy": 2, "block": "every_tunnel:lift_indicator[facing=west,shown=1]", "_doc": "The lift's floor indicator (the elevator plan, E2), on the cab's east wall by the gate, at head height; Ch2L2Ending drives it in the fall"},
   {"type": "prop", "space": "maintenance", "at": [111, 72], "dy": 1, "block": "every_tunnel:trap_breaker[facing=south,state=spent]", "_doc": "The breakers of the four traps (phase 5), each on the wall nearest its plate"},
   {"type": "prop", "space": "maintenance", "at": [135, 72], "dy": 1, "block": "every_tunnel:trap_breaker[facing=south,state=spent]"},
   {"type": "prop", "space": "maintenance", "at": [111, 96], "dy": 1, "block": "every_tunnel:trap_breaker[facing=north,state=spent]"},
@@ -479,6 +504,7 @@
   {"id": "lift_coworker", "pos": [-59.5, 24, 82.5], "yaw": 180, "_doc": "The coworker's place in the cab (facing the gate)"},
   {"id": "lift_worker_b", "pos": [-56.5, 24, 82.5], "yaw": 180, "_doc": "Worker B's place in the cab"},
   {"id": "lift_player", "pos": [-58.5, 24, 81.5], "yaw": 180, "_doc": "Where the player stands in the cab"},
+  {"id": "lift_indicator", "pos": [-56.15, 26.5, 80.5], "_doc": "The lift's floor indicator: on its panel's face (the block is the cell it lies in; the fall's eyes look here)"},
   {"id": "lift_gate", "pos": [-58.5, 25, 79.0], "kind": "wall", "_doc": "The lift's gate (its sound plays here)"},
   {"id": "chapter_end", "pos": [-57.5, 24, 81.5], "yaw": 180, "_doc": "CONTINUE puts the player here, in the lift, after the credits card (phase 9: it was in the reunion room)"},
   {"id": "pipe_burst", "pos": [63.5, -1, 97.5], "yaw": 0, "kind": "wall", "_doc": "The cell of the pipe that bursts (its open end faces north)"},

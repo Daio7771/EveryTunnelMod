@@ -230,6 +230,27 @@ val packMapWorld = tasks.register<Zip>("packMapWorld") {
 }
 sourceSets.main { resources.srcDir(mapWorldResources) }
 
+// A test jar (`-PtestBuild`, what CI builds): a marker in its resources turns the debug commands on
+// (platform.DevWorlds.commands). A release jar is built without it and has none.
+val testBuild = providers.gradleProperty("testBuild").isPresent
+val testBuildResources = layout.buildDirectory.dir("generated/testBuild")
+val markTestBuild = tasks.register("markTestBuild") {
+    description = "Puts the test jar's marker into the mod's resources, or takes it out."
+    inputs.property("testBuild", testBuild)
+    val marker = testBuildResources.map { it.file("every_tunnel/test_build.txt") }
+    outputs.dir(testBuildResources)
+    doLast {
+        val file = marker.get().asFile
+        if (testBuild) {
+            file.parentFile.mkdirs()
+            file.writeText("A test build: the debug commands are on.\n")
+        } else {
+            file.delete()
+        }
+    }
+}
+sourceSets.main { resources.srcDir(markTestBuild) }
+
 // The player guide: docs/<lang>/guide/*.md, shown by the main menu's GUIDE screen
 // (client.screen.GuideScreen), copied to assets/every_tunnel/guide/<lang>/. The docs are the
 // one source, so GitHub and the game always show the same pages.
@@ -246,7 +267,7 @@ sourceSets.main { resources.srcDir(copyGuide) }
 tasks.named<Jar>("sourcesJar") { exclude("every_tunnel/world/**") }
 
 tasks.processResources {
-    dependsOn(packMapWorld)
+    dependsOn(packMapWorld, markTestBuild)
     inputs.property("version", project.version)
     inputs.property("minecraft_version", prop("minecraft_version"))
     inputs.property("loader_version", prop("loader_version"))

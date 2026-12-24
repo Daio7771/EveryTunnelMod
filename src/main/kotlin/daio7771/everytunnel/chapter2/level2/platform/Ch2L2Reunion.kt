@@ -17,6 +17,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents
 import net.minecraft.registry.RegistryKey
 import net.minecraft.registry.RegistryKeys
+import daio7771.everytunnel.chapter2.core.ElevatorFall
 import net.minecraft.server.MinecraftServer
 import net.minecraft.server.network.ServerPlayerEntity
 import net.minecraft.server.world.ServerWorld
@@ -39,8 +40,8 @@ import java.util.UUID
  * **The way to the lift** (phase 9, `reunion.lead`): the coworker opens Level 3's door (`l3_door`) and the two lead the player along the
  * corridor, at `lead.speed`, one waypoint at each turn ([Lead.route]); when the player is more than `wait_distance` behind they stop and
  * turn to look back, and walk on when they are near again. They go into the cab ([Ch2L2Lead.coworkerAnchor], [Ch2L2Lead.workerBAnchor]) and
- * face its gate, alive (they glance about). When the player is in `lead.lift.zone` the gate shuts, a pause, the motor and the shaking, and
- * [Ch2L2Ending.start] (the fade, the card, the menu). With the state [Ch2L2State.DONE] (CONTINUE after the card) the two wait in the cab.
+ * face its gate, alive (they glance about). When the player is in `lead.lift.zone` the gate shuts, a pause, then the motor and the shaking
+ * with [Ch2L2Ending.start] (the lift's fall, then Level 3). With the state [Ch2L2State.DONE] (the level started again at its end) the two wait in the cab.
  *
  * [finish] is the one, idempotent end of the scene (its end and its skip): the lead begins if it has not. A start of the level or leaving the
  * world drops everything. Server thread only.
@@ -68,7 +69,6 @@ object Ch2L2Reunion {
         var waiting = false
         var doorOpened = false
         var gateAt: Long? = null
-        var endAt: Long? = null
         var motorStarted = false
 
         /** Where the coworker has been, a position a tick: the second worker walks the same line a few steps behind (never side by side, so never into each other). */
@@ -180,6 +180,7 @@ object Ch2L2Reunion {
     /** Two people talking: in turns of a few seconds one talks (with their hands) and looks at the other, who listens, glancing away now and then. */
     private fun chat(npcs: Pair<FactoryNpcEntity, FactoryNpcEntity>, tick: Int) {
         val (a, b) = npcs
+        if (waitingInLift && inFall(listOf(a, b), a.server ?: return)) return
         val turn = (tick / CHAT_TURN_TICKS + a.seed.toInt().and(1)) % 2
         for ((i, npc) in listOf(a, b).withIndex()) {
             val other = if (i == 0) b else a
@@ -362,6 +363,7 @@ object Ch2L2Reunion {
                 }
             }
         }
+        if (inLift) inFall(npcs, world.server)
         if (!inLift && !l.waiting) {
             val to = points[l.leg]
             if (Math.hypot(l.coworker.x - to.x, l.coworker.z - to.z) <= WAYPOINT_REACHED) l.leg++
@@ -383,15 +385,43 @@ object Ch2L2Reunion {
                     npcs.forEach { n -> n.direction?.let { it.lookAt = null } }
                 }
             } else if (!l.motorStarted && now - gateAt >= Math.round(cfg.gatePauseSeconds * 20)) {
+                // The motor starts and so does the lift's fall into Level 3 (its ascent first, calm: the motor's sound is its hum).
                 l.motorStarted = true
                 world.playSound(null, player.x, player.y, player.z, Ch2Sounds.CH2L2_LIFT_MOTOR, SoundCategory.BLOCKS, 2.0f, 1.0f)
-                Ch2L2Maw.shake(world, Vec3d(player.x, player.y, player.z), 0.5, Math.round(cfg.motorSeconds * 20).toInt())
-                l.endAt = now + Math.round(cfg.motorSeconds * 20) - MOTOR_END_OVERLAP_TICKS
-            } else if (l.motorStarted && l.endAt?.let { now >= it } == true) {
-                l.endAt = null
                 Ch2L2Ending.start(player)
             }
         }
+    }
+
+    /**
+     * The two in the cab while the lift falls ([Ch2L2Ending.fallTick], [ElevatorFall.companionsAt]): calm on the way up, then they look at
+     * the player and tremble, then up at the ceiling, trembling, and cower from the snap. True if a fall is playing (their eyes and pose are set; their places kept).
+     */
+    private fun inFall(npcs: List<FactoryNpcEntity>, server: MinecraftServer): Boolean {
+        val (player, tick) = Ch2L2Ending.fallTick(server) ?: return false
+        for (npc in npcs) {
+            val d = npc.direction ?: FactoryNpcEntity.Direction().also { npc.direction = it }
+            when (ElevatorFall.companionsAt(tick)) {
+                ElevatorFall.Companions.CALM -> {
+                    d.lookAt = null
+                    d.pose = Ch2L1Pose.NONE
+                }
+                ElevatorFall.Companions.AT_PLAYER -> {
+                    d.lookAt = Vec3d(player.x, player.eyeY, player.z)
+                    d.pose = Ch2L1Pose.TREMBLING
+                }
+                ElevatorFall.Companions.UP -> {
+                    val ahead = npc.rotationVector
+                    d.lookAt = Vec3d(npc.x + ahead.x * 0.5, npc.eyeY + LOOK_UP, npc.z + ahead.z * 0.5)
+                    d.pose = Ch2L1Pose.TREMBLING
+                }
+                ElevatorFall.Companions.DOWN -> {
+                    d.lookAt = null
+                    d.pose = Ch2L1Pose.COWERING
+                }
+            }
+        }
+        return true
     }
 
     private fun inZone(player: ServerPlayerEntity, zone: String) = data.anchors.zone(zone)?.box?.contains(player.x, player.y, player.z) == true
@@ -425,6 +455,9 @@ object Ch2L2Reunion {
 
     private const val ENSURE_EVERY = 20
 
+    /** In the fall the two look up this far over their eyes (at the cab's ceiling). */
+    private const val LOOK_UP = 3.0
+
     /** Blocks from the door's middle at which the coworker opens it. */
     private const val DOOR_OPEN_DISTANCE = 3.6
     private const val WAYPOINT_REACHED = 1.5
@@ -436,8 +469,6 @@ object Ch2L2Reunion {
     /** They walk on again when the player is within this share of the wait distance. */
     private const val WAIT_RESUME_SHARE = 0.7
 
-    /** The end begins this long before the motor's sound does. */
-    private const val MOTOR_END_OVERLAP_TICKS = 20
     private const val CHAT_TURN_TICKS = 90
     private const val GLANCE_PERIOD_TICKS = 140
     private const val GLANCE_TICKS = 22
